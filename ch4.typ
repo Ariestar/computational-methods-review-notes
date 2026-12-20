@@ -20,20 +20,20 @@
     stroke: 0.4pt + rgb("#C9D3E0"),
     fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
     table.header([知识点], [等级], [常见考法]),
-    [二次泛函、梯度与等价性], [★★★], [$nabla phi = A x - b$；$A x^* = b <==> x^*$ 为极小点；$A$-范数恒等式],
+    [二次泛函、梯度与等价性], [★★★], [$nabla phi = A x - b$#linebreak() $A x^* = b <==> x^*$ 为极小点#linebreak() $A$-范数恒等式],
     [精确线搜索], [★★★], [$alpha_k = r_k^T p_k / (p_k^T A p_k)$ 推导与计算],
-    [最速下降法与收敛界], [★★★], [递推格式；证明 $((kappa-1)/(kappa+1))^k$ 界；手算两步],
-    [A-共轭与共轭方向法], [★★★], [线性无关证明；$n$ 步精确终止证明；系数的确定],
+    [最速下降法与收敛界], [★★★], [递推格式#linebreak() 证明 $((kappa-1)/(kappa+1))^k$ 界#linebreak() 手算两步],
+    [A-共轭与共轭方向法], [★★★], [线性无关证明#linebreak() $n$ 步精确终止证明#linebreak() 系数的确定],
     [CG 递推格式], [★★★], [手算 $alpha_k, x_(k+1), r_(k+1), beta_k, p_(k+1)$],
-    [CG 正交–共轭结构定理], [★★★], [$r_(k+1) perp p_i$；$r_i perp r_j$；$p_i^T A p_j=0$ 的证明],
-    [有限步终止与 Krylov 最优性], [★★★], [证明；$|x_k-x^*|_A$ 在 $x_0 + cal(K)_k$ 上最小],
-    [CG 收敛界与复杂度], [★★★], [$2((sqrt(kappa)-1)/(sqrt(kappa)+1))^k$；$O(sqrt(kappa) log(1/epsilon))$],
+    [CG 正交–共轭结构定理], [★★★], [$r_(k+1) perp p_i$#linebreak() $r_i perp r_j$#linebreak() $p_i^T A p_j=0$ 的证明],
+    [有限步终止与 Krylov 最优性], [★★★], [证明#linebreak() $|x_k-x^*|_A$ 在 $x_0 + cal(K)_k$ 上最小],
+    [CG 收敛界与复杂度], [★★★], [$2((sqrt(kappa)-1)/(sqrt(kappa)+1))^k$#linebreak() $O(sqrt(kappa) log(1/epsilon))$],
   )
 ]
 
 #insight("本章一句话")[
-  最速下降法“每一步只沿一条直线找最优”，所以它只能利用当前梯度的信息，方向之间互相拖后腿；
-  CG 的妙处是 #hl[让新方向同时与所有旧方向 A-共轭]，于是沿 $p_k$ 搜索不会破坏以前已经达成的沿 $p_0, dots, p_(k-1)$ 的最优性；
+  最速下降法“每一步只沿一条直线找最优”，所以它只能利用当前梯度的信息，方向之间互相拖后腿#linebreak() 
+  CG 的妙处是 #hl[让新方向同时与所有旧方向 A-共轭]，于是沿 $p_k$ 搜索不会破坏以前已经达成的沿 $p_0, dots, p_(k-1)$ 的最优性#linebreak() 
   因此 $n$ 个 A-共轭方向就是 $RR^n$ 的一组基，$n$ 步自然得到精确解。
   CG 不需要预先知道 $A$ 的特征值，也不需要存储整个矩阵（只需矩阵–向量乘积 $A p_k$）。
 ]
@@ -61,7 +61,7 @@
 ]
 
 #note("A-范数为什么是范数")[
-  因 $A$ 对称正定，$v^T A v >= 0$，$v^T A v = 0 <==> v = 0$；$||alpha v||_A = |alpha| ||v||_A$；
+  因 $A$ 对称正定，$v^T A v >= 0$，$v^T A v = 0 <==> v = 0$#linebreak() $||alpha v||_A = |alpha| ||v||_A$#linebreak() 
   三角不等式由 Cauchy–Schwarz（在 $A$-内积 $chevron.l u, v chevron.r_A = u^T A v$ 下）：
   $ (u^T A v)^2 <= (u^T A u)(v^T A v). $
   若 $A = L L^T$（Cholesky），则 $||v||_A = ||L^T v||_2$，所以 A-范数就是普通 2-范数在 $L^T$ 变换下的版本。
@@ -84,7 +84,7 @@
 ]
 
 #algo("最速下降法（Steepest Descent）")[
-  输入 $x_0$，$epsilon$；令 $r_0 = b - A x_0$。
+  输入 $x_0$，$epsilon$#linebreak() 令 $r_0 = b - A x_0$。
   对 $k = 0, 1, 2, dots$：
   + 若 $||r_k||_2 <= epsilon$，停止。
   + 取搜索方向 $p_k = r_k$（负梯度方向）。
@@ -93,12 +93,12 @@
   + 更新：
     $ x_(k+1) = x_k + alpha_k r_k, quad r_(k+1) = r_k - alpha_k A r_k. $
   #linebreak()
-  性质：$r_(k+1)^T r_k = 0$（相邻残差正交）；$r_(k+1)^T r_k = r_k^T r_k - alpha_k r_k^T A r_k = 0$。
+  性质：$r_(k+1)^T r_k = 0$（相邻残差正交）#linebreak() $r_(k+1)^T r_k = r_k^T r_k - alpha_k r_k^T A r_k = 0$。
   相邻搜索方向正交导致“之”字形路径。
 ]
 
 #note("最速下降法是最优步长，但整体不一定最优")[
-  每一步沿当前负梯度方向已做到最好（精确线搜索），但下一步方向与上一步正交，可能把刚获得的进展部分抵消；
+  每一步沿当前负梯度方向已做到最好（精确线搜索），但下一步方向与上一步正交，可能把刚获得的进展部分抵消#linebreak() 
   当 $A$ 的特征值相差大（$kappa$ 大）时，$phi$ 的等值面是狭长椭圆，最速下降法在长轴方向来回锯齿，收敛很慢。
 ]
 
@@ -154,7 +154,7 @@
 #proofidea("线性无关")[
   若 $sum_(i=0)^m gamma_i p_i = 0$，两边左乘 $p_j^T A$：
   $ sum_i gamma_i p_j^T A p_i = gamma_j p_j^T A p_j = 0 $（其余项由共轭性为零）。
-  由 $A > 0$ 且 $p_j != 0$ 得 $p_j^T A p_j > 0$，故 $gamma_j = 0$；对每个 $j$ 成立。
+  由 $A > 0$ 且 $p_j != 0$ 得 $p_j^T A p_j > 0$，故 $gamma_j = 0$#linebreak() 对每个 $j$ 成立。
   特别地，$n$ 个非零两两 A-共轭方向构成 $RR^n$ 的一组基。
 ]
 
@@ -182,7 +182,7 @@
   $alpha_0 = p_0^T r_0 / (p_0^T A p_0) = 2 / 2 = 1$，$x_1 = (1, 0)^T$，$r_1 = b - A x_1 = (0, 1)^T$。
   $alpha_1 = p_1^T r_1 / (p_1^T A p_1) = 1/1 = 1$，$x_2 = (1, 1)^T = x^*$。
   #linebreak()
-  相比之下，若取 $p_0 = (1, 1)^T$，$p_1 = (1, -2)^T$（$p_0^T A p_1 = 2*1*1 + 1*1*(-2) = 0$），同样两步到位；
+  相比之下，若取 $p_0 = (1, 1)^T$，$p_1 = (1, -2)^T$（$p_0^T A p_1 = 2*1*1 + 1*1*(-2) = 0$），同样两步到位#linebreak() 
   这说明共轭方向不唯一，关键是构造方法。
 ]
 
@@ -195,27 +195,27 @@
     $ alpha_k = (r_k^T r_k)/(p_k^T A p_k). $
   + 更新解与残差：
     $ x_(k+1) = x_k + alpha_k p_k, quad r_(k+1) = r_k - alpha_k A p_k. $
-  + 若 $r_(k+1) = 0$，停止；否则
+  + 若 $r_(k+1) = 0$，停止#linebreak() 否则
     $ beta_k = (r_(k+1)^T r_(k+1))/(r_k^T r_k), quad p_(k+1) = r_(k+1) + beta_k p_k. $
   #linebreak()
-  说明：$alpha_k$ 的简化利用了 $p_k = r_k + beta_(k-1) p_(k-1)$ 与 $r_k^T p_(k-1) = 0$，得 $r_k^T p_k = r_k^T r_k$；
+  说明：$alpha_k$ 的简化利用了 $p_k = r_k + beta_(k-1) p_(k-1)$ 与 $r_k^T p_(k-1) = 0$，得 $r_k^T p_k = r_k^T r_k$#linebreak() 
   $beta_k$ 的简化利用了 $r_(k+1)^T r_k = 0$。一般形式为 $beta_k = -(r_(k+1)^T A p_k)/(p_k^T A p_k)$，两种写法在精确算术下等价。
 ]
 
 #thm("CG 的正交–共轭结构定理（讲义定理 4.1）")[
   由上述递推产生的向量满足：
-  + (i) $r_(k+1)^T p_i = 0$，$i = 0, dots, k$（新残差与所有旧搜索方向正交）；
-  + (ii) $r_i^T r_j = 0$，$i != j$（残差两两欧氏正交）；
+  + (i) $r_(k+1)^T p_i = 0$，$i = 0, dots, k$（新残差与所有旧搜索方向正交）#linebreak() 
+  + (ii) $r_i^T r_j = 0$，$i != j$（残差两两欧氏正交）#linebreak() 
   + (iii) $p_i^T A p_j = 0$，$i != j$（搜索方向两两 A-共轭）。
 ]
 #proofidea("归纳法证明结构定理")[
-  #strong[基础步 $k = 0$]：$r_1^T p_0 = (r_0 - alpha_0 A p_0)^T p_0 = r_0^T p_0 - alpha_0 p_0^T A p_0 = 0$，且 $r_1^T r_0 = 0$；
+  #strong[基础步 $k = 0$]：$r_1^T p_0 = (r_0 - alpha_0 A p_0)^T p_0 = r_0^T p_0 - alpha_0 p_0^T A p_0 = 0$，且 $r_1^T r_0 = 0$#linebreak() 
   $p_1^T A p_0 = r_1^T A p_0 + beta_0 p_0^T A p_0 = 0$（由 $beta_0$ 定义）。
   #linebreak()
   #strong[归纳步]：假设到 $k$ 成立。
-  (i) 对 $i = k$，$r_(k+1)^T p_k = 0$ 由精确线搜索；对 $i < k$，
+  (i) 对 $i = k$，$r_(k+1)^T p_k = 0$ 由精确线搜索#linebreak() 对 $i < k$，
   $ r_(k+1)^T p_i = r_k^T p_i - alpha_k (A p_k)^T p_i = 0 $（第一项由归纳，第二项由 $p_k$ 与 $p_i$ A-共轭）。
-  (ii) 由 $p_j = r_j + beta_(j-1)p_(j-1)$ 得 $r_j in op("span"){p_0, dots, p_j}$；而 $r_(k+1) perp op("span"){p_0, dots, p_k}$，故 $r_(k+1) perp r_j$（$j <= k$）。
+  (ii) 由 $p_j = r_j + beta_(j-1)p_(j-1)$ 得 $r_j in op("span"){p_0, dots, p_j}$#linebreak() 而 $r_(k+1) perp op("span"){p_0, dots, p_k}$，故 $r_(k+1) perp r_j$（$j <= k$）。
   (iii) 对 $i = k$，$p_(k+1)^T A p_k = r_(k+1)^T A p_k + beta_k p_k^T A p_k = 0$（由 $beta_k$ 定义）。
   对 $i < k$，$p_(k+1)^T A p_i = r_(k+1)^T A p_i$（因为 $p_k^T A p_i = 0$）。由 $r_(i+1) = r_i - alpha_i A p_i$ 得
   $ A p_i = (r_i - r_(i+1))/(alpha_i) $，故
@@ -223,11 +223,11 @@
   归纳完成。
 ]
 
-#note("两种 beta_k 写法为什么等价")[
+#note("两种 βₖ 写法为什么等价")[
   由 $r_(k+1) = r_k - alpha_k A p_k$ 得 $A p_k = (r_k - r_(k+1))/(alpha_k)$，代入一般式：
   $ beta_k = -(r_(k+1)^T A p_k)/(p_k^T A p_k) = (r_(k+1)^T r_(k+1))/(alpha_k p_k^T A p_k). $
   而 $alpha_k = r_k^T r_k / (p_k^T A p_k)$，故 $alpha_k p_k^T A p_k = r_k^T r_k$，得 $beta_k = r_(k+1)^T r_(k+1) / (r_k^T r_k)$。
-  考试若题目给的是一般 $beta_k$ 形式，结果相同；手算用简化式更快。
+  考试若题目给的是一般 $beta_k$ 形式，结果相同#linebreak() 手算用简化式更快。
 ]
 
 #example("CG 手算（复习课 p56）")[
@@ -239,9 +239,9 @@
   $beta_0 = (r_1^T r_1)/(r_0^T r_0) = (4/9)/4 = 1/9$，$p_1 = r_1 + beta_0 p_0 = (0,-2/3)^T + 1/9(2,0)^T = (2/9, -2/3)^T$。
   #linebreak()
   第 1 步：$A p_1 = (3*(2/9) + 1*(-2/3), 1*(2/9) + 3*(-2/3))^T = (0, -16/9)^T$。
-  $p_1^T A p_1 = (2/9)(0) + (-2/3)(-16/9) = 32/27$；$r_1^T r_1 = 4/9$；$alpha_1 = (4/9)/(32/27) = 3/8$。
+  $p_1^T A p_1 = (2/9)(0) + (-2/3)(-16/9) = 32/27$#linebreak() $r_1^T r_1 = 4/9$#linebreak() $alpha_1 = (4/9)/(32/27) = 3/8$。
   $x_2 = x_1 + alpha_1 p_1 = (2/3, 0)^T + 3/8(2/9, -2/3)^T = (2/3 + 1/12, -1/4)^T = (3/4, -1/4)^T$。
-  $r_2 = r_1 - alpha_1 A p_1 = (0, -2/3)^T - 3/8 (0, -16/9)^T = (0, -2/3 + 2/3)^T = 0$。两步得精确解，符合 $n = 2$ 有限步终止；$A x_2 = (2, 0)^T$。
+  $r_2 = r_1 - alpha_1 A p_1 = (0, -2/3)^T - 3/8 (0, -16/9)^T = (0, -2/3 + 2/3)^T = 0$。两步得精确解，符合 $n = 2$ 有限步终止#linebreak() $A x_2 = (2, 0)^T$。
 ]
 
 #example("CG 一步收敛的例子（复习课 p83）")[
@@ -250,20 +250,20 @@
   $p_0^T A p_0 = (1,1,0) mat(4,1,0;1,4,0;0,0,3) vec(1,1,0) = (1,1,0)(5,5,0)^T = 10$，$r_0^T r_0 = 2$，
   $alpha_0 = 2/10 = 1/5$。
   $x_1 = (1,0,1)^T + 1/5(1,1,0)^T = (6/5, 1/5, 1)^T$，$r_1 = r_0 - alpha_0 A p_0 = (1,1,0)^T - 1/5(5,5,0)^T = 0$。
-  一步收敛（$r_0$ 落在二维不变子空间，精确解在此仿射空间内）；$A x_1 = (5, 2, 3)^T$ 验算成立。
+  一步收敛（$r_0$ 落在二维不变子空间，精确解在此仿射空间内）#linebreak() $A x_1 = (5, 2, 3)^T$ 验算成立。
 ]
 
 == 有限步终止、Krylov 最优性与收敛界
 
 #thm("精确算术下至多 n 步终止")[
-  设 $A = A^T > 0$。CG 若尚未得到精确解，则每一步产生新的非零 A-共轭方向；因此至多 $n$ 步得到 $x^*$。
+  设 $A = A^T > 0$。CG 若尚未得到精确解，则每一步产生新的非零 A-共轭方向#linebreak() 因此至多 $n$ 步得到 $x^*$。
 ]
 #proofidea("有限步终止证明")[
   由结构定理，已产生的非零方向两两 A-共轭，由线性无关性最多有 $n$ 个。
   只需证算法未收敛时新方向 $p_k != 0$：由 $p_k = r_k + beta_(k-1) p_(k-1)$ 及 $r_k perp p_(k-1)$ 得 $r_k^T p_k = r_k^T r_k > 0$（$r_k != 0$），故 $p_k != 0$。
   产生 $n$ 个方向后它们构成 A-共轭基，由共轭方向法定理 $x_n = x^*$。
   #linebreak()
-  注：浮点运算中正交性与共轭性会逐渐丢失，实际 CG 按残差容限停止，不期待恰好第 $n$ 步终止；必要时用重正交化。
+  注：浮点运算中正交性与共轭性会逐渐丢失，实际 CG 按残差容限停止，不期待恰好第 $n$ 步终止#linebreak() 必要时用重正交化。
 ]
 
 #thm("Krylov 子空间最优性")[
@@ -276,13 +276,13 @@
 ]
 #proofidea("Krylov 最优性证明")[
   由 $p_0 = r_0$ 及 $r_(j+1) = r_j - alpha_j A p_j$，$p_(j+1) = r_(j+1) + beta_j p_j$ 可归纳得 $p_j in cal(K)_(j+1)(A, r_0)$，
-  故左边包含于右边；左边 $k$ 个线性无关向量张成 $k$ 维空间，右边由 $k$ 个向量生成维数至多 $k$，故相等。
+  故左边包含于右边#linebreak() 左边 $k$ 个线性无关向量张成 $k$ 维空间，右边由 $k$ 个向量生成维数至多 $k$，故相等。
   #linebreak()
   由结构定理 $r_k perp op("span"){p_0, dots, p_(k-1)} = cal(K)_k(A, r_0)$。任取 $x = x_k + z$，$z in cal(K)_k$：
   $ phi(x_k + z) - phi(x_k) = z^T(A x_k - b) + 1/2 z^T A z = -r_k^T z + 1/2 z^T A z = 1/2 z^T A z. $
   由于 $A > 0$，当 $z != 0$ 时 $1/2 z^T A z > 0$，故 $x_k$ 是该仿射空间上唯一极小点。再利用 $phi(x) - phi(x^*) = 1/2 ||x - x^*||_A^2$。
   #linebreak()
-  意义：#hl[最速下降法只在一条直线上最优；CG 的第 $k$ 步已在一个 $k$ 维 Krylov 子空间上整体最优]。
+  意义：#hl[最速下降法只在一条直线上最优#linebreak() CG 的第 $k$ 步已在一个 $k$ 维 Krylov 子空间上整体最优]。
 ]
 
 #thm("多项式刻画与 Chebyshev 收敛界")[
@@ -307,7 +307,7 @@
   多项式刻画 (13) 式 $||x_k - x^*||_A <= min_q max_(lambda in sigma(A)) |q(lambda)| ||x_0 - x^*||_A$ 告诉我们：
   CG 的收敛速度取决于 $sigma(A)$ 上最佳多项式的表现。若 $A$ 只有 $l$ 个互不相同的特征值，取
   $q(lambda) = product_(i=1)^l (1 - lambda / lambda_i)$，次数 $l$、$q(0)=1$ 且 $q(A) = 0$，故 $x_l = x^*$（作业 4.2-8）。
-  若特征值聚集在少数簇，CG 收敛很快；条件数界只利用 $[m, M]$ 的最坏情形，实际常更快。
+  若特征值聚集在少数簇，CG 收敛很快#linebreak() 条件数界只利用 $[m, M]$ 的最坏情形，实际常更快。
 ]
 
 #table(
@@ -324,15 +324,15 @@
   + #strong[初始化]：$r_0 = b - A x_0$，$p_0 = r_0$（若 $x_0 = 0$ 则 $r_0 = p_0 = b$）。
   + #strong[每步五件套]：算 $A p_k$ → $p_k^T A p_k$ → $alpha_k = r_k^T r_k / (p_k^T A p_k)$ → $x_(k+1), r_(k+1)$ →
     若 $r_(k+1) != 0$，$beta_k = r_(k+1)^T r_(k+1)/(r_k^T r_k)$，$p_(k+1) = r_(k+1) + beta_k p_k$。
-  + #strong[何时停]：$r_(k+1) = 0$（或题目指定步数）；$n$ 步内必终止。
-  + #strong[检查]：$r_(k+1) perp r_k$；$p_(k+1)^T A p_k = 0$；最终 $A x = b$。
-  + #strong[易混]：$alpha_k$ 分子是 $r_k^T r_k$（不是 $r_k^T p_k$，虽然简化式相等）；$beta_k$ 分母是上一步的 $r_k^T r_k$。
+  + #strong[何时停]：$r_(k+1) = 0$（或题目指定步数）#linebreak() $n$ 步内必终止。
+  + #strong[检查]：$r_(k+1) perp r_k$#linebreak() $p_(k+1)^T A p_k = 0$#linebreak() 最终 $A x = b$。
+  + #strong[易混]：$alpha_k$ 分子是 $r_k^T r_k$（不是 $r_k^T p_k$，虽然简化式相等）#linebreak() $beta_k$ 分母是上一步的 $r_k^T r_k$。
 ]
 
 #method("证明题：CG 相关")[
   + “$p_i$ 线性无关” → 左乘 $p_j^T A$，用正定性 $p_j^T A p_j > 0$。
-  + “$n$ 步终止” → 共轭方向法证明 $alpha_k = c_k$；或 Krylov 空间维数至多 $n$。
-  + “误差估计” → 多项式刻画 + Chebyshev；若要求 2-范数界，用
+  + “$n$ 步终止” → 共轭方向法证明 $alpha_k = c_k$#linebreak() 或 Krylov 空间维数至多 $n$。
+  + “误差估计” → 多项式刻画 + Chebyshev#linebreak() 若要求 2-范数界，用
     $sqrt(lambda_min)||e||_2 <= ||e||_A <= sqrt(lambda_max)||e||_2$ 转换，得到 $||e_k||_2 <= 2 sqrt(kappa) ((sqrt(kappa)-1)/(sqrt(kappa)+1))^k ||e_0||_2$（作业 4.2-9）。
   + “$l$ 个不同特征值至多 $l$ 步” → 构造 $q(lambda) = product (1 - lambda/lambda_i)$，$q(A) = 0$。
 ]
@@ -340,23 +340,23 @@
 #summary("第四章")[
   + $phi(x) = 1/2 x^T A x - b^T x$，$nabla phi = A x - b$，$phi(x) - phi(x^*) = 1/2 ||x - x^*||_A^2$，$A x^* = b <==> x^* = argmin phi$。
   + 精确线搜索：$alpha_k = (p_k^T r_k)/(p_k^T A p_k)$，且 $r_(k+1)^T p_k = 0$。
-  + 最速下降：$p_k = r_k$，$alpha_k = (r_k^T r_k)/(r_k^T A r_k)$，$r_(k+1) = r_k - alpha_k A r_k$；
+  + 最速下降：$p_k = r_k$，$alpha_k = (r_k^T r_k)/(r_k^T A r_k)$，$r_(k+1) = r_k - alpha_k A r_k$#linebreak() 
     收敛界 $((kappa-1)/(kappa+1))^k$，复杂度 $O(kappa log(1/epsilon))$。
-  + A-共轭：$p_i^T A p_j = 0$；共轭方向法 $n$ 步精确终止；系数 $c_k = p_k^T r_0 / (p_k^T A p_k)$。
+  + A-共轭：$p_i^T A p_j = 0$#linebreak() 共轭方向法 $n$ 步精确终止#linebreak() 系数 $c_k = p_k^T r_0 / (p_k^T A p_k)$。
   + CG：$p_0 = r_0$，
     $alpha_k = (r_k^T r_k)/(p_k^T A p_k)$，$x_(k+1) = x_k + alpha_k p_k$，$r_(k+1) = r_k - alpha_k A p_k$，
     $beta_k = (r_(k+1)^T r_(k+1))/(r_k^T r_k)$，$p_(k+1) = r_(k+1) + beta_k p_k$。
-  + 结构：$r_(k+1) perp p_i$（$i <= k$）；$r_i perp r_j$；$p_i^T A p_j = 0$；$n$ 步精确终止；Krylov 最优性。
-  + 收敛界：$2((sqrt(kappa)-1)/(sqrt(kappa)+1))^k$，复杂度 $O(sqrt(kappa) log(1/epsilon))$；$l$ 个不同特征值至多 $l$ 步。
+  + 结构：$r_(k+1) perp p_i$（$i <= k$）#linebreak() $r_i perp r_j$#linebreak() $p_i^T A p_j = 0$#linebreak() $n$ 步精确终止#linebreak() Krylov 最优性。
+  + 收敛界：$2((sqrt(kappa)-1)/(sqrt(kappa)+1))^k$，复杂度 $O(sqrt(kappa) log(1/epsilon))$#linebreak() $l$ 个不同特征值至多 $l$ 步。
 ]
 
 #warn("本章高频易错清单")[
-  + 前提是 $A$ 对称正定；$A$ 不对称或不定时 $phi$ 不一定有极小值，CG 的共轭性 / 收敛性不成立。
-  + $r_k = b - A x_k$，不是 $A x_k - b$；梯度 $nabla phi = A x_k - b = -r_k$。
-  + $alpha_k$ 的分子是 $r_k^T r_k$（简化式），不是 $r_k^T A r_k$；$r_k^T A r_k$ 在分母。
-  + $p_k$ 的递推是 $p_(k+1) = r_(k+1) + beta_k p_k$（加号）；$beta_k > 0$。
-  + $r_(k+1) = 0$ 时必须先停止，不能再算 $beta_k$（分母 $r_k^T r_k != 0$，但 $beta_k = 0$ 会导致下一步 $p = 0$；按算法停止即可）。
-  + 共轭是 $p_i^T A p_j = 0$，不是 $p_i^T p_j = 0$；残差之间才是普通正交 $r_i^T r_j = 0$。
-  + 最速下降的相邻残差正交 $r_(k+1)^T r_k = 0$，但隔一步不一定正交；CG 的残差两两正交。
-  + 证明误差界时别把 $kappa$ 写成 $kappa^2$；最速下降 $O(kappa)$，CG $O(sqrt(kappa))$，正规方程则 $kappa(A^T A) = kappa(A)^2$，三者不要混。
+  + 前提是 $A$ 对称正定#linebreak() $A$ 不对称或不定时 $phi$ 不一定有极小值，CG 的共轭性 / 收敛性不成立。
+  + $r_k = b - A x_k$，不是 $A x_k - b$#linebreak() 梯度 $nabla phi = A x_k - b = -r_k$。
+  + $alpha_k$ 的分子是 $r_k^T r_k$（简化式），不是 $r_k^T A r_k$#linebreak() $r_k^T A r_k$ 在分母。
+  + $p_k$ 的递推是 $p_(k+1) = r_(k+1) + beta_k p_k$（加号）#linebreak() $beta_k > 0$。
+  + $r_(k+1) = 0$ 时必须先停止，不能再算 $beta_k$（分母 $r_k^T r_k != 0$，但 $beta_k = 0$ 会导致下一步 $p = 0$#linebreak() 按算法停止即可）。
+  + 共轭是 $p_i^T A p_j = 0$，不是 $p_i^T p_j = 0$#linebreak() 残差之间才是普通正交 $r_i^T r_j = 0$。
+  + 最速下降的相邻残差正交 $r_(k+1)^T r_k = 0$，但隔一步不一定正交#linebreak() CG 的残差两两正交。
+  + 证明误差界时别把 $kappa$ 写成 $kappa^2$#linebreak() 最速下降 $O(kappa)$，CG $O(sqrt(kappa))$，正规方程则 $kappa(A^T A) = kappa(A)^2$，三者不要混。
 ]

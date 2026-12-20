@@ -68,50 +68,50 @@
   table.header([题面信号], [对应模型 / 工具], [第一动作]),
   [“求 $||A||_1, ||A||_infinity, ||A||_2$”], [算子范数], [列和 / 行和 / $A^T A$ 最大特征值开方],
   [“扰动 $delta b$ / $delta A$，估计误差”], [条件数], [$kappa(A) = ||A|| ||A^(-1)||$ 乘相对扰动],
-  [“$A = L U$ / 解 $A x = b$ / 选主元”], [直接法], [Doolittle 行→列；列主元 $P A = L U$；回代],
-  [“$A$ 对称正定 / 分解成 $G G^T$”], [Cholesky], [顺序主子式判 SPD；按列开方],
-  [“Jacobi / GS / SOR，是否收敛”], [迭代法], [写 $B$；算 $rho(B)$ 或行范数 / 对角占优],
-  [“最速下降 / 共轭梯度 / 手算两步”], [梯度法], [$r_0 = b - A x_0$，$p_0 = r_0$；五件套],
-  [“拟合直线 / 最小二乘 / 残差正交”], [正规方程], [$A^T A x = A^T b$；$r = b - A x$；$A^T r = 0$],
-  [“QR / Householder / Gram–Schmidt”], [正交化], [消列构造 $H$；$Q^T Q=I$；$R=Q^T A$],
-  [“SVD / 伪逆 / 最小范数解”], [SVD], [算 $A^T A$ 或 $A A^T$ 特征值；$sigma_i$ 降序；$A^(dagger)$],
-  [“二分 / 不动点 / 收敛阶 / 牛顿”], [非线性方程], [验证 $g$ 映射与导数；算 $g'$、$g''$；牛顿式],
-  [“差商 / 插值多项式 / 余项”], [插值], [差商表；$N_n$；$omega_(n+1)$],
-  [“代数精度 / 待定系数 / 复化 / Romberg”], [数值积分], [代 $1,x,x^2,dots$；误差阶 $h^p$；外推],
+  [“$A = L U$ / 解 $A x = b$ / 选主元”], [直接法], [Doolittle 行→列#linebreak() 列主元 $P A = L U$#linebreak() 回代],
+  [“$A$ 对称正定 / 分解成 $G G^T$”], [Cholesky], [顺序主子式判 SPD#linebreak() 按列开方],
+  [“Jacobi / GS / SOR，是否收敛”], [迭代法], [写 $B$#linebreak() 算 $rho(B)$ 或行范数 / 对角占优],
+  [“最速下降 / 共轭梯度 / 手算两步”], [梯度法], [$r_0 = b - A x_0$，$p_0 = r_0$#linebreak() 五件套],
+  [“拟合直线 / 最小二乘 / 残差正交”], [正规方程], [$A^T A x = A^T b$#linebreak() $r = b - A x$#linebreak() $A^T r = 0$],
+  [“QR / Householder / Gram–Schmidt”], [正交化], [消列构造 $H$#linebreak() $Q^T Q=I$#linebreak() $R=Q^T A$],
+  [“SVD / 伪逆 / 最小范数解”], [SVD], [算 $A^T A$ 或 $A A^T$ 特征值#linebreak() $sigma_i$ 降序#linebreak() $A^(dagger)$],
+  [“二分 / 不动点 / 收敛阶 / 牛顿”], [非线性方程], [验证 $g$ 映射与导数#linebreak() 算 $g'$、$g''$#linebreak() 牛顿式],
+  [“差商 / 插值多项式 / 余项”], [插值], [差商表#linebreak() $N_n$#linebreak() $omega_(n+1)$],
+  [“代数精度 / 待定系数 / 复化 / Romberg”], [数值积分], [代 $1,x,x^2,dots$#linebreak() 误差阶 $h^p$#linebreak() 外推],
   [“证明集合凸 / 判断函数凸 / 强凸”], [凸分析], [定义 / 二阶 Hessian / 一阶下界],
   [“化 LP / SOCP / SDP / 松弛”], [凸优化建模], [辅助变量、松弛、Schur 补、$X = x x^T -> X >= 0$],
-  [“对偶 / KKT / 投影 / 梯度下降”], [最优性理论], [$L$、$inf_x L$；KKT 四条件；Armijo / 二次上界],
+  [“对偶 / KKT / 投影 / 梯度下降”], [最优性理论], [$L$、$inf_x L$#linebreak() KKT 四条件#linebreak() Armijo / 二次上界],
 )
 
 == 范数与条件数
 
 #method("算子范数 + 条件数：三步")[
   + #strong[识别]：给矩阵求三种范数 / 扰动界 / 证明范数不等式。
-  + #strong[步骤]：$||A||_1$ 列和最大，$||A||_infinity$ 行和最大；$||A||_2 = sqrt(lambda_max(A^T A))$（$A$ 对称时可取 $|lambda|_max$）；
-    $||A||_F = sqrt(sum a_(i j)^2)$；$kappa = ||A|| ||A^(-1)||$，谱条件数 $= sigma_max/sigma_min$。
-  + #strong[检查]：$||A||_2 <= sqrt(||A||_1 ||A||_infinity)$，$||A||_2 <= ||A||_F$；可达界向量取 $A^T A$ 最大特征向量。
-  + #strong[扰动]：$b$ 扰动给 $<= kappa (||delta b||)/(||b||)$；$A$ 扰动给 $<= kappa (||delta A||)/(||A||)$。
+  + #strong[步骤]：$||A||_1$ 列和最大，$||A||_infinity$ 行和最大#linebreak() $||A||_2 = sqrt(lambda_max(A^T A))$（$A$ 对称时可取 $|lambda|_max$）#linebreak() 
+    $||A||_F = sqrt(sum a_(i j)^2)$#linebreak() $kappa = ||A|| ||A^(-1)||$，谱条件数 $= sigma_max/sigma_min$。
+  + #strong[检查]：$||A||_2 <= sqrt(||A||_1 ||A||_infinity)$，$||A||_2 <= ||A||_F$#linebreak() 可达界向量取 $A^T A$ 最大特征向量。
+  + #strong[扰动]：$b$ 扰动给 $<= kappa (||delta b||)/(||b||)$#linebreak() $A$ 扰动给 $<= kappa (||delta A||)/(||A||)$。
 ]
 
 #drill("算子范数与扰动")[
   设 $A = mat(1, 2; 2, 4)$（秩 1）。求 $||A||_1, ||A||_infinity, ||A||_2, ||A||_F$。
-  #answer[$||A||_1 = max(3,6)=6$；$||A||_infinity = max(3,6)=6$；$A^T A = mat(5,10;10,20)$，特征值 $25,0$，$||A||_2=5$；$||A||_F = sqrt(1+4+4+16)=5$。]
+  #answer[$||A||_1 = max(3,6)=6$#linebreak() $||A||_infinity = max(3,6)=6$#linebreak() $A^T A = mat(5,10;10,20)$，特征值 $25,0$，$||A||_2=5$#linebreak() $||A||_F = sqrt(1+4+4+16)=5$。]
 ]
 
 == 直接法（LU / 列主元 / Cholesky）
 
 #method("分解题：按行→按列，最后两步代")[
-  + #strong[Doolittle]：$L$ 单位下三角、$U$ 上三角；对 $k=1,dots,n$：
-    $u_(k j) = a_(k j) - sum_(s<k) l_(k s) u_(s j)$（$j>=k$）；$l_(i k) = (a_(i k) - sum_(s<k) l_(i s) u_(s k))/u_(k k)$（$i>k$）。
+  + #strong[Doolittle]：$L$ 单位下三角、$U$ 上三角#linebreak() 对 $k=1,dots,n$：
+    $u_(k j) = a_(k j) - sum_(s<k) l_(k s) u_(s j)$（$j>=k$）#linebreak() $l_(i k) = (a_(i k) - sum_(s<k) l_(i s) u_(s k))/u_(k k)$（$i>k$）。
   + #strong[求解]：$L y = b$（前代），$U x = y$（回代）。列主元时右端先换为 $P b$。
-  + #strong[Cholesky]：先判 SPD（顺序主子式全正）；$g_(j j) = sqrt(a_(j j) - sum_(k<j) g_(j k)^2)$，$g_(i j) = (a_(i j) - sum_(k<j) g_(i k) g_(j k))/g_(j j)$。
-  + #strong[检查]：$L U = A$（或 $G G^T = A$）；$A x = b$；$g_(i i) > 0$。
+  + #strong[Cholesky]：先判 SPD（顺序主子式全正）#linebreak() $g_(j j) = sqrt(a_(j j) - sum_(k<j) g_(j k)^2)$，$g_(i j) = (a_(i j) - sum_(k<j) g_(i k) g_(j k))/g_(j j)$。
+  + #strong[检查]：$L U = A$（或 $G G^T = A$）#linebreak() $A x = b$#linebreak() $g_(i i) > 0$。
 ]
 
 #drill("小型 LU + Cholesky")[
   (1) 对 $A = mat(2, 1; 4, 3)$ 做 Doolittle 分解并解 $A x = (1, 5)^T$。
   (2) 对 $B = mat(4, 2; 2, 5)$ 做 Cholesky 分解。
-  #answer[(1) $L = mat(1,0;2,1)$，$U = mat(2,1;0,1)$；$L y=(1,5)^T => y=(1,3)^T$；$U x=y => x=(0,3)^T$。
+  #answer[(1) $L = mat(1,0;2,1)$，$U = mat(2,1;0,1)$#linebreak() $L y=(1,5)^T => y=(1,3)^T$#linebreak() $U x=y => x=(0,3)^T$。
   (2) $g_11=2$，$g_21=1$，$g_22=sqrt(5-1)=2$，故 $G = mat(2,0;1,2)$。]
 ]
 
@@ -119,15 +119,15 @@
 
 #method("写迭代矩阵 → 判谱半径")[
   + #strong[拆分]：$A = D + L + U$（$L,U$ 保留原符号）。
-  + #strong[矩阵]：$B_J = -D^(-1)(L+U)$；$B_(G S) = -(D+L)^(-1) U$；$B_omega = (D+omega L)^(-1)[(1-omega)D - omega U]$。
-  + #strong[判收敛]：$rho(B) < 1$（充要）；或 $||B||_infinity < 1$（充分）；或严格对角占优（Jacobi、GS 收敛）；或 SPD + $0 < omega < 2$（SOR 收敛）。
-  + #strong[检查]：复特征值取模；SOR 收敛必有 $0 < omega < 2$；Jacobi 与 GS 无必然强弱。
+  + #strong[矩阵]：$B_J = -D^(-1)(L+U)$#linebreak() $B_(G S) = -(D+L)^(-1) U$#linebreak() $B_omega = (D+omega L)^(-1)[(1-omega)D - omega U]$。
+  + #strong[判收敛]：$rho(B) < 1$（充要）#linebreak() 或 $||B||_infinity < 1$（充分）#linebreak() 或严格对角占优（Jacobi、GS 收敛）#linebreak() 或 SPD + $0 < omega < 2$（SOR 收敛）。
+  + #strong[检查]：复特征值取模#linebreak() SOR 收敛必有 $0 < omega < 2$#linebreak() Jacobi 与 GS 无必然强弱。
 ]
 
 #drill("2×2 迭代矩阵与谱半径")[
   对 $A = mat(3, -1; -1, 2)$ 写 Jacobi 与 GS 迭代矩阵，求谱半径并判断收敛。
-  #answer[$B_J = mat(0,1/3;1/2,0)$，特征值 $plus.minus 1/sqrt(6)$，$rho = 1/sqrt(6)<1$；
-  $B_(G S) = mat(0,1/3;0,1/6)$，$rho = 1/6<1$；均对任意初值收敛。]
+  #answer[$B_J = mat(0,1/3;1/2,0)$，特征值 $plus.minus 1/sqrt(6)$，$rho = 1/sqrt(6)<1$#linebreak() 
+  $B_(G S) = mat(0,1/3;0,1/6)$，$rho = 1/6<1$#linebreak() 均对任意初值收敛。]
 ]
 
 == 梯度法与共轭梯度
@@ -136,13 +136,13 @@
   + 初始化 $r_0 = b - A x_0$，$p_0 = r_0$。
   + 每步：$A p_k$ → $p_k^T A p_k$ → $alpha_k = (r_k^T r_k)/(p_k^T A p_k)$ → $x_(k+1), r_(k+1)$ →
     若 $r_(k+1) != 0$：$beta_k = (r_(k+1)^T r_(k+1))/(r_k^T r_k)$，$p_(k+1) = r_(k+1) + beta_k p_k$。
-  + 检查：$r_(k+1)^T r_k = 0$；$p_(k+1)^T A p_k = 0$；$n$ 步内 $r_n = 0$。
-  + 收敛界：最速下降 $((kappa-1)/(kappa+1))^k$；CG $2((sqrt(kappa)-1)/(sqrt(kappa)+1))^k$。
+  + 检查：$r_(k+1)^T r_k = 0$#linebreak() $p_(k+1)^T A p_k = 0$#linebreak() $n$ 步内 $r_n = 0$。
+  + 收敛界：最速下降 $((kappa-1)/(kappa+1))^k$#linebreak() CG $2((sqrt(kappa)-1)/(sqrt(kappa)+1))^k$。
 ]
 
 #drill("CG 一步")[
   $A = mat(2, 1; 1, 2)$，$b = (2, 0)^T$，$x_0 = 0$。求 $alpha_0, x_1, r_1$ 与 $p_1$。
-  #answer[$r_0=p_0=(2,0)^T$；$A p_0=(4,2)^T$；$alpha_0 = 4/8 = 1/2$；$x_1=(1,0)^T$，$r_1=(0,-1)^T$；
+  #answer[$r_0=p_0=(2,0)^T$#linebreak() $A p_0=(4,2)^T$#linebreak() $alpha_0 = 4/8 = 1/2$#linebreak() $x_1=(1,0)^T$，$r_1=(0,-1)^T$#linebreak() 
   $beta_0 = 1/4$，$p_1 = (1/2, -1)^T$。]
 ]
 
@@ -150,62 +150,62 @@
 
 #method("三类最小二乘 + Householder / SVD")[
   + #strong[超定列满秩]：$A^T A x = A^T b$ → $r = b - A x$ → 验证 $A^T r = 0$ → $||r||^2$。
-  + #strong[欠定 / 秩亏]：求通解 $x_0 + ker A$，配方最小化 $||x||^2$ 得 $x_min$；或 $x_min = A^(dagger) b$。
-  + #strong[Householder]：取活动列 $a$；$alpha = -op("sgn")_+(a_1)||a||$；$v = a - alpha e_1$；$H = I - 2v v^T/(v^T v)$；$H a = alpha e_1$。
+  + #strong[欠定 / 秩亏]：求通解 $x_0 + ker A$，配方最小化 $||x||^2$ 得 $x_min$#linebreak() 或 $x_min = A^(dagger) b$。
+  + #strong[Householder]：取活动列 $a$#linebreak() $alpha = -op("sgn")_+(a_1)||a||$#linebreak() $v = a - alpha e_1$#linebreak() $H = I - 2v v^T/(v^T v)$#linebreak() $H a = alpha e_1$。
   + #strong[QR 解 LS]：$Q^T b = (c_1; c_2)$，解 $R x = c_1$，最小残差 $||c_2||$。
-  + #strong[SVD]：$A^T A$ 特征值开方得 $sigma_i$ 降序；$v_i$ 单位特征向量；$u_i = A v_i/sigma_i$；$A^(dagger) = sum v_i u_i^T/sigma_i$。
-  + #strong[检查]：奇异值降序；$A^(dagger)b perp ker A$；$A^T r = 0$。
+  + #strong[SVD]：$A^T A$ 特征值开方得 $sigma_i$ 降序#linebreak() $v_i$ 单位特征向量#linebreak() $u_i = A v_i/sigma_i$#linebreak() $A^(dagger) = sum v_i u_i^T/sigma_i$。
+  + #strong[检查]：奇异值降序#linebreak() $A^(dagger)b perp ker A$#linebreak() $A^T r = 0$。
 ]
 
 #drill("直线拟合 + 伪逆")[
   (1) 对点 $(0,0),(1,1),(2,3)$ 拟合 $y = a + c t$，求 $a, c$ 与残差平方和。
   (2) 设 $A = mat(2,0; 0,0; 0,3)$，$b = (4,1,6)^T$，求 $A^(dagger) b$。
-  #answer[(1) $A = mat(1,0;1,1;1,2)$，$A^T A = mat(3,3;3,5)$，$A^T b = (4,7)^T$，解得 $a = -1/6$，$c = 3/2$；$r = (1/6,-1/3,1/6)^T$，$||r||^2 = 1/6$。
-  (2) $sigma_1=3$（$v_1=e_2$，$u_1=e_3$），$sigma_2=2$（$v_2=e_1$，$u_2=e_1$）；$A^(dagger)b = e_2 (6/3) + e_1 (4/2) = (2,2)^T$。]
+  #answer[(1) $A = mat(1,0;1,1;1,2)$，$A^T A = mat(3,3;3,5)$，$A^T b = (4,7)^T$，解得 $a = -1/6$，$c = 3/2$#linebreak() $r = (1/6,-1/3,1/6)^T$，$||r||^2 = 1/6$。
+  (2) $sigma_1=3$（$v_1=e_2$，$u_1=e_3$），$sigma_2=2$（$v_2=e_1$，$u_2=e_1$）#linebreak() $A^(dagger)b = e_2 (6/3) + e_1 (4/2) = (2,2)^T$。]
 ]
 
 == 非线性方程
 
 #method("判收敛 → 求收敛阶 → 牛顿")[
-  + #strong[不动点全局]：验证 $g([a,b]) subset [a,b]$ 与 $max |g'| = L < 1$；局部看 $|g'(x^*)|<1$；分散看 $|g'|>1$（局部排斥）。
-  + #strong[收敛阶]：算 $g'(x^*)$：非零 -> 1 阶；$g'(x^*)=0$，$g''(x^*) != 0$ -> 2 阶；一般第一个非零 $g^((p))(x^*)$ 给 $p$ 阶，常数 $|g^((p))|/p!$。
+  + #strong[不动点全局]：验证 $g([a,b]) subset [a,b]$ 与 $max |g'| = L < 1$#linebreak() 局部看 $|g'(x^*)|<1$#linebreak() 分散看 $|g'|>1$（局部排斥）。
+  + #strong[收敛阶]：算 $g'(x^*)$：非零 ⇒ 1 阶#linebreak() $g'(x^*)=0$，$g''(x^*) != 0$ ⇒ 2 阶#linebreak() 一般第一个非零 $g^((p))(x^*)$ 给 $p$ 阶，常数 $|g^((p))|/p!$。
   + #strong[二分法]：每次区间减半，误差 $(b-a)/2^(k+1)$。
-  + #strong[牛顿]：$x - f/f'$；单根二阶，常数 $|f''|/(2|f'|)$；重根 $m$：普通牛顿线性 $(m-1)/m$，修正牛顿乘 $m$ 恢复二阶。
-  + #strong[检查]：迭代值在根附近；误差平方关系；重根先用因式分解找 $m$。
+  + #strong[牛顿]：$x - f/f'$#linebreak() 单根二阶，常数 $|f''|/(2|f'|)$#linebreak() 重根 $m$：普通牛顿线性 $(m-1)/m$，修正牛顿乘 $m$ 恢复二阶。
+  + #strong[检查]：迭代值在根附近#linebreak() 误差平方关系#linebreak() 重根先用因式分解找 $m$。
 ]
 
 #drill("收敛阶与牛顿")[
   (1) 方程 $x^3 - x - 1 = 0$，迭代 $x_(k+1) = (x_k + 1)^(1/3)$ 在根附近是否收敛？几阶？
   (2) 对 $f(x) = x^3$ 用普通牛顿，误差比值是多少？
-  #answer[(1) 根 $alpha$ 满足 $alpha^3 = alpha + 1$；$g'(x) = 1/3 (x+1)^(-2/3)$，在 $alpha>1$ 处 $g'(alpha) = 1/(3 alpha^2) in (0,1)$，故收敛，1 阶，常数为 $1/(3alpha^2)$。
+  #answer[(1) 根 $alpha$ 满足 $alpha^3 = alpha + 1$#linebreak() $g'(x) = 1/3 (x+1)^(-2/3)$，在 $alpha>1$ 处 $g'(alpha) = 1/(3 alpha^2) in (0,1)$，故收敛，1 阶，常数为 $1/(3alpha^2)$。
   (2) $x_(k+1) = x_k - x_k/3 = (2/3)x_k$，重根 $m=3$，误差比值 $(m-1)/m = 2/3$。]
 ]
 
 == 插值与数值积分
 
 #method("差商表 / 余项 / 代数精度 / 复化")[
-  + #strong[插值]：节点少用 Lagrange，多 / 要加节点用 Newton 差商；余项 $R_n = (f^((n+1))(xi))/((n+1)!) omega_(n+1)(x)$。
-  + #strong[分段线性]：$|R| <= M_2 h^2/8$；Runge 现象说明高次等距插值不可靠。
-  + #strong[代数精度]：把 $1,x,x^2,dots$ 依次代入直到不精确；插值型 $A_k = integral l_k$；权重和 $= b-a$。
-  + #strong[复化]：梯形 $O(h^2)$，Simpson $O(h^4)$（$2n$ 个子区间，$h=(b-a)/(2n)$）；Romberg $S=(4T_(2n)-T_n)/3$，$C=(16S_(2n)-S_n)/15$，$R=(64C_(2n)-C_n)/63$。
+  + #strong[插值]：节点少用 Lagrange，多 / 要加节点用 Newton 差商#linebreak() 余项 $R_n = (f^((n+1))(xi))/((n+1)!) omega_(n+1)(x)$。
+  + #strong[分段线性]：$|R| <= M_2 h^2/8$#linebreak() Runge 现象说明高次等距插值不可靠。
+  + #strong[代数精度]：把 $1,x,x^2,dots$ 依次代入直到不精确#linebreak() 插值型 $A_k = integral l_k$#linebreak() 权重和 $= b-a$。
+  + #strong[复化]：梯形 $O(h^2)$，Simpson $O(h^4)$（$2n$ 个子区间，$h=(b-a)/(2n)$）#linebreak() Romberg $S=(4T_(2n)-T_n)/3$，$C=(16S_(2n)-S_n)/15$，$R=(64C_(2n)-C_n)/63$。
 ]
 
 #drill("差商 + Simpson")[
   (1) 已知 $f(0)=1, f(1)=3, f(2)=9$，求二次 Newton 插值多项式。
   (2) 用 Simpson 公式计算 $integral_0^2 x^2 dif x$（单区间）并与精确值比较。
-  #answer[(1) 差商 $f[0,1]=2$，$f[1,2]=6$，$f[0,1,2]=(6-2)/2=2$；$N_2(x) = 1 + 2x + 2 x(x-1) = 2x^2 + 1$（验证 $x=2$ 得 9）。
+  #answer[(1) 差商 $f[0,1]=2$，$f[1,2]=6$，$f[0,1,2]=(6-2)/2=2$#linebreak() $N_2(x) = 1 + 2x + 2 x(x-1) = 2x^2 + 1$（验证 $x=2$ 得 9）。
   (2) $(2/6)[0 + 4(1) + 4] = (1/3)(8) = 8/3$，精确值 $8/3$，相等（Simpson 对二次精确）。]
 ]
 
 == 优化：凸性、典型问题、对偶与 KKT、梯度下降
 
 #method("凸性判定 → 建模 / 松弛 → 对偶 / KKT → 梯度下降")[
-  + #strong[凸集 / 凸函数]：定义或 $nabla^2 f >= 0$；严格凸 $nabla^2 f > 0$；强凸 $nabla^2 f >= m I$；凹函数 $nabla^2 f <= 0$。
-  + #strong[LP 转化]：松弛变量 $s >= 0$；$x = x^+ - x^-$；绝对值和引入 $u_i >= |(A x-b)_i|$；$||x||_infinity$ 引入 $t$ 使 $-t bold(1) <= A x-b <= t bold(1)$。
-  + #strong[SOCP / SDP]：二次锥 $(u_0, bar(u))$：$||bar(u)||_2 <= u_0$；SDP 松弛 $X = x x^T -> X >= 0$，$tilde(X)_(n+1,n+1)=1$；$lambda_max(A) <= t <=> t I - A >= 0$。
-  + #strong[对偶]：$L = f + sum lambda_i c_i + sum nu_i c_i$，$lambda >= 0$；$g = inf_x L$；弱对偶总成立；Slater 保证强对偶；LP 对偶 $max -b^T nu$ s.t. $A^T nu + c >= 0$。
-  + #strong[KKT]：驻点 + 原始可行 + 乘子可行 + 互补松弛 $lambda_i c_i = 0$；凸 + Slater 下充要。
-  + #strong[梯度下降]：Armijo 回退；$L$-光滑 $alpha <= 1/L$；凸 $O(1/k)$；强凸 $Delta_k <= (1-m alpha_min)^k Delta_0$，$O(kappa log(1/epsilon))$。
+  + #strong[凸集 / 凸函数]：定义或 $nabla^2 f >= 0$#linebreak() 严格凸 $nabla^2 f > 0$#linebreak() 强凸 $nabla^2 f >= m I$#linebreak() 凹函数 $nabla^2 f <= 0$。
+  + #strong[LP 转化]：松弛变量 $s >= 0$#linebreak() $x = x^+ - x^-$#linebreak() 绝对值和引入 $u_i >= |(A x-b)_i|$#linebreak() $||x||_infinity$ 引入 $t$ 使 $-t bold(1) <= A x-b <= t bold(1)$。
+  + #strong[SOCP / SDP]：二次锥 $(u_0, bar(u))$：$||bar(u)||_2 <= u_0$#linebreak() SDP 松弛 $X = x x^T -> X >= 0$，$tilde(X)_(n+1,n+1)=1$#linebreak() $lambda_max(A) <= t <=> t I - A >= 0$。
+  + #strong[对偶]：$L = f + sum lambda_i c_i + sum nu_i c_i$，$lambda >= 0$#linebreak() $g = inf_x L$#linebreak() 弱对偶总成立#linebreak() Slater 保证强对偶#linebreak() LP 对偶 $max -b^T nu$ s.t. $A^T nu + c >= 0$。
+  + #strong[KKT]：驻点 + 原始可行 + 乘子可行 + 互补松弛 $lambda_i c_i = 0$#linebreak() 凸 + Slater 下充要。
+  + #strong[梯度下降]：Armijo 回退#linebreak() $L$-光滑 $alpha <= 1/L$#linebreak() 凸 $O(1/k)$#linebreak() 强凸 $Delta_k <= (1-m alpha_min)^k Delta_0$，$O(kappa log(1/epsilon))$。
 ]
 
 #drill("凸性 + LP + 对偶")[
@@ -213,7 +213,7 @@
   (2) 写出 $min ||A x - b||_1$ 的 LP 形式。
   (3) 写出 $min ||x||_1$ s.t. $A x = b$ 的对偶。
   #answer[(1) $nabla^2 f = mat(2,2;2,6)$，顺序主子式 $2>0$，$12-4=8>0$，正定，故严格凸。
-  (2) $min sum u_i$ s.t. $-u <= A x - b <= u$，$u >= 0$（$x$ 自由；也可 $x = x^+ - x^-$）。
+  (2) $min sum u_i$ s.t. $-u <= A x - b <= u$，$u >= 0$（$x$ 自由#linebreak() 也可 $x = x^+ - x^-$）。
   (3) $max b^T lambda$ s.t. $||A^T lambda||_infinity <= 1$。]
 ]
 
@@ -221,54 +221,54 @@
 
 #block(fill: rgb("#F3F6FA"), stroke: (left: 3pt + navy), inset: 0.9em, radius: (right: 3pt))[
   #set par(first-line-indent: 0em)
-  #text(size: 9.5pt)[老师新发的优化 20 题里最典型的“题面信号 → 步骤”再练 8 道；完整 20 题全解见主笔记附录 9.4。]
+  #text(size: 9.5pt)[老师新发的优化 20 题里最典型的“题面信号 → 步骤”再练 8 道#linebreak() 完整 20 题全解见主笔记附录 9.4。]
 ]
 
 #method("优化新题五类套路")[
-  + #strong[收敛速度 / 复杂度]：比值 $e_(k+1)/e_k$ 判线性 / 超线性 / 次线性；$e_(k+1)/e_k^2$ 判二次；由 $C/sqrt(k) <= epsilon$ 解 $k$。
-  + #strong[稀疏优化]：$||x||_0$ 枚举支撑；$||x||_1$ 用三角不等式凑下界；$||x||_2$ 用 Cauchy–Schwarz 取等条件。
-  + #strong[凸集 / 凸包 / 分离]：凸包用权重非负且和为 1 写线性不等式；严格分离用 $max_C < b < min_D$；支撑线用过边界点的半空间。
-  + #strong[凸函数 / 强凸 / 下水平集]：二阶条件看 Hessian 特征值；下水平集均凸不能推凸（反例 $x^3$）；一范数下强凸两定义不等价（反例 $1/2||x||_1^2$）。
-  + #strong[建模 / 对偶 / KKT]：先化简约束再判标准形；L1 / L∞ 拟合引入 $u_i $ / $t$；LP 对偶用 $L$ 在 $x>=0$ 上下确界；KKT 的乘子可为 0。
+  + #strong[收敛速度 / 复杂度]：比值 $e_(k+1)/e_k$ 判线性 / 超线性 / 次线性#linebreak() $e_(k+1)/e_k^2$ 判二次#linebreak() 由 $C/sqrt(k) <= epsilon$ 解 $k$。
+  + #strong[稀疏优化]：$||x||_0$ 枚举支撑#linebreak() $||x||_1$ 用三角不等式凑下界#linebreak() $||x||_2$ 用 Cauchy–Schwarz 取等条件。
+  + #strong[凸集 / 凸包 / 分离]：凸包用权重非负且和为 1 写线性不等式#linebreak() 严格分离用 $max_C < b < min_D$#linebreak() 支撑线用过边界点的半空间。
+  + #strong[凸函数 / 强凸 / 下水平集]：二阶条件看 Hessian 特征值#linebreak() 下水平集均凸不能推凸（反例 $x^3$）#linebreak() 一范数下强凸两定义不等价（反例 $1/2||x||_1^2$）。
+  + #strong[建模 / 对偶 / KKT]：先化简约束再判标准形#linebreak() L1 / L∞ 拟合引入 $u_i $ / $t$#linebreak() LP 对偶用 $L$ 在 $x>=0$ 上下确界#linebreak() KKT 的乘子可为 0。
 ]
 
 #drill("补充练 1：收敛速度")[
   $e_k = 2^(-2^k)$ 是否二次收敛？若 $f(x_k) - f^* <= 2/sqrt(k)$，要使目标误差 $<= 0.1$ 至少取多大 $k$？
-  #answer[$e_(k+1) = 2^(-2^(k+1)) = (2^(-2^k))^2 = e_k^2$，故 $e_(k+1)/e_k^2 = 1$，Q-二次收敛；$2/sqrt(k) <= 0.1 => sqrt(k) >= 20 => k >= 400$。]
+  #answer[$e_(k+1) = 2^(-2^(k+1)) = (2^(-2^k))^2 = e_k^2$，故 $e_(k+1)/e_k^2 = 1$，Q-二次收敛#linebreak() $2/sqrt(k) <= 0.1 => sqrt(k) >= 20 => k >= 400$。]
 ]
 
 #drill("补充练 2：稀疏优化")[
   $x_1 + 2x_2 = 2$。分别求使 $||x||_0$、$||x||_1$、$||x||_2$ 最小的解。
-  #answer[$||x||_0$：$(2,0)^T$ 或 $(0,1)^T$，最小 1；$||x||_1$：由 $2 <= 2||x||_1 - |x_1|$ 得 $||x||_1 >= 1$，取等需 $x_1=0$，解 $(0,1)^T$；$||x||_2$：Cauchy 得 $>= 2/sqrt(5)$，取等 $x = t(1,2)^T$，$t=2/5$，解 $(2/5,4/5)^T$。]
+  #answer[$||x||_0$：$(2,0)^T$ 或 $(0,1)^T$，最小 1#linebreak() $||x||_1$：由 $2 <= 2||x||_1 - |x_1|$ 得 $||x||_1 >= 1$，取等需 $x_1=0$，解 $(0,1)^T$#linebreak() $||x||_2$：Cauchy 得 $>= 2/sqrt(5)$，取等 $x = t(1,2)^T$，$t=2/5$，解 $(2/5,4/5)^T$。]
 ]
 
 #drill("补充练 3：凸集与分离")[
-  $S = {(0,0),(2,0),(0,1)}$。写出 $op("conv") S$ 的线性不等式；判断 $(1,1/2)$ 是否在凸包中并写出凸组合；用 $x_1 = b$ 严格分离圆盘 $||x||_2 <= 1$ 与 $||x-(4,0)^T||_2 <= 1$。
-  #answer[$op("conv") S = {x_1 >= 0, x_2 >= 0, x_1 + 2x_2 <= 2}$；$(1,1/2) = 0*(0,0) + 1/2*(2,0) + 1/2*(0,1)$，在斜边上；严格分离需 $1 < b < 3$。]
+  $S = {(0,0),(2,0),(0,1)}$。写出 $op("conv") S$ 的线性不等式#linebreak() 判断 $(1,1/2)$ 是否在凸包中并写出凸组合#linebreak() 用 $x_1 = b$ 严格分离圆盘 $||x||_2 <= 1$ 与 $||x-(4,0)^T||_2 <= 1$。
+  #answer[$op("conv") S = {x_1 >= 0, x_2 >= 0, x_1 + 2x_2 <= 2}$#linebreak() $(1,1/2) = 0*(0,0) + 1/2*(2,0) + 1/2*(0,1)$，在斜边上#linebreak() 严格分离需 $1 < b < 3$。]
 ]
 
 #drill("补充练 4：下水平集与 Jensen")[
-  判断“下水平集均为凸集”能否推出函数凸，并给出反例；对 $f(x) = x^2$ 与 $X$ 等概率取 $-1,1,3$ 验证 Jensen 不等式。
+  判断“下水平集均为凸集”能否推出函数凸，并给出反例#linebreak() 对 $f(x) = x^2$ 与 $X$ 等概率取 $-1,1,3$ 验证 Jensen 不等式。
   #answer[不能。反例 $g(x) = x^3$：下水平集 $(-infinity, root(3,alpha)]$ 均为凸集，但 $g(-1) = -1 > -4 = (g(-2)+g(0))/2$。$E X = 1$，$f(E X) = 1 <= 11/3 = E f(X)$。]
 ]
 
 #drill("补充练 5：二次函数凸性")[
-  $f(x_1,x_2) = x_1^2 + 2a x_1 x_2 + x_2^2 - 2x_1$。求 Hessian 特征值，确定 $f$ 凸的 $a$ 范围；$a = 1$ 时限制在 $(t,-t)$ 上说明为什么不严格凸。
-  #answer[$nabla^2 f = mat(2, 2a; 2a, 2)$，特征值 $2 plus.minus 2a$；半正定 $<=> -1 <= a <= 1$。$a=1$ 时 $f(t,-t) = -2t$ 为线性，取等号，故不严格凸。]
+  $f(x_1,x_2) = x_1^2 + 2a x_1 x_2 + x_2^2 - 2x_1$。求 Hessian 特征值，确定 $f$ 凸的 $a$ 范围#linebreak() $a = 1$ 时限制在 $(t,-t)$ 上说明为什么不严格凸。
+  #answer[$nabla^2 f = mat(2, 2a; 2a, 2)$，特征值 $2 plus.minus 2a$#linebreak() 半正定 $<=> -1 <= a <= 1$。$a=1$ 时 $f(t,-t) = -2t$ 为线性，取等号，故不严格凸。]
 ]
 
 #drill("补充练 6：强凸一范数反例")[
   $f(x) = 1/2||x||_1^2$ 在 $RR^2$ 上。验证定义 1（$m=1$），并用 $x=(1,0)^T, y=(0,1)^T$ 说明定义 2 不成立。
-  #answer[$f - 1/2||x||_1^2 = 0$ 凸，定义 1 成立；$f(x)=f(y)=f((1/2,1/2))=1/2$，$||x-y||_1 = 2$；定义 2 右端 $= 1/2 - m/8 * 4 = 1/2 - m/2 < 1/2$ 对任意 $m>0$，不成立。]
+  #answer[$f - 1/2||x||_1^2 = 0$ 凸，定义 1 成立#linebreak() $f(x)=f(y)=f((1/2,1/2))=1/2$，$||x-y||_1 = 2$#linebreak() 定义 2 右端 $= 1/2 - m/8 * 4 = 1/2 - m/2 < 1/2$ 对任意 $m>0$，不成立。]
 ]
 
 #drill("补充练 7：LP 对偶与弱对偶")[
-  $min x_1 + 2x_2$ s.t. $x_1 + x_2 = 3, x_1, x_2 >= 0$。写出对偶并求解；验证 $(3,0)^T$ 最优。
+  $min x_1 + 2x_2$ s.t. $x_1 + x_2 = 3, x_1, x_2 >= 0$。写出对偶并求解#linebreak() 验证 $(3,0)^T$ 最优。
   #answer[引入自由乘子 $y$：$L = 3y + (1-y)x_1 + (2-y)x_2$，对偶 $max 3y$ s.t. $y <= 1, y <= 2$。$y^*=1$，对偶值 3。对任意可行 $x>=0$，$x_1+2x_2 >= 3$，$(3,0)$ 达到下界 3，故最优。]
 ]
 
 #drill("补充练 8：KKT 与有效约束乘子")[
-  $min 1/2(x-3)^2$ s.t. $0 <= x <= 1$。求 $x^*$ 与乘子；若目标换成 $1/2(x-1)^2$，乘子又如何？
+  $min 1/2(x-3)^2$ s.t. $0 <= x <= 1$。求 $x^*$ 与乘子#linebreak() 若目标换成 $1/2(x-1)^2$，乘子又如何？
   #answer[目标中心 3：$x^*=1$，$lambda_1=0$（约束 $-x<=0$），$lambda_2=2$（约束 $x-1<=0$）。目标中心 1：$x^*=1$，$lambda_1=lambda_2=0$——约束 $x<=1$ 有效但乘子为 0。]
 ]
 
@@ -285,9 +285,9 @@
   #linebreak()
   (2) $A = op("diag")(3, 4)$ 的 $||A||_2 = underline(#h(2em))$，$||A||_F = underline(#h(2em))$，$kappa_2(A) = underline(#h(2em))$。
   #linebreak()
-  (3) 最小二乘问题 $min ||A x - b||_2$ 的正规方程为 $underline(#h(5em))$；其残差 $r = b - A x$ 满足 $underline(#h(4em))$。
+  (3) 最小二乘问题 $min ||A x - b||_2$ 的正规方程为 $underline(#h(5em))$#linebreak() 其残差 $r = b - A x$ 满足 $underline(#h(4em))$。
   #linebreak()
-  (4) SOR 迭代收敛的必要条件是 $underline(#h(3em))$；若 $A$ 实对称正定且 $underline(#h(3em))$，则 SOR 收敛。
+  (4) SOR 迭代收敛的必要条件是 $underline(#h(3em))$#linebreak() 若 $A$ 实对称正定且 $underline(#h(3em))$，则 SOR 收敛。
 ]
 
 #qhead(2, 8)[范数与条件数]
@@ -299,7 +299,7 @@
 #qhead(3, 10)[直接法]
 (1) 对 $A = mat(2, 1, 1; 4, 3, 3; 2, 3, 5)$ 作 Doolittle 分解 $A = L U$。（5 分）
 (2) 设 $b = (1, 2, 3)^T$，用 (1) 的分解解 $A x = b$ 并验算 $A x = b$。（2 分）
-(3) 判断 $B = mat(4, 2, 4; 2, 5, 4; 4, 4, 6)$ 是否对称正定；若是，求 Cholesky 分解 $B = G G^T$（$G$ 对角元为正）。（3 分）
+(3) 判断 $B = mat(4, 2, 4; 2, 5, 4; 4, 4, 6)$ 是否对称正定#linebreak() 若是，求 Cholesky 分解 $B = G G^T$（$G$ 对角元为正）。（3 分）
 
 #qhead(4, 8)[迭代法]
 设 $A = mat(4, -1, 0; -1, 4, -1; 0, -1, 4)$，$b = (2, 0, 2)^T$。
@@ -325,11 +325,11 @@
 
 #qhead(8, 8)[非线性方程]
 (1) 用二分法求 $f(x) = x^3 - 2x - 5 = 0$ 在 $[2, 3]$ 内的根，做 3 次二分，写出每次的区间，并给出以第 3 次区间中点为近似根时的绝对误差上界。（3 分）
-(2) 方程 $x^2 - 5x + 4 = 0$ 在 $[1, 2]$ 内有一根。取迭代 $x_(k+1) = (x_k^2 + 4)/5$，验证它在 $[1, 2]$ 上全局收敛，并求收敛阶；取 $x_0 = 1.5$ 计算 $x_1, x_2$。（3 分）
+(2) 方程 $x^2 - 5x + 4 = 0$ 在 $[1, 2]$ 内有一根。取迭代 $x_(k+1) = (x_k^2 + 4)/5$，验证它在 $[1, 2]$ 上全局收敛，并求收敛阶#linebreak() 取 $x_0 = 1.5$ 计算 $x_1, x_2$。（3 分）
 (3) 对 $f(x) = x^2 - 2$ 用牛顿法，取 $x_0 = 2$，计算 $x_1, x_2$，并写出该迭代的收敛阶与渐近误差常数。（2 分）
 
 #qhead(9, 8)[插值与误差]
-(1) 已知 $f(0)=1, f(1)=2, f(2)=5$，作差商表并求二次 Newton 插值多项式 $N_2(x)$；用 $N_2$ 计算 $f(1.5)$ 的近似值。（4 分）
+(1) 已知 $f(0)=1, f(1)=2, f(2)=5$，作差商表并求二次 Newton 插值多项式 $N_2(x)$#linebreak() 用 $N_2$ 计算 $f(1.5)$ 的近似值。（4 分）
 (2) 设 $f in C^3[0, 2]$，用节点 $0, 1, 2$ 作二次插值，写出插值余项 $R_2(x)$ 的表达式。（2 分）
 (3) 对 $f(x) = 1/(1+x)$ 在 $[0, 2]$ 上用节点 $0, 1, 2$ 作分段线性插值，利用 $|f''(x)| <= 2$ 估计最大误差上界。（2 分）
 
@@ -340,7 +340,7 @@
 
 #qhead(11, 8)[凸性与典型优化问题]
 (1) 判断下列函数在 $RR^2$ 上是否为凸函数，并说明理由：
-  (a) $f_1(x, y) = x^2 + y^4$；(b) $f_2(x, y) = x y$。（2 分）
+  (a) $f_1(x, y) = x^2 + y^4$#linebreak() (b) $f_2(x, y) = x y$。（2 分）
 (2) 将 $min_(x in RR^n) ||A x - b||_1 + ||x||_infinity$ 转化为线性规划，写出变量与约束。（3 分）
 (3) 写出下列 QCQP 的 SDP 松弛：
   $ min_(x in RR^n) x^T A_0 x + 2 b_0^T x quad "s.t." quad x^T A_1 x + 2 b_1^T x + c_1 <= 0, $
@@ -364,9 +364,9 @@
   #linebreak()
   (2) $A = op("diag")(2, 5)$ 的 $||A||_1 = underline(#h(2em))$，$||A||_infinity = underline(#h(2em))$，$||A||_2 = underline(#h(2em))$。
   #linebreak()
-  (3) 最小二乘残差 $r = b - A x$ 与 $op("range")(A)$ 的关系是 $underline(#h(4em))$；解集为 $underline(#h(4em))$。
+  (3) 最小二乘残差 $r = b - A x$ 与 $op("range")(A)$ 的关系是 $underline(#h(4em))$#linebreak() 解集为 $underline(#h(4em))$。
   #linebreak()
-  (4) SOR 迭代中 $omega = 1$ 时退化为 $underline(#h(3em))$ 迭代；若 $A$ 实对称正定且 $0 < omega < 2$，则 SOR $underline(#h(3em))$。
+  (4) SOR 迭代中 $omega = 1$ 时退化为 $underline(#h(3em))$ 迭代#linebreak() 若 $A$ 实对称正定且 $0 < omega < 2$，则 SOR $underline(#h(3em))$。
 ]
 
 #qhead(2, 8)[范数与条件数]
@@ -378,7 +378,7 @@
 #qhead(3, 10)[直接法]
 (1) 对 $A = mat(1, 2, 1; 2, 5, 3; 1, 3, 4)$ 作 Doolittle 分解 $A = L U$。（5 分）
 (2) 设 $b = (1, 2, 3)^T$，用 (1) 的分解解 $A x = b$ 并验算。（2 分）
-(3) 判断 $B = mat(9, 3, 3; 3, 5, 1; 3, 1, 2)$ 是否对称正定；若是，求 Cholesky 分解 $B = G G^T$。（3 分）
+(3) 判断 $B = mat(9, 3, 3; 3, 5, 1; 3, 1, 2)$ 是否对称正定#linebreak() 若是，求 Cholesky 分解 $B = G G^T$。（3 分）
 
 #qhead(4, 8)[迭代法]
 设 $A = mat(3, -1; -1, 2)$。
@@ -403,7 +403,7 @@
 
 #qhead(8, 8)[非线性方程]
 (1) 用二分法求 $f(x) = x^3 - x - 2 = 0$ 在 $[1, 2]$ 内的根，做 3 次二分，写出每次区间与近似根、误差上界。（3 分）
-(2) 取 $g(x) = (x + 2)/(x + 1)$ 迭代求 $x^2 = 2$ 的正根，验证在 $[1, 2]$ 上全局收敛，求收敛阶；取 $x_0 = 1.5$ 计算 $x_1, x_2$。（3 分）
+(2) 取 $g(x) = (x + 2)/(x + 1)$ 迭代求 $x^2 = 2$ 的正根，验证在 $[1, 2]$ 上全局收敛，求收敛阶#linebreak() 取 $x_0 = 1.5$ 计算 $x_1, x_2$。（3 分）
 (3) 对 $f(x) = x^2 - 3$ 用牛顿法，取 $x_0 = 2$，计算 $x_1, x_2$，写出二阶收敛的渐近常数。（2 分）
 
 #qhead(9, 8)[插值与误差]
@@ -429,13 +429,13 @@
 = 模拟考卷 A 详解
 
 #answer[#strong[第 1 题（8 分）]]
-(1) $||x||_1 = 0+3+4 = 7$；$||x||_2 = sqrt(0+9+16) = 5$；$||x||_infinity = 4$。
+(1) $||x||_1 = 0+3+4 = 7$#linebreak() $||x||_2 = sqrt(0+9+16) = 5$#linebreak() $||x||_infinity = 4$。
 #linebreak()
-(2) 对角矩阵的算子范数等于对角元绝对值的最大值：$||A||_2 = 4$；$||A||_F = sqrt(9+16) = 5$；$A^(-1) = op("diag")(1/3, 1/4)$，$||A^(-1)||_2 = 1/3$，$kappa_2 = 4/(1/3) = 4/3$。
+(2) 对角矩阵的算子范数等于对角元绝对值的最大值：$||A||_2 = 4$#linebreak() $||A||_F = sqrt(9+16) = 5$#linebreak() $A^(-1) = op("diag")(1/3, 1/4)$，$||A^(-1)||_2 = 1/3$，$kappa_2 = 4/(1/3) = 4/3$。
 #linebreak()
-(3) $A^T A x = A^T b$；$A^T r = 0$（即 $r perp op("range")(A)$）。
+(3) $A^T A x = A^T b$#linebreak() $A^T r = 0$（即 $r perp op("range")(A)$）。
 #linebreak()
-(4) $0 < omega < 2$；$0 < omega < 2$ 时 SOR 收敛。
+(4) $0 < omega < 2$#linebreak() $0 < omega < 2$ 时 SOR 收敛。
 
 #answer[#strong[第 2 题（8 分）]]
 (1) 列和均为 $3$，行和均为 $3$，故 $||A||_1 = ||A||_infinity = 3$。
@@ -448,18 +448,18 @@ $kappa_2(A) = sigma_max/sigma_min = 3/1 = 3$（$A$ 对称正定，奇异值为�
 (3) 由算子范数相容性，$1 = ||I|| = ||A A^(-1)|| <= ||A|| ||A^(-1)||$，故 $||A^(-1)|| >= 1/(||A||)$。
 
 #answer[#strong[第 3 题（10 分）]]
-(1) 第 1 行 $u_(1 j) = a_(1 j) = (2, 1, 1)$；第 1 列 $l_(2 1) = 4/2 = 2$，$l_(3 1) = 2/2 = 1$。
+(1) 第 1 行 $u_(1 j) = a_(1 j) = (2, 1, 1)$#linebreak() 第 1 列 $l_(2 1) = 4/2 = 2$，$l_(3 1) = 2/2 = 1$。
 #linebreak()
-$u_(2 2) = 3 - 2(1) = 1$，$u_(2 3) = 3 - 2(1) = 1$；$l_(3 2) = (3 - 1(1))/1 = 2$。
+$u_(2 2) = 3 - 2(1) = 1$，$u_(2 3) = 3 - 2(1) = 1$#linebreak() $l_(3 2) = (3 - 1(1))/1 = 2$。
 #linebreak()
 $u_(3 3) = 5 - 1(1) - 2(1) = 2$。故
 $ L = mat(1,0,0; 2,1,0; 1,2,1), quad U = mat(2,1,1; 0,1,1; 0,0,2). $
-(2) $L y = b$：$y_1 = 1$；$2 y_1 + y_2 = 2 => y_2 = 0$；$y_1 + 2 y_2 + y_3 = 3 => y_3 = 2$。
-$U x = y$：$2 x_3 = 2 => x_3 = 1$；$x_2 + x_3 = 0 => x_2 = -1$；$2 x_1 + x_2 + x_3 = 1 => 2 x_1 = 1 => x_1 = 1/2$。
+(2) $L y = b$：$y_1 = 1$#linebreak() $2 y_1 + y_2 = 2 => y_2 = 0$#linebreak() $y_1 + 2 y_2 + y_3 = 3 => y_3 = 2$。
+$U x = y$：$2 x_3 = 2 => x_3 = 1$#linebreak() $x_2 + x_3 = 0 => x_2 = -1$#linebreak() $2 x_1 + x_2 + x_3 = 1 => 2 x_1 = 1 => x_1 = 1/2$。
 故 $x = (1/2, -1, 1)^T$。验算 $A x = (1 - 1 + 1, 2 - 3 + 3, 1 - 3 + 5)^T = (1, 2, 3)^T = b$。
 #linebreak()
-(3) $B$ 对称；顺序主子式 $Delta_1 = 4 > 0$，$Delta_2 = 20 - 4 = 16 > 0$，$det B = 4(30 - 16) - 2(12 - 16) + 4(8 - 20) = 56 + 8 - 48 = 16 > 0$，故 SPD。
-Cholesky：$g_11 = 2$，$g_21 = 1$，$g_31 = 2$；$g_22 = sqrt(5 - 1) = 2$；$g_32 = (4 - 2*1)/2 = 1$；$g_33 = sqrt(6 - 4 - 1) = 1$。
+(3) $B$ 对称#linebreak() 顺序主子式 $Delta_1 = 4 > 0$，$Delta_2 = 20 - 4 = 16 > 0$，$det B = 4(30 - 16) - 2(12 - 16) + 4(8 - 20) = 56 + 8 - 48 = 16 > 0$，故 SPD。
+Cholesky：$g_11 = 2$，$g_21 = 1$，$g_31 = 2$#linebreak() $g_22 = sqrt(5 - 1) = 2$#linebreak() $g_32 = (4 - 2*1)/2 = 1$#linebreak() $g_33 = sqrt(6 - 4 - 1) = 1$。
 $ G = mat(2,0,0; 1,2,0; 2,1,1), quad G G^T = B. $
 
 #answer[#strong[第 4 题（8 分）]]
@@ -486,7 +486,7 @@ $ x_2 = x_1 + alpha_1 p_1 = (1/4, 1/2) + 4/11(-7/16, 3/8) = (1/11, 7/11)^T. $
 $ r_2 = r_1 - alpha_1 A p_1 = (-1/2, 1/4) - 4/11(-11/8, 11/16) = (-1/2 + 1/2, 1/4 - 1/4) = 0. $
 $A x_2 = 1/11(4*1+7, 1+21) = 1/11(11,22) = (1,2)^T = b$。
 #linebreak()
-(3) CG 每步产生新的非零 A-共轭方向，它们线性无关，至多 $n$ 个；产生 $n$ 个时构成 $RR^n$ 的 A-共轭基，共轭方向法保证 $x_n = x^*$。
+(3) CG 每步产生新的非零 A-共轭方向，它们线性无关，至多 $n$ 个#linebreak() 产生 $n$ 个时构成 $RR^n$ 的 A-共轭基，共轭方向法保证 $x_n = x^*$。
 
 #answer[#strong[第 6 题（10 分）]]
 (1) $A = mat(1,1; 1,2; 1,3)$，$b = (2,3,5)^T$。
@@ -505,7 +505,7 @@ $ Q = H_1 H_2 = mat(-1/3, -2/3, -2/3; -2/3, -1/3, 2/3; -2/3, 2/3, -1/3)$。验�
 
 #answer[#strong[第 7 题（8 分）]]
 (1) $A^T A = mat(36,0; 0,64)$，特征值 $64, 36$，奇异值 $sigma_1 = 8, sigma_2 = 6$（降序）。
-$sigma_1 = 8$：$v_1 = (0,1)^T$，$u_1 = A v_1/8 = (0,0,1)^T$；
+$sigma_1 = 8$：$v_1 = (0,1)^T$，$u_1 = A v_1/8 = (0,0,1)^T$#linebreak() 
 $sigma_2 = 6$：$v_2 = (1,0)^T$，$u_2 = A v_2/6 = (1,0,0)^T$。
 紧致 SVD：$A = U_r Sigma_r V_r^T$，其中 $U_r = mat(0,1; 0,0; 1,0)$，$Sigma_r = op("diag")(8,6)$，$V_r = mat(0,1; 1,0)$（按 $sigma_1, sigma_2$ 排列）。
 #linebreak()
@@ -518,16 +518,16 @@ $op("range")(A) = op("span"){(1,0,0)^T, (0,0,1)^T}$，$r$ 与两者点积均为 
 
 #answer[#strong[第 8 题（8 分）]]
 (1) $f(2) = 8 - 4 - 5 = -1 < 0$，$f(3) = 27 - 6 - 5 = 16 > 0$。
-第 1 次中点 $2.5$：$f(2.5) = 15.625 - 5 - 5 = 5.625 > 0$，区间 $[2, 2.5]$；
-第 2 次中点 $2.25$：$f(2.25) = 11.390625 - 4.5 - 5 = 1.890625 > 0$，区间 $[2, 2.25]$；
+第 1 次中点 $2.5$：$f(2.5) = 15.625 - 5 - 5 = 5.625 > 0$，区间 $[2, 2.5]$#linebreak() 
+第 2 次中点 $2.25$：$f(2.25) = 11.390625 - 4.5 - 5 = 1.890625 > 0$，区间 $[2, 2.25]$#linebreak() 
 第 3 次中点 $2.125$：$f(2.125) = 9.595703 - 4.25 - 5 = 0.345703 > 0$，区间 $[2, 2.125]$。
 取中点 $x_3 = 2.0625$，误差上界 $(2.125 - 2)/2 = 1/16 = 0.0625$。
 #linebreak()
-(2) $g(x) = (x^2+4)/5$。$x in [1,2]$ 时 $g(x) in [1, 8/5] subset [1,2]$；$g'(x) = 2x/5$，在 $[1,2]$ 上 $|g'| <= 4/5 < 1$，故全局收敛。根 $x^* = 1$（另一根 4 在区间外）；$g'(1) = 2/5 != 0$，故为 1 阶收敛，常数 $2/5$。
-$x_1 = (1.5^2 + 4)/5 = (2.25+4)/5 = 1.25$；$x_2 = (1.5625+4)/5 = 1.1125$。
+(2) $g(x) = (x^2+4)/5$。$x in [1,2]$ 时 $g(x) in [1, 8/5] subset [1,2]$#linebreak() $g'(x) = 2x/5$，在 $[1,2]$ 上 $|g'| <= 4/5 < 1$，故全局收敛。根 $x^* = 1$（另一根 4 在区间外）#linebreak() $g'(1) = 2/5 != 0$，故为 1 阶收敛，常数 $2/5$。
+$x_1 = (1.5^2 + 4)/5 = (2.25+4)/5 = 1.25$#linebreak() $x_2 = (1.5625+4)/5 = 1.1125$。
 #linebreak()
 (3) $x_(k+1) = x_k - (x_k^2 - 2)/(2 x_k) = 1/2(x_k + 2/x_k)$。
-$x_1 = 1/2(2 + 1) = 3/2$；$x_2 = 1/2(3/2 + 4/3) = 1/2(17/6) = 17/12$。
+$x_1 = 1/2(2 + 1) = 3/2$#linebreak() $x_2 = 1/2(3/2 + 4/3) = 1/2(17/6) = 17/12$。
 局部二阶收敛，常数 $|f''(sqrt(2))|/(2|f'(sqrt(2))|) = 2/(2*(2 sqrt(2))) = 1/(2 sqrt(2)) = sqrt(2)/4$。
 
 #answer[#strong[第 9 题（8 分）]]
@@ -537,12 +537,12 @@ $N_2(1.5) = 3.25$（若 $f(x) = x^2+1$，这是精确值）。
 #linebreak()
 (2) $R_2(x) = (f'''(xi))/(3!) x(x-1)(x-2)$，$xi in (0, 2)$，$x in (0, 2)$。
 #linebreak()
-(3) $f''(x) = 2/(1+x)^3$，$max_(0 <= x <= 2) |f''| = 2$；节点等距 $h = 1$，故
+(3) $f''(x) = 2/(1+x)^3$，$max_(0 <= x <= 2) |f''| = 2$#linebreak() 节点等距 $h = 1$，故
 $ max |f - I_h| <= (M_2 h^2)/8 = (2*1^2)/8 = 1/4. $
 （更精确地分两段，每段长 1，故 $h=1$。）
 
 #answer[#strong[第 10 题（8 分）]]
-(1) 公式关于 $[-1,1]$ 对称，系数和 $1/3+4/3+1/3 = 2$（对 $f=1$ 精确）；$f=x$ 两边 0；$f=x^2$ 左边 $2/3$，右边 $(1/3)(1+0+1) = 2/3$；$f=x^3$ 两边 0（精确）；$f=x^4$ 左边 $2/5$，右边 $(1/3)(1+0+1) = 2/3 != 2/5$。故代数精度为 3；这是 Simpson 公式（$n=2$）。
+(1) 公式关于 $[-1,1]$ 对称，系数和 $1/3+4/3+1/3 = 2$（对 $f=1$ 精确）#linebreak() $f=x$ 两边 0#linebreak() $f=x^2$ 左边 $2/3$，右边 $(1/3)(1+0+1) = 2/3$#linebreak() $f=x^3$ 两边 0（精确）#linebreak() $f=x^4$ 左边 $2/5$，右边 $(1/3)(1+0+1) = 2/3 != 2/5$。故代数精度为 3#linebreak() 这是 Simpson 公式（$n=2$）。
 #linebreak()
 (2) 精确值 $integral_0^1 x^2 dif x = 1/3$。
 $T_1 = (1)/(2)[0 + 1] = 1/2$。
@@ -553,7 +553,7 @@ $S_1 = (4 T_2 - T_1)/3 = (4*3/8 - 1/2)/3 = (3/2 - 1/2)/3 = 1/3$。
 $S_2 = (4 T_4 - T_2)/3 = (4*11/32 - 3/8)/3 = (11/8 - 3/8)/3 = 1/3$。
 故 $S_2 = 1/3$（正等于精确值）。
 #linebreak()
-(3) 高阶 NC 系数出现负数，导致不稳定：函数值的小扰动会被放大（$|sum A_i delta_i|$ 不受 $b-a$ 控制）；且高阶等距插值有 Runge 现象，收敛性无保证。故 $n>=8$ 不用于实际计算。
+(3) 高阶 NC 系数出现负数，导致不稳定：函数值的小扰动会被放大（$|sum A_i delta_i|$ 不受 $b-a$ 控制）#linebreak() 且高阶等距插值有 Runge 现象，收敛性无保证。故 $n>=8$ 不用于实际计算。
 
 #answer[#strong[第 11 题（8 分）]]
 (1) (a) $nabla^2 f_1 = op("diag")(2, 12 y^2) >= 0$ 对任意 $(x,y)$，故 $f_1$ 凸（实际上 $y^4$ 严格凸，$x^2+y^4$ 严格凸）。
@@ -561,15 +561,15 @@ $S_2 = (4 T_4 - T_2)/3 = (4*11/32 - 3/8)/3 = (11/8 - 3/8)/3 = 1/3$。
 #linebreak()
 (2) 引入 $u in RR^m$ 满足 $u_i >= |(A x - b)_i|$，$t >= 0$ 满足 $-t <= x_i <= t$（即 $||x||_infinity <= t$）：
 $ min_(x,u,t) bold(1)^T u + t quad "s.t." quad -u <= A x - b <= u, quad -t bold(1) <= x <= t bold(1), quad u >= 0, quad t >= 0. $
-目标与约束均线性，是 LP；$x$ 自由（也可拆 $x = x^+ - x^-$）。
+目标与约束均线性，是 LP#linebreak() $x$ 自由（也可拆 $x = x^+ - x^-$）。
 #linebreak()
 (3) 令 $X = x x^T$，$tilde(X) = mat(X, x; x^T, 1)$，$tilde(A)_i = mat(A_i, b_i; b_i^T, c_i)$（$i=0,1$）。松弛 $tilde(X) >= 0$（等价于 $X >= x x^T$）并保留 $tilde(X)_(n+1,n+1) = 1$：
 $ min chevron.l tilde(A)_0, tilde(X) chevron.r quad "s.t." quad chevron.l tilde(A)_1, tilde(X) chevron.r <= 0, quad tilde(X) >= 0, quad tilde(X)_(n+1,n+1) = 1. $
-原问题中 $tilde(X)$ 秩为 1；去掉秩 1 约束 / 换成半正定约束即 SDP 松弛，最优值是原问题下界。
+原问题中 $tilde(X)$ 秩为 1#linebreak() 去掉秩 1 约束 / 换成半正定约束即 SDP 松弛，最优值是原问题下界。
 
 #answer[#strong[第 12 题（8 分）]]
 (1) $L(x, lambda) = x^T A x + 2 b^T x + lambda(x^T x - 1) = x^T(A + lambda I) x + 2 b^T x - lambda$，$lambda >= 0$。
-因 $A > 0, lambda >= 0$，$A + lambda I > 0$；令 $nabla_x L = 2(A + lambda I) x + 2 b = 0$，得 $x(lambda) = -(A + lambda I)^(-1) b$。
+因 $A > 0, lambda >= 0$，$A + lambda I > 0$#linebreak() 令 $nabla_x L = 2(A + lambda I) x + 2 b = 0$，得 $x(lambda) = -(A + lambda I)^(-1) b$。
 代入得
 $ g(lambda) = -b^T(A + lambda I)^(-1) b - lambda. $
 故对偶问题
@@ -590,31 +590,31 @@ $ k >= (ln 10^(-6))/(ln(3/4)) = (6 ln 10)/(ln(4/3)) approx 13.8155/0.28768 appro
 = 模拟考卷 B 详解
 
 #answer[#strong[第 1 题（8 分）]]
-(1) $||x||_1 = 2+1+2 = 5$；$||x||_2 = sqrt(4+1+4) = 3$；$||x||_infinity = 2$。
+(1) $||x||_1 = 2+1+2 = 5$#linebreak() $||x||_2 = sqrt(4+1+4) = 3$#linebreak() $||x||_infinity = 2$。
 #linebreak()
-(2) 对角矩阵：$||A||_1 = ||A||_infinity = ||A||_2 = 5$；$||A||_F = sqrt(4+25) = sqrt(29)$。
+(2) 对角矩阵：$||A||_1 = ||A||_infinity = ||A||_2 = 5$#linebreak() $||A||_F = sqrt(4+25) = sqrt(29)$。
 #linebreak()
-(3) $r perp op("range")(A)$（即 $A^T r = 0$）；解集 $x_0 + ker A$（$x_0$ 为任一最小二乘解）。
+(3) $r perp op("range")(A)$（即 $A^T r = 0$）#linebreak() 解集 $x_0 + ker A$（$x_0$ 为任一最小二乘解）。
 #linebreak()
-(4) Gauss–Seidel；收敛。
+(4) Gauss–Seidel#linebreak() 收敛。
 
 #answer[#strong[第 2 题（8 分）]]
-(1) 列和 $4, 4$，行和 $4, 4$，$||A||_1 = ||A||_infinity = 4$。$A$ 特征值 $4, 2$（特征向量 $(1,1)^T,(1,-1)^T$），对称正定，故 $||A||_2 = 4$；$||A||_F = sqrt(9+1+1+9) = sqrt(20) = 2 sqrt(5)$；$kappa_2 = 4/2 = 2$。
+(1) 列和 $4, 4$，行和 $4, 4$，$||A||_1 = ||A||_infinity = 4$。$A$ 特征值 $4, 2$（特征向量 $(1,1)^T,(1,-1)^T$），对称正定，故 $||A||_2 = 4$#linebreak() $||A||_F = sqrt(9+1+1+9) = sqrt(20) = 2 sqrt(5)$#linebreak() $kappa_2 = 4/2 = 2$。
 #linebreak()
 (2) $(||delta x||_2)/(||x + delta x||_2) <= kappa_2(A) (||delta A||_2)/(||A||_2) <= 2 times 10^(-4)$。
 #linebreak()
-(3) 恒等式 $A^(-1) - B^(-1) = A^(-1)(B - A) B^(-1)$；取范数并用相容性：
+(3) 恒等式 $A^(-1) - B^(-1) = A^(-1)(B - A) B^(-1)$#linebreak() 取范数并用相容性：
 $ ||A^(-1) - B^(-1)|| <= ||A^(-1)|| ||B - A|| ||B^(-1)|| = ||A^(-1)|| ||B^(-1)|| ||A - B||. $
 
 #answer[#strong[第 3 题（10 分）]]
-(1) $u_1j = (1,2,1)$；$l_21 = 2, l_31 = 1$；$u_22 = 5 - 4 = 1$，$u_23 = 3 - 2 = 1$；$l_32 = (3 - 1*2)/1 = 1$；$u_33 = 4 - 1*1 - 1*1 = 2$。
+(1) $u_1j = (1,2,1)$#linebreak() $l_21 = 2, l_31 = 1$#linebreak() $u_22 = 5 - 4 = 1$，$u_23 = 3 - 2 = 1$#linebreak() $l_32 = (3 - 1*2)/1 = 1$#linebreak() $u_33 = 4 - 1*1 - 1*1 = 2$。
 $ L = mat(1,0,0; 2,1,0; 1,1,1), quad U = mat(1,2,1; 0,1,1; 0,0,2). $
 (2) $L y = (1,2,3)^T$：$y_1=1$，$2+y_2=2 => y_2=0$，$1+0+y_3=3 => y_3=2$。
 $U x = y$：$2x_3=2 => x_3=1$，$x_2+1=0 => x_2=-1$，$x_1+2(-1)+1=1 => x_1=2$。
 $x = (2,-1,1)^T$，$A x = (2-2+1, 4-5+3, 2-3+4)^T = (1,2,3)^T$。
 #linebreak()
 (3) $B$ 对称，$Delta_1 = 9 > 0$，$Delta_2 = 45 - 9 = 36 > 0$，$det B = 9(10-1) - 3(6-3) + 3(3-15) = 81 - 9 - 36 = 36 > 0$，故 SPD。
-$g_11 = 3$，$g_21 = 1$，$g_31 = 1$；$g_22 = sqrt(5-1) = 2$；$g_32 = (1 - 1*1)/2 = 0$；$g_33 = sqrt(2 - 1 - 0) = 1$。
+$g_11 = 3$，$g_21 = 1$，$g_31 = 1$#linebreak() $g_22 = sqrt(5-1) = 2$#linebreak() $g_32 = (1 - 1*1)/2 = 0$#linebreak() $g_33 = sqrt(2 - 1 - 0) = 1$。
 $ G = mat(3,0,0; 1,2,0; 1,0,1). $
 
 #answer[#strong[第 4 题（8 分）]]
@@ -627,22 +627,22 @@ $omega = 1.8 in (0, 2)$：SOR 收敛。
 $omega = 2.2 > 2$：不满足 SOR 收敛的必要条件 $0 < omega < 2$，故 SOR 不收敛。
 
 #answer[#strong[第 5 题（8 分）]]
-(1) $r_0 = p_0 = (2,0)^T$；$A p_0 = (4,2)^T$；$r_0^T r_0 = 4$，$p_0^T A p_0 = 8$，$alpha_0 = 1/2$；
-$x_1 = (1,0)^T$；$r_1 = (2,0)^T - 1/2(4,2)^T = (0,-1)^T$；$r_1^T r_1 = 1$，$beta_0 = 1/4$；
+(1) $r_0 = p_0 = (2,0)^T$#linebreak() $A p_0 = (4,2)^T$#linebreak() $r_0^T r_0 = 4$，$p_0^T A p_0 = 8$，$alpha_0 = 1/2$#linebreak() 
+$x_1 = (1,0)^T$#linebreak() $r_1 = (2,0)^T - 1/2(4,2)^T = (0,-1)^T$#linebreak() $r_1^T r_1 = 1$，$beta_0 = 1/4$#linebreak() 
 $p_1 = (0,-1)^T + 1/4(2,0)^T = (1/2, -1)^T$。
 #linebreak()
-(2) $A p_1 = (2*1/2 - 1, 1/2 - 2)^T = (0, -3/2)^T$；$p_1^T A p_1 = (1/2)(0) + (-1)(-3/2) = 3/2$；
-$alpha_1 = 1/(3/2) = 2/3$；$x_2 = (1,0)^T + 2/3(1/2,-1)^T = (4/3, -2/3)^T$；
+(2) $A p_1 = (2*1/2 - 1, 1/2 - 2)^T = (0, -3/2)^T$#linebreak() $p_1^T A p_1 = (1/2)(0) + (-1)(-3/2) = 3/2$#linebreak() 
+$alpha_1 = 1/(3/2) = 2/3$#linebreak() $x_2 = (1,0)^T + 2/3(1/2,-1)^T = (4/3, -2/3)^T$#linebreak() 
 $r_2 = r_1 - alpha_1 A p_1 = (0,-1)^T - 2/3(0,-3/2)^T = (0,0)^T$。
 $A x_2 = (8/3 - 2/3, 4/3 - 4/3)^T = (2,0)^T = b$，故 $x_2$ 为精确解。
 #linebreak()
-(3) 至多 $l$ 步。构造 $q(lambda) = product_(i=1)^l (1 - lambda/lambda_i)$（$lambda_i$ 为互异特征值），$q(0)=1$ 且 $q(A)=0$；CG 的多项式最优性给 $||x_l - x^*||_A <= ||q(A)(x_0-x^*)||_A = 0$。
+(3) 至多 $l$ 步。构造 $q(lambda) = product_(i=1)^l (1 - lambda/lambda_i)$（$lambda_i$ 为互异特征值），$q(0)=1$ 且 $q(A)=0$#linebreak() CG 的多项式最优性给 $||x_l - x^*||_A <= ||q(A)(x_0-x^*)||_A = 0$。
 
 #answer[#strong[第 6 题（10 分）]]
 (1) $A = mat(1,1; 1,2; 1,3)$，$b = (1,2,4)^T$。$A^T A = mat(3,6; 6,14)$，$A^T b = (7, 17)^T$。
-$det = 6$：$a = (14*7 - 6*17)/6 = (98 - 102)/6 = -2/3$；$c = (-6*7 + 3*17)/6 = (-42 + 51)/6 = 3/2$。
-$A x = (-2/3+3/2, -2/3+3, -2/3+9/2)^T = (5/6, 7/3, 23/6)^T$；$r = b - A x = (1/6, -1/3, 1/6)^T$；
-$r^T r = 1/6$；$A^T r = (1/6-1/3+1/6, 1/6-2/3+1/2)^T = (0,0)^T$。
+$det = 6$：$a = (14*7 - 6*17)/6 = (98 - 102)/6 = -2/3$#linebreak() $c = (-6*7 + 3*17)/6 = (-42 + 51)/6 = 3/2$。
+$A x = (-2/3+3/2, -2/3+3, -2/3+9/2)^T = (5/6, 7/3, 23/6)^T$#linebreak() $r = b - A x = (1/6, -1/3, 1/6)^T$#linebreak() 
+$r^T r = 1/6$#linebreak() $A^T r = (1/6-1/3+1/6, 1/6-2/3+1/2)^T = (0,0)^T$。
 #linebreak()
 (2) 第一列 $a = (1,2,2)^T$，同 A 卷第 6(2) 得 $H_1 C = mat(-3,0; 0,0; 0,-3)$，再取 $H_2 = mat(1,0,0; 0,0,1; 0,1,0)$，
 $ R = H_2 H_1 C = mat(-3,0; 0,-3; 0,0), quad Q = H_1 H_2 = mat(-1/3,-2/3,-2/3; -2/3,-1/3,2/3; -2/3,2/3,-1/3). $
@@ -650,7 +650,7 @@ $Q^T Q = I_3$，$Q R = C$（逐列验证：$C$ 两列分别是 $-3 q_1, -3 q_2$�
 
 #answer[#strong[第 7 题（8 分）]]
 (1) $A^T A = mat(16,0; 0,9)$，奇异值 $sigma_1 = 4, sigma_2 = 3$。
-$sigma_1=4$：$v_1=(1,0)^T$，$u_1 = A v_1/4 = (0,0,1)^T$；
+$sigma_1=4$：$v_1=(1,0)^T$，$u_1 = A v_1/4 = (0,0,1)^T$#linebreak() 
 $sigma_2=3$：$v_2=(0,1)^T$，$u_2 = A v_2/3 = (1,0,0)^T$。
 紧致 SVD：$A = mat(0,1; 0,0; 1,0) mat(4,0; 0,3) mat(1,0; 0,1)$。
 #linebreak()
@@ -663,16 +663,16 @@ $op("range")(A) = op("span"){(0,0,1)^T, (1,0,0)^T}$，$r$ 与两者正交。
 
 #answer[#strong[第 8 题（8 分）]]
 (1) $f(1) = 1-1-2 = -2 < 0$，$f(2) = 8-2-2 = 4 > 0$。
-第 1 次中点 $1.5$：$f(1.5) = 3.375 - 1.5 - 2 = -0.125 < 0$，区间 $[1.5, 2]$；
-第 2 次中点 $1.75$：$f(1.75) = 5.359375 - 3.75 = 1.609375 > 0$，区间 $[1.5, 1.75]$；
+第 1 次中点 $1.5$：$f(1.5) = 3.375 - 1.5 - 2 = -0.125 < 0$，区间 $[1.5, 2]$#linebreak() 
+第 2 次中点 $1.75$：$f(1.75) = 5.359375 - 3.75 = 1.609375 > 0$，区间 $[1.5, 1.75]$#linebreak() 
 第 3 次中点 $1.625$：$f(1.625) = 4.291016 - 3.625 = 0.666016 > 0$，区间 $[1.5, 1.625]$。
 近似根取中点 $1.5625$，误差上界 $(1.625-1.5)/2 = 1/16 = 0.0625$。
 #linebreak()
 (2) $g(x) = (x+2)/(x+1)$。$x in [1,2]$ 时 $g'(x) = -1/(x+1)^2$，$|g'(x)| <= 1/4 < 1$，且 $g([1,2]) = [4/3, 3/2] subset [1,2]$，故全局收敛到 $x^* = sqrt(2)$（另一根 $1 - sqrt(2) < 0$）。
 $g'(sqrt(2)) = -1/(sqrt(2)+1)^2 != 0$，故为 1 阶收敛，常数 $1/(sqrt(2)+1)^2 = (sqrt(2)-1)^2 = 3 - 2 sqrt(2)$。
-$x_1 = (1.5+2)/(1.5+1) = 3.5/2.5 = 1.4$；$x_2 = (1.4+2)/(1.4+1) = 3.4/2.4 = 17/12 approx 1.4167$。
+$x_1 = (1.5+2)/(1.5+1) = 3.5/2.5 = 1.4$#linebreak() $x_2 = (1.4+2)/(1.4+1) = 3.4/2.4 = 17/12 approx 1.4167$。
 #linebreak()
-(3) $x_(k+1) = 1/2(x_k + 3/x_k)$；$x_1 = 1/2(2 + 3/2) = 7/4$；$x_2 = 1/2(7/4 + 12/7) = 1/2(49/28 + 48/28) = 97/56$。
+(3) $x_(k+1) = 1/2(x_k + 3/x_k)$#linebreak() $x_1 = 1/2(2 + 3/2) = 7/4$#linebreak() $x_2 = 1/2(7/4 + 12/7) = 1/2(49/28 + 48/28) = 97/56$。
 常数 $|f''(sqrt(3))|/(2|f'(sqrt(3))|) = 2/(2*2 sqrt(3)) = 1/(2 sqrt(3)) = sqrt(3)/6$。
 
 #answer[#strong[第 9 题（8 分）]]
@@ -688,22 +688,22 @@ $ max |f - I_h| <= (M_2 h^2)/8 = (1*(1/2)^2)/8 = (1)/(32). $
 
 #answer[#strong[第 10 题（8 分）]]
 (1) 对称区间，节点 $plus.minus 1/sqrt(3)$。
-$f=1$：左边 2，右边 $1+1=2$；
-$f=x$：都为 0；
-$f=x^2$：左边 $2/3$，右边 $2*(1/3) = 2/3$；
-$f=x^3$：都为 0；
+$f=1$：左边 2，右边 $1+1=2$#linebreak() 
+$f=x$：都为 0#linebreak() 
+$f=x^2$：左边 $2/3$，右边 $2*(1/3) = 2/3$#linebreak() 
+$f=x^3$：都为 0#linebreak() 
 $f=x^4$：左边 $2/5$，右边 $2*(1/9) = 2/9 != 2/5$。
 故代数精度为 3。
 #linebreak()
 (2) $integral_0^2 x^3 dif x = 4$。
-$T_1 = (2/2)[f(0)+f(2)] = 8$；
-$T_2 = (1/2)[0 + 2 f(1) + f(2)] = 1/2[2 + 8] = 5$；
+$T_1 = (2/2)[f(0)+f(2)] = 8$#linebreak() 
+$T_2 = (1/2)[0 + 2 f(1) + f(2)] = 1/2[2 + 8] = 5$#linebreak() 
 $T_4 = 1/2 T_2 + (h)/(2) sum_("中点") f$，旧 $h=1$，中点 $1/2, 3/2$，值 $1/8, 27/8$，和 $= 28/8 = 7/2$：
 $T_4 = 5/2 + 1/2 * 7/2 = 5/2 + 7/4 = 17/4 = 4.25$。
 单区间 Simpson：$S_1 = (2/6)[f(0) + 4 f(1) + f(2)] = 1/3[0 + 4 + 8] = 4$。
 $S_2 = (4 T_4 - T_2)/3 = (17 - 5)/3 = 4$。两者均等于精确值 4，验证 Simpson 对三次多项式精确。
 #linebreak()
-(3) 系数出现负数时，公式不稳定：设 $f_i$ 有误差 $delta_i$，则误差放大为 $|sum A_i delta_i| <= (sum |A_i|) max |delta_i|$，当 $sum |A_i| > b-a$ 时不受输入误差控制；甚至可能 $sum |A_i|$ 随 $n$ 指数增长。
+(3) 系数出现负数时，公式不稳定：设 $f_i$ 有误差 $delta_i$，则误差放大为 $|sum A_i delta_i| <= (sum |A_i|) max |delta_i|$，当 $sum |A_i| > b-a$ 时不受输入误差控制#linebreak() 甚至可能 $sum |A_i|$ 随 $n$ 指数增长。
 
 #answer[#strong[第 11 题（8 分）]]
 (1) $f_1$：$nabla^2 f_1 = mat(2, -1; -1, 4)$，顺序主子式 $2 > 0$，$det = 8 - 1 = 7 > 0$，正定，故 $f_1$ 严格凸。
@@ -711,7 +711,7 @@ $f_2$：$nabla^2 f_2 = mat(0,1;1,0)$ 特征值 $1, -1$，不定，不凸。
 #linebreak()
 (2) 引入 $u in RR^n$ 满足 $u_i >= |x_i|$（$-u <= x <= u$，$u >= 0$），$t >= 0$ 满足 $x_i <= t$ 且 $-x_i <= t$（即 $-t bold(1) <= x <= t bold(1)$）：
 $ min_(x,u,t) bold(1)^T u + t quad "s.t." quad A x = b, quad -u <= x <= u, quad -t bold(1) <= x <= t bold(1), quad u >= 0, quad t >= 0. $
-注意 $x$ 自由；目标与约束均线性，是 LP。
+注意 $x$ 自由#linebreak() 目标与约束均线性，是 LP。
 #linebreak()
 (3) $lambda_max(A(x)) <= t <==> t I - (A_0 + sum_i x_i A_i) >= 0$，故等价 SDP：
 $ min_(x, t) t quad "s.t." quad t I - sum_(i=1)^n x_i A_i >= A_0. $
@@ -720,15 +720,15 @@ $ min_(x, t) t quad "s.t." quad t I - sum_(i=1)^n x_i A_i >= A_0. $
 #answer[#strong[第 12 题（8 分）]]
 (1) 引入 $z = b - A x$，原问题等价于 $min ||z||_1$ s.t. $A x + z = b$。乘子 $lambda in RR^m$：
 $ L(x, z, lambda) = ||z||_1 + lambda^T(b - A x - z). $
-对 $x$：$inf_x -(A^T lambda)^T x = 0$ 若 $A^T lambda = 0$，否则 $-infinity$；
+对 $x$：$inf_x -(A^T lambda)^T x = 0$ 若 $A^T lambda = 0$，否则 $-infinity$#linebreak() 
 对 $z$：$inf_z (||z||_1 - lambda^T z) = 0$ 若 $||lambda||_infinity <= 1$，否则 $-infinity$。
 故对偶 $ max_lambda b^T lambda quad "s.t." quad A^T lambda = 0, quad ||lambda||_infinity <= 1. $
 #linebreak()
 (2) 约束 $bold(1)^T x = b$。$L(x, nu) = 1/2||x - y||_2^2 + nu(bold(1)^T x - b)$。
 KKT：$x - y + nu bold(1) = 0$，$bold(1)^T x = b$。
-故 $x = y - nu bold(1)$；代入 $bold(1)^T y - nu n = b$，得 $nu = (bold(1)^T y - b)/n$，
+故 $x = y - nu bold(1)$#linebreak() 代入 $bold(1)^T y - nu n = b$，得 $nu = (bold(1)^T y - b)/n$，
 $ x^* = y - ((bold(1)^T y - b))/(n) bold(1). $
-（这是 $y$ 在超平面 ${x | bold(1)^T x = b}$ 上的正交投影；约束为仿射等式，Slater 成立，KKT 充要。）
+（这是 $y$ 在超平面 ${x | bold(1)^T x = b}$ 上的正交投影#linebreak() 约束为仿射等式，Slater 成立，KKT 充要。）
 #linebreak()
 (3) $Q = op("diag")(1, 9)$，$m = 1, L = 9, kappa = 9$，$alpha = 1/L = 1/9$：
 $ q = 1 - m alpha = 1 - 1/9 = 8/9. $

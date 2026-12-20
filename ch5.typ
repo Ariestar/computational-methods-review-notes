@@ -7,8 +7,8 @@
   #text(size: 9.8pt)[
     #strong[本章主线]：给定 $A in RR^(m times n)$、$b in RR^m$，最小二乘问题
     $min_x F(x) = 1/2||A x - b||_2^2$ 的目标是让残差向量长度最小。所有最小二乘解的拟合向量 $A x$ 与残差 $r = b - A x$ 唯一，
-    且残差正交于列空间 $op("range")(A)$；这给出正规方程 $A^T A x = A^T b$。
-    满列秩时解唯一，用 Householder QR 稳定求解；秩亏时解不唯一，用伪逆 / 最小范数解统一描述。
+    且残差正交于列空间 $op("range")(A)$#linebreak() 这给出正规方程 $A^T A x = A^T b$。
+    满列秩时解唯一，用 Householder QR 稳定求解#linebreak() 秩亏时解不唯一，用伪逆 / 最小范数解统一描述。
     SVD 把任意矩阵对角化，是理解秩、条件数、最小二乘与伪逆的终极工具。
   ]
 ]
@@ -20,15 +20,15 @@
     stroke: 0.4pt + rgb("#C9D3E0"),
     fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
     table.header([知识点], [等级], [常见考法]),
-    [最小二乘与正规方程], [★★★], [求 $A^T A, A^T b$；残差正交；解集结构],
-    [满列秩唯一解], [★★★], [$x = (A^T A)^(-1) A^T b$；$kappa(A^T A) = kappa(A)^2$],
-    [Gram–Schmidt 薄 QR], [★★★], [手算 $q_i, R$；$Q^T Q=I$，$Q R=A$],
-    [Householder 变换], [★★★], [构造 $H$ 消列；$H x = -||x|| e_1$；保长度；QR],
-    [Householder QR 解最小二乘], [★★★], [$Q^T b = (c_1, c_2)^T$；解 $R x = c_1$；最小残差 $||c_2||$],
-    [秩亏与最小范数解], [★★★], [解集 $x_0 + ker A$；最小范数 $x_min perp ker A$；转置 QR],
-    [列主元 QR / 完全正交分解], [★★], [秩的识别；一般秩最小范数解；第二次 QR],
-    [SVD 与几何], [★★★], [求奇异值、左右奇异向量；紧致 SVD；$||A||_2, ||A||_F, kappa$],
-    [Moore–Penrose 伪逆], [★★★], [四个 Penrose 条件；$A^(dagger) = V_r Sigma_r^(-1) U_r^T$；$A^(dagger)b$；投影],
+    [最小二乘与正规方程], [★★★], [求 $A^T A, A^T b$#linebreak() 残差正交#linebreak() 解集结构],
+    [满列秩唯一解], [★★★], [$x = (A^T A)^(-1) A^T b$#linebreak() $kappa(A^T A) = kappa(A)^2$],
+    [Gram–Schmidt 薄 QR], [★★★], [手算 $q_i, R$#linebreak() $Q^T Q=I$，$Q R=A$],
+    [Householder 变换], [★★★], [构造 $H$ 消列#linebreak() $H x = -||x|| e_1$#linebreak() 保长度#linebreak() QR],
+    [Householder QR 解最小二乘], [★★★], [$Q^T b = (c_1, c_2)^T$#linebreak() 解 $R x = c_1$#linebreak() 最小残差 $||c_2||$],
+    [秩亏与最小范数解], [★★★], [解集 $x_0 + ker A$#linebreak() 最小范数 $x_min perp ker A$#linebreak() 转置 QR],
+    [列主元 QR / 完全正交分解], [★★], [秩的识别#linebreak() 一般秩最小范数解#linebreak() 第二次 QR],
+    [SVD 与几何], [★★★], [求奇异值、左右奇异向量#linebreak() 紧致 SVD#linebreak() $||A||_2, ||A||_F, kappa$],
+    [Moore–Penrose 伪逆], [★★★], [四个 Penrose 条件#linebreak() $A^(dagger) = V_r Sigma_r^(-1) U_r^T$#linebreak() $A^(dagger)b$#linebreak() 投影],
   )
 ]
 
@@ -37,7 +37,7 @@
   残差 $r = b - hat(b) perp C$。正规方程只是“$r perp C$”的坐标写法。
   #linebreak()
   满列秩：一个解，公式 $x = (A^T A)^(-1) A^T b$（但不要直接算 $A^T A$，用 QR 更稳）。
-  秩亏：无穷多解 $x_0 + ker A$，拟合向量仍唯一；再加“最小范数”准则得到唯一 $x_min = A^(dagger) b$，它正是 $b$ 在行空间 $op("range")(A^T)$ 上的那一个解。
+  秩亏：无穷多解 $x_0 + ker A$，拟合向量仍唯一#linebreak() 再加“最小范数”准则得到唯一 $x_min = A^(dagger) b$，它正是 $b$ 在行空间 $op("range")(A^T)$ 上的那一个解。
 ]
 
 == 最小二乘问题与正规方程
@@ -45,27 +45,27 @@
 #defn("线性最小二乘问题")[
   给定 $A in RR^(m times n)$（$m >= n$ 或 $m < n$ 均可）、$b in RR^m$，
   $ min_(x in RR^n) F(x), quad F(x) = 1/2||A x - b||_2^2 = 1/2 sum_(i=1)^m (a_i^T x - b_i)^2. $
-  达到最小值的 $x$ 称为#strong[最小二乘解] $x_(L S)$；$r(x) = b - A x$ 称为#strong[残差]。
+  达到最小值的 $x$ 称为#strong[最小二乘解] $x_(L S)$#linebreak() $r(x) = b - A x$ 称为#strong[残差]。
   #linebreak()
-  几何：$A x$ 只能落在列空间 $C = op("range")(A) subset RR^m$ 中；问题等价于在 $C$ 中找离 $b$ 最近的点 $hat(b) = P_C b$，再解 $A x = hat(b)$。
+  几何：$A x$ 只能落在列空间 $C = op("range")(A) subset RR^m$ 中#linebreak() 问题等价于在 $C$ 中找离 $b$ 最近的点 $hat(b) = P_C b$，再解 $A x = hat(b)$。
   “线性”指模型对参数 $x$ 线性（如 $y approx c_0 + c_1 t + c_2 t^2$ 对 $(c_0, c_1, c_2)$ 仍是线性最小二乘）。
 ]
 
 #thm("展开与梯度、Hessian")[
   $ F(x) = 1/2 x^T A^T A x - x^T A^T b + 1/2 b^T b, quad nabla F(x) = A^T(A x - b) = -A^T r(x), quad nabla^2 F(x) = A^T A >= 0. $
-  因此 $F$ 是凸二次函数，$A^T A$ 总是对称半正定；$A^T A$ 正定当且仅当 $A$ 列满秩（$ker A = {0}$）。
+  因此 $F$ 是凸二次函数，$A^T A$ 总是对称半正定#linebreak() $A^T A$ 正定当且仅当 $A$ 列满秩（$ker A = {0}$）。
 ]
 
 #thm("正规方程与残差正交（讲义定理 1.4）")[
   对任意 $x in RR^n$，以下等价：
-  + $x$ 是最小二乘解；
-  + $A^T(A x - b) = 0$，即 #hl[$A^T A x = A^T b$]（正规方程）；
+  + $x$ 是最小二乘解#linebreak() 
+  + $A^T(A x - b) = 0$，即 #hl[$A^T A x = A^T b$]（正规方程）#linebreak() 
   + 残差 $r(x) = b - A x$ 与 $op("range")(A)$ 正交，即 $A^T r(x) = 0$（$r(x) perp a_j$ 对 $A$ 的每一列成立）。
 ]
 #proofidea("等价性证明（关键恒等式）")[
   对任意增量 $z in RR^n$，直接展开平方：
   $ F(x + z) - F(x) = z^T A^T(A x - b) + 1/2 ||A z||_2^2. $
-  若 $x$ 是极小点，对任意 $v$ 取 $z = t v$，则 $t v^T A^T(A x - b) + (t^2)/2 ||A v||^2 >= 0$ 对所有 $t in RR$ 成立；
+  若 $x$ 是极小点，对任意 $v$ 取 $z = t v$，则 $t v^T A^T(A x - b) + (t^2)/2 ||A v||^2 >= 0$ 对所有 $t in RR$ 成立#linebreak() 
   若一次项系数非零，取 $t$ 充分小且与系数异号会使右边为负，矛盾。故 $v^T A^T(A x - b) = 0$ 对所有 $v$，即 $A^T(A x - b) = 0$。
   #linebreak()
   反之若 $A^T(A x - b) = 0$，则 $F(x + z) - F(x) = 1/2||A z||^2 >= 0$ 对所有 $z$，故 $x$ 是全局极小点。
@@ -75,17 +75,17 @@
 
 #warn("正规方程最容易错的几点")[
   + 正规方程要求的是 #key[$A^T r = 0$，不是 $r = 0$]。最小二乘解一般#strong[不满足] $A x = b$（除非 $b in op("range")(A)$）。
-  + $A^T A$ 一定半正定，但 #key[$A^T A$ 可能奇异]（$A$ 不满列秩时）；只有确认 $A$ 列满秩才能写 $(A^T A)^(-1)$。
+  + $A^T A$ 一定半正定，但 #key[$A^T A$ 可能奇异]（$A$ 不满列秩时）#linebreak() 只有确认 $A$ 列满秩才能写 $(A^T A)^(-1)$。
   + 正规方程 $A^T A x = A^T b$ #strong[一定相容]（因为 $A^T b in op("range")(A^T) = op("range")(A^T A)$），所以最小二乘解总存在。
-  + 目标函数带不带 $1/2$ 不影响极小点，但求导与 Hessian 的系数不同；题目若定义 $F = ||A x - b||^2$，梯度是 $2 A^T(A x - b)$。
+  + 目标函数带不带 $1/2$ 不影响极小点，但求导与 Hessian 的系数不同#linebreak() 题目若定义 $F = ||A x - b||^2$，梯度是 $2 A^T(A x - b)$。
 ]
 
 #thm("投影、拟合向量与存在性（讲义定理 1.7）")[
-  对任意 $A in RR^(m times n)$、$b in RR^m$，最小二乘解总存在；所有最小二乘解的#hl[拟合向量与残差相同]：
+  对任意 $A in RR^(m times n)$、$b in RR^m$，最小二乘解总存在#linebreak() 所有最小二乘解的#hl[拟合向量与残差相同]：
   $ A x_(L S) = P_C b, quad r^* = b - P_C b = P_(C^perp) b, quad C = op("range")(A), $
   最小目标值为
   $ min_x F(x) = 1/2 ||r^*||_2^2 = 1/2 op("dist")(b, C)^2. $
-  特别地，最小残差为 0 $<==>$ $b in op("range")(A)$ $<==>$ 原方程 $A x = b$ 相容；此时最小二乘解就是全部精确解。
+  特别地，最小残差为 0 $<==>$ $b in op("range")(A)$ $<==>$ 原方程 $A x = b$ 相容#linebreak() 此时最小二乘解就是全部精确解。
 ]
 #proofidea("投影证明")[
   把 $RR^m$ 正交分解为 $C xor C^perp$：$b = p + r^*$，$p = P_C b in C$，$r^* perp C$。存在 $x_0$ 使 $A x_0 = p$（$p in op("range")(A)$）。
@@ -97,9 +97,9 @@
 #thm("最小二乘解集的结构（讲义定理 1.9）")[
   设 $x_0$ 是任意一个最小二乘解，则全部最小二乘解为
   $ S = x_0 + ker A. $
-  若 $op("rank")(A) = n$（列满秩），解唯一；若 $op("rank")(A) < n$，解有无穷多个，解集维数为 $n - op("rank")(A)$。
+  若 $op("rank")(A) = n$（列满秩），解唯一#linebreak() 若 $op("rank")(A) < n$，解有无穷多个，解集维数为 $n - op("rank")(A)$。
   #linebreak()
-  注意：分类依据是#key[秩，不是矩阵形状]；$m < n$ 时不可能列满秩，必有无穷多解，但 $m >= n$ 时若不满列秩也有无穷多解。
+  注意：分类依据是#key[秩，不是矩阵形状]#linebreak() $m < n$ 时不可能列满秩，必有无穷多解，但 $m >= n$ 时若不满列秩也有无穷多解。
   另外，原方程 $A x = b$ 无解时，最小二乘问题仍可能有唯一解（如超定不相容但列满秩）或无穷多解（秩亏）。
 ]
 
@@ -115,7 +115,7 @@
   若 $kappa_2(A) = 10^6$，则 $kappa_2(A^T A) = 10^12$，正规方程会把病态平方，故数值上应直接对 $A$ 做 QR 分解，避免形成 $A^T A$。
 ]
 
-#algo("经典 Gram–Schmidt 薄 QR（列满秩 m >= n）")[
+#algo("经典 Gram–Schmidt 薄 QR（列满秩 m ≥ n）")[
   设 $A = [a_1, a_2, dots, a_n]$（$a_j in RR^m$ 为列）。
   + 对 $k = 1, dots, n$：
     $ q_k = (a_k - sum_(j=1)^(k-1) (a_k^T q_j) q_j)/(||a_k - sum_(j=1)^(k-1) (a_k^T q_j) q_j||_2). $
@@ -124,7 +124,7 @@
   #linebreak()
   解最小二乘：$R x = Q^T b$（回代），$min F = 1/2 ||b - Q Q^T b||_2^2$。
   #linebreak()
-  数值备注：经典 GS 在浮点下正交性会丢失，实际用改进 Gram–Schmidt（MGS，逐列更新时立即减去当前投影）或 Householder QR；考试手算两者结果相同。
+  数值备注：经典 GS 在浮点下正交性会丢失，实际用改进 Gram–Schmidt（MGS，逐列更新时立即减去当前投影）或 Householder QR#linebreak() 考试手算两者结果相同。
 ]
 #proofidea("薄 QR 与最小二乘")[
   $A = Q R$，$Q^T Q = I_n$，$R$ 可逆上三角。对任意 $x$，
@@ -142,17 +142,17 @@
   #linebreak()
   $Q = mat(3/5, -4/13; 4/5, 3/13; 0, 12/13)$，
   $R = Q^T A = mat(q_1^T a_1, q_1^T a_2; 0, q_2^T a_2) = mat(5, 5; 0, 13)$。
-  验证 $Q^T Q = I_2$，$Q R = A$；$R$ 对角元为正。
+  验证 $Q^T Q = I_2$，$Q R = A$#linebreak() $R$ 对角元为正。
 ]
 
 #defn("Householder 变换（反射矩阵）")[
   给定非零向量 $v in RR^d$，定义
   $ H = I_d - (2 v v^T)/(v^T v) = I_d - 2 u u^T, quad u = v/(||v||_2). $
-  性质：$H^T = H$，$H^2 = I_d$，$H^T H = I_d$（对称正交对合）；$H v = -v$，若 $v^T w = 0$ 则 $H w = w$。
-  几何：是关于超平面 $v^perp$ 的镜面反射；$z = z_parallel + z_perp$（$z_parallel$ 沿 $v$，$z_perp perp v$）被映为 $H z = -z_parallel + z_perp$。
+  性质：$H^T = H$，$H^2 = I_d$，$H^T H = I_d$（对称正交对合）#linebreak() $H v = -v$，若 $v^T w = 0$ 则 $H w = w$。
+  几何：是关于超平面 $v^perp$ 的镜面反射#linebreak() $z = z_parallel + z_perp$（$z_parallel$ 沿 $v$，$z_perp perp v$）被映为 $H z = -z_parallel + z_perp$。
   因此 $H$ 保持欧氏长度：$||H z||_2 = ||z||_2$。
   #linebreak()
-  作用技巧（不必形成 $H$）：$H z = z - (2 v^T z)/(v^T v) v$；$H B = B - (2 v^T B)/(v^T v) v$，运算量 $O(d)$ / $O(d p)$。
+  作用技巧（不必形成 $H$）：$H z = z - (2 v^T z)/(v^T v) v$#linebreak() $H B = B - (2 v^T B)/(v^T v) v$，运算量 $O(d)$ / $O(d p)$。
 ]
 
 #thm("Householder 消元构造（稳定符号选择）")[
@@ -160,13 +160,13 @@
   $ s = cases(1 & a_1 >= 0, -1 & a_1 < 0), quad alpha = -s ||a||_2, quad v = a - alpha e_1, quad H = I - (2 v v^T)/(v^T v). $
   则 $H a = alpha e_1 = (-s ||a||_2, 0, dots, 0)^T$。
   #linebreak()
-  若用 $v = a + ||a|| e_1$（取 $alpha = -||a||$），就是 $a_1 >= 0$ 时的上述公式；若 $a_1 < 0$，直接取 $v = a + ||a||e_1$ 会让 $v_1 = a_1 + ||a||$ 变小，
+  若用 $v = a + ||a|| e_1$（取 $alpha = -||a||$），就是 $a_1 >= 0$ 时的上述公式#linebreak() 若 $a_1 < 0$，直接取 $v = a + ||a||e_1$ 会让 $v_1 = a_1 + ||a||$ 变小，
   而稳定公式取 $alpha = +||a||$，使 $v_1 = a_1 - ||a||$ 的绝对值为 $|a_1| + ||a||$，避免相近数相减。
   #linebreak()
   验证：$v^T v = 2 alpha(alpha - a_1) = 2 v^T a$，故 $H a = a - 2 v (v^T a)/(v^T v) = a - v = alpha e_1$。
 ]
 #proofidea("为什么符号要选得“反着来”")[
-  若 $a_1 > 0$ 且尾部很小，$a_1 - ||a||_2 = -||a_"tail"||^2/(a_1 + ||a||)$ 会灾难性抵消；选 $alpha = -||a||$，首分量 $a_1 - alpha = a_1 + ||a||$ 变为同号相加，不会丢精度。
+  若 $a_1 > 0$ 且尾部很小，$a_1 - ||a||_2 = -||a_"tail"||^2/(a_1 + ||a||)$ 会灾难性抵消#linebreak() 选 $alpha = -||a||$，首分量 $a_1 - alpha = a_1 + ||a||$ 变为同号相加，不会丢精度。
   同理 $a_1 < 0$ 时取 $alpha = +||a||$。注意 $a_1 = 0$ 时按 $a_1 >= 0$ 取 $s = 1$，$alpha = -||a||$ 正确（不能取 $alpha = 0$）。
 ]
 
@@ -180,21 +180,21 @@
   验证 $||H y||_2 = sqrt(4 + 0 + 1) = sqrt(5) = ||y||_2$，保长度。
 ]
 
-#algo("Householder QR 分解（m >= n）")[
+#algo("Householder QR 分解（m ≥ n）")[
   令 $A^((0)) = A$。对 $k = 1, dots, n$：
   + 取活动列 $a = A^((k-1))_(k:m, k) in RR^(m-k+1)$。
   + 按稳定构造求 $alpha_k, v_k, H_k = I_(m-k+1) - (2 v_k v_k^T)/(v_k^T v_k)$。
   + 嵌入：$H_k = op("diag")(I_(k-1), H_k) in RR^(m times m)$，更新 $A^((k)) = H_k A^((k-1))$。
   #linebreak()
-  结果 $H_n dots H_1 A = mat(R; 0)$，$R in RR^(n times n)$ 上三角；$Q = H_1 H_2 dots H_n$ 正交，故完整 QR：$A = Q mat(R; 0)$。
+  结果 $H_n dots H_1 A = mat(R; 0)$，$R in RR^(n times n)$ 上三角#linebreak() $Q = H_1 H_2 dots H_n$ 正交，故完整 QR：$A = Q mat(R; 0)$。
   薄 QR：$A = Q_1 R$，$Q_1 = Q[:, 1:n] in RR^(m times n)$，$Q_1^T Q_1 = I_n$。
   #linebreak()
-  解最小二乘：对 $A, b$ 同步作用 $H_1, dots, H_n$（即 $Q^T b = (c_1; c_2)$，$c_1 in RR^n$，$c_2 in RR^(m-n)$），解 $R x = c_1$；
+  解最小二乘：对 $A, b$ 同步作用 $H_1, dots, H_n$（即 $Q^T b = (c_1; c_2)$，$c_1 in RR^n$，$c_2 in RR^(m-n)$），解 $R x = c_1$#linebreak() 
   最小残差范数 $||c_2||_2$，残差 $r = Q (0; c_2)$（若需要原坐标）。
   #linebreak()
-  运算量：约 $2 m n^2 - 2/3 n^3$ 次 flop（$m >> n$ 时约 $2 m n^2$）；后向稳定。
+  运算量：约 $2 m n^2 - 2/3 n^3$ 次 flop（$m >> n$ 时约 $2 m n^2$）#linebreak() 后向稳定。
   #linebreak()
-  注意：$Q z$ 的作用顺序是 $H_n, dots, H_1$（先最后构造的反射）；$Q^T z$ 的顺序是 $H_1, dots, H_n$。QR 的 $R$ 对角元可正可负，不唯一（Q 列变号同时 R 行变号仍成立）。
+  注意：$Q z$ 的作用顺序是 $H_n, dots, H_1$（先最后构造的反射）#linebreak() $Q^T z$ 的顺序是 $H_1, dots, H_n$。QR 的 $R$ 对角元可正可负，不唯一（Q 列变号同时 R 行变号仍成立）。
 ]
 
 #example("Householder QR 三步手算（复习课 p85）")[
@@ -202,13 +202,13 @@
   #linebreak()
   第 1 列 $a_1 = (3, 4, 0)^T$，$||a_1|| = 5$，取 $alpha_1 = -5$，$v_1 = a_1 + 5 e_1 = (8, 4, 0)^T$。
   $v_1^T v_1 = 80$，$H_1 = I - 2 v_1 v_1^T/80 = I - v_1 v_1^T/40 = mat(-3/5, -4/5, 0; -4/5, 3/5, 0; 0, 0, 1)$。
-  计算 $H_1 A$：第 1 列 $= (-5, 0, 0)^T$；第 2 列 $= H_1(-3, 1, 4)^T = (1, 3, 4)^T$（验算：$-3/5(-3)-4/5(1)= (9-4)/5=1$；$-4/5(-3)+3/5(1)=(12+3)/5=3$）；第 3 列 $= H_1(-3,-4,5)^T = (5, 0, 5)^T$。
+  计算 $H_1 A$：第 1 列 $= (-5, 0, 0)^T$#linebreak() 第 2 列 $= H_1(-3, 1, 4)^T = (1, 3, 4)^T$（验算：$-3/5(-3)-4/5(1)= (9-4)/5=1$#linebreak() $-4/5(-3)+3/5(1)=(12+3)/5=3$）#linebreak() 第 3 列 $= H_1(-3,-4,5)^T = (5, 0, 5)^T$。
   得 $H_1 A = mat(-5, 1, 5; 0, 3, 0; 0, 4, 5)$。
   #linebreak()
   第 2 步只看右下 $2 times 2$ 的第 2 列 $y = (3, 4)^T$，$||y|| = 5$，取 $tilde(H)_2$ 由 $v_2 = y + 5 e_1 = (8, 4)^T$：
   $tilde(H)_2 = mat(-3/5, -4/5; -4/5, 3/5)$，嵌入 $H_2 = mat(1, 0, 0; 0, -3/5, -4/5; 0, -4/5, 3/5)$。
   #linebreak()
-  $R = H_2 H_1 A = mat(-5, 1, 5; 0, -5, -4; 0, 0, 3)$（对第 2、3 行作用：第 2 列变为 $(-5, 0)^T$；第 3 列 $(0,5)^T$ 作用得 $(-4, 3)^T$）。
+  $R = H_2 H_1 A = mat(-5, 1, 5; 0, -5, -4; 0, 0, 3)$（对第 2、3 行作用：第 2 列变为 $(-5, 0)^T$#linebreak() 第 3 列 $(0,5)^T$ 作用得 $(-4, 3)^T$）。
   第二对角元为 $-5$，符合题目要求。
   #linebreak()
   $Q = H_1 H_2 = mat(-3/5, 12/25, 16/25; -4/5, -9/25, -12/25; 0, -4/5, 3/5)$。
@@ -220,7 +220,7 @@
   $ A = mat(1, 0; 1, 1; 1, 2), quad b = vec(1, 2, 2), quad x = vec(c, a). $
   两次 Householder 后：
   $ R = mat(-sqrt(3), -sqrt(3); 0, -sqrt(2)), quad Q^T b = vec(-5/sqrt(3), -1/sqrt(2), -1/sqrt(6)). $
-  解 $R x = (-5/sqrt(3), -1/sqrt(2))^T$：回代 $-sqrt(2) a = -1/sqrt(2) => a = 1/2$；
+  解 $R x = (-5/sqrt(3), -1/sqrt(2))^T$：回代 $-sqrt(2) a = -1/sqrt(2) => a = 1/2$#linebreak() 
   $-sqrt(3)(c + a) = -5/sqrt(3) => c + 1/2 = 5/3 => c = 7/6$。
   故 $x = (7/6, 1/2)^T$，最小残差平方和 $||c_2||^2 = 1/6$，$min F = 1/12$，残差 $r = (-1/6, 1/3, -1/6)^T$。
 ]
@@ -228,7 +228,7 @@
 #note("正规方程解与 QR 解的关系")[
   由 $A = Q_1 R$ 得 $A^T A = R^T Q_1^T Q_1 R = R^T R$，$A^T b = R^T Q_1^T b = R^T c_1$。
   正规方程 $A^T A x = A^T b$ 等价于 $R^T R x = R^T c_1$，因 $R^T$ 可逆，等价于 $R x = c_1$。
-  所以两种方法在精确算术下给出同一解；但 QR 避免了 $A^T A$ 的条件数平方，数值更稳定。
+  所以两种方法在精确算术下给出同一解#linebreak() 但 QR 避免了 $A^T A$ 的条件数平方，数值更稳定。
 ]
 
 == 秩亏情形：无穷多解与最小范数解
@@ -246,8 +246,8 @@
 ]
 #proofidea("最小范数解证明")[
   任取 $x_0 in S$，$S = x_0 + ker A = {x_0 - z: z in ker A}$。在 $S$ 中找范数最小等价于在 $ker A$ 中找离 $x_0$ 最近的点，即 $x_0$ 在 $ker A$ 上的正交投影 $P_(ker A) x_0$。
-  令 $x_min = x_0 - P_(ker A) x_0$，则 $x_min in S$ 且 $x_min perp ker A$；任意 $x = x_min + z$（$z in ker A$）满足勾股定理，故 $x_min$ 唯一。
-  又 $range(A^T) = (ker A)^perp$，所以 $x_min in range(A^T)$；它作为最小二乘解满足正规方程。反之满足这两条的向量必是最小范数解。
+  令 $x_min = x_0 - P_(ker A) x_0$，则 $x_min in S$ 且 $x_min perp ker A$#linebreak() 任意 $x = x_min + z$（$z in ker A$）满足勾股定理，故 $x_min$ 唯一。
+  又 $range(A^T) = (ker A)^perp$，所以 $x_min in range(A^T)$#linebreak() 它作为最小二乘解满足正规方程。反之满足这两条的向量必是最小范数解。
 ]
 
 #thm("满行秩欠定情形（讲义命题 3.3 / 定理 3.4）")[
@@ -260,7 +260,7 @@
   $ ker A = op("range")(Q_2) $（$Q_2$ 的列是标准正交核基）。
 ]
 #proofidea("满行秩公式")[
-  行满秩 => $op("range")(A) = RR^m$，任意 $b$ 都有精确解 $A x = b$。最小范数解应属于 $range(A^T)$，设 $x = A^T y$，
+  行满秩 ⇒ $op("range")(A) = RR^m$，任意 $b$ 都有精确解 $A x = b$。最小范数解应属于 $range(A^T)$，设 $x = A^T y$，
   代入 $A x = b$ 得 $A A^T y = b$，$y = (A A^T)^(-1) b$，故 $x_min = A^T(A A^T)^(-1)b$。
   代入 $A^T = Q_1 S$：$A A^T = S^T Q_1^T Q_1 S = S^T S$，于是
   $x_min = Q_1 S (S^T S)^(-1)b = Q_1 S S^(-1) (S^T)^(-1)b = Q_1 (S^T)^(-1)b = Q_1 y$，其中 $S^T y = b$。
@@ -273,7 +273,7 @@
   最小化 $||x(t)||^2 = 2(1 - t)^2 + t^2 = 3(t - 2/3)^2 + 2/3$，得 $t = 2/3$，
   $x_min = (1/3, 1/3, 2/3)^T$。它与零空间方向 $(-1, -1, 1)^T$ 正交：$-1/3 - 1/3 + 2/3 = 0$。
   #linebreak()
-  转置 QR：$A^T = mat(1, 0; 0, 1; 1, 1) = Q_1 S$，其中 $Q_1$ 三列两两正交单位（取 $Q_1 = mat(1/sqrt(2), -1/sqrt(6); 0, 2/sqrt(6); 1/sqrt(2), 1/sqrt(6))$），$S = mat(sqrt(2), 1/sqrt(2); 0, sqrt(3/2))$；
+  转置 QR：$A^T = mat(1, 0; 0, 1; 1, 1) = Q_1 S$，其中 $Q_1$ 三列两两正交单位（取 $Q_1 = mat(1/sqrt(2), -1/sqrt(6); 0, 2/sqrt(6); 1/sqrt(2), 1/sqrt(6))$），$S = mat(sqrt(2), 1/sqrt(2); 0, sqrt(3/2))$#linebreak() 
   解 $S^T y = b$ 得 $y = (1/sqrt(2), 1/sqrt(6))^T$，$x_min = Q_1 y = (1/3, 1/3, 2/3)^T$。
 ]
 
@@ -300,7 +300,7 @@
     $ x_min = P Z_1 y. $
   + 最小残差 $r^* = Q (0; c_2)$，$min F = 1/2 ||c_2||^2$。
   #linebreak()
-  直观：第一次 QR 把“残差最小”化成 $B z = c_1$（其中 $x = P z$）；第二次 QR 在 $B$ 的解族中选最小范数。
+  直观：第一次 QR 把“残差最小”化成 $B z = c_1$（其中 $x = P z$）#linebreak() 第二次 QR 在 $B$ 的解族中选最小范数。
   只把自由变量置零得到的是#strong[基本解]，一般不最小范数。
 ]
 
@@ -312,7 +312,7 @@
   #linebreak()
   取 $P = I$，$Q = 1/sqrt(5) mat(1, -2; 2, 1)$，则
   $Q^T A = mat(sqrt(5), sqrt(5); 0, 0)$，$Q^T b = vec(1/sqrt(5), -2/sqrt(5))$。
-  $B = (sqrt(5), sqrt(5))$，$c_1 = 1/sqrt(5)$，$c_2 = -2/sqrt(5)$；$B x = c_1$ 即 $x_1 + x_2 = 1/5$。
+  $B = (sqrt(5), sqrt(5))$，$c_1 = 1/sqrt(5)$，$c_2 = -2/sqrt(5)$#linebreak() $B x = c_1$ 即 $x_1 + x_2 = 1/5$。
   #linebreak()
   第二次 QR：$B^T = (sqrt(5), sqrt(5))^T = Z_1 T$，$Z_1 = 1/sqrt(2)(1, 1)^T$，$T = sqrt(10)$。
   解 $T^T y = c_1$ 得 $y = c_1 / sqrt(10) = 1/(5 sqrt(2))$，$x_min = P Z_1 y = (1/10, 1/10)^T$。
@@ -331,15 +331,15 @@
 ]
 
 #thm("SVD 的构造与基本性质")[
-  + $sigma_i^2$ 是 $A^T A$ 的特征值；$v_i$ 是 $A^T A$ 对应特征值的单位特征向量；$u_i = (A v_i)/(sigma_i)$（$i = 1, dots, r$）。
+  + $sigma_i^2$ 是 $A^T A$ 的特征值#linebreak() $v_i$ 是 $A^T A$ 对应特征值的单位特征向量#linebreak() $u_i = (A v_i)/(sigma_i)$（$i = 1, dots, r$）。
     也可先对 $A A^T$ 求特征值 / 特征向量得 $u_i$，再由 $v_i = (A^T u_i)/(sigma_i)$。
-  + $A^T A = V Sigma^T Sigma V^T$，$A A^T = U Sigma Sigma^T U^T$；$A^T A$ 与 $A A^T$ 的非零特征值相同（都是 $sigma_i^2$）。
-  + $op("rank")(A) = r$（非零奇异值个数）；$op("range")(A) = op("span"){u_1, dots, u_r}$；$op("range")(A^T) = op("span"){v_1, dots, v_r}$；
-    $ker A = op("span"){v_(r+1), dots, v_n}$；$ker A^T = op("span"){u_(r+1), dots, u_m}$。
+  + $A^T A = V Sigma^T Sigma V^T$，$A A^T = U Sigma Sigma^T U^T$#linebreak() $A^T A$ 与 $A A^T$ 的非零特征值相同（都是 $sigma_i^2$）。
+  + $op("rank")(A) = r$（非零奇异值个数）#linebreak() $op("range")(A) = op("span"){u_1, dots, u_r}$#linebreak() $op("range")(A^T) = op("span"){v_1, dots, v_r}$#linebreak() 
+    $ker A = op("span"){v_(r+1), dots, v_n}$#linebreak() $ker A^T = op("span"){u_(r+1), dots, u_m}$。
   + 范数与条件数：
     $ ||A||_2 = sigma_1, quad ||A||_F = sqrt(sum_(i=1)^r sigma_i^2), quad ||A||_* = sum_(i=1)^r sigma_i, quad kappa_2(A) = sigma_1 / sigma_r quad (r = n). $
   + 最佳秩 $k$ 逼近（Eckart–Young，扩展）：$A_k = sum_(i=1)^k sigma_i u_i v_i^T$ 是秩 $<= k$ 矩阵中 2-范数 / Frobenius 范数误差最小者。
-  + 几何：$A$ 把单位球映射成椭球，半轴长 $sigma_i$，方向 $u_i$（$v_i$ 是原像方向）；这也是 $||A||_2$ 和条件数的几何解释。
+  + 几何：$A$ 把单位球映射成椭球，半轴长 $sigma_i$，方向 $u_i$（$v_i$ 是原像方向）#linebreak() 这也是 $||A||_2$ 和条件数的几何解释。
 ]
 
 #example("SVD 与伪逆（复习课 p64）")[
@@ -353,14 +353,14 @@
   $ A^(dagger) = V_r Sigma_r^(-1) U_r^T = 1/25 mat(3/5; 4/5) mat(3/5, 4/5, 0) = mat(9/625, 12/625, 0; 12/625, 16/625, 0). $
   于是
   $ A^(dagger) b = 1/25 mat(3/5; 4/5) (3/5*3 + 4/5*4 + 0*1) = 1/25 mat(3/5; 4/5) (5) = vec(3/25, 4/25). $
-  即 $A^(dagger) b = (3/25, 4/25)^T$，是最小范数最小二乘解；$b$ 的第三分量 1 在 $op("range")(A)^perp$ 上，被投影丢弃（残差含第三分量 1）。
+  即 $A^(dagger) b = (3/25, 4/25)^T$，是最小范数最小二乘解#linebreak() $b$ 的第三分量 1 在 $op("range")(A)^perp$ 上，被投影丢弃（残差含第三分量 1）。
 ]
 
-#example("从 A A^T 出发求 SVD（复习课 p86）")[
+#example("从 A Aᵀ 出发求 SVD（复习课 p86）")[
   $A = mat(3, 4, 0; 0, 0, 2), quad b = vec(5, 4).$
-  $A A^T = mat(25, 0; 0, 4)$，奇异值 $sigma_1 = 5$，$sigma_2 = 2$（降序）；$u_1 = (1, 0)^T$，$u_2 = (0, 1)^T$，$U = I_2$。
+  $A A^T = mat(25, 0; 0, 4)$，奇异值 $sigma_1 = 5$，$sigma_2 = 2$（降序）#linebreak() $u_1 = (1, 0)^T$，$u_2 = (0, 1)^T$，$U = I_2$。
   #linebreak()
-  $v_1 = (A^T u_1)/(sigma_1) = (3/5, 4/5, 0)^T$；$v_2 = (A^T u_2)/(sigma_2) = (0, 0, 1)^T$。
+  $v_1 = (A^T u_1)/(sigma_1) = (3/5, 4/5, 0)^T$#linebreak() $v_2 = (A^T u_2)/(sigma_2) = (0, 0, 1)^T$。
   $V_r = mat(3/5, 0; 4/5, 0; 0, 1)$。
   #linebreak()
   伪逆：
@@ -369,18 +369,18 @@
 ]
 
 #example("复习 PDF p67 练习 3：SVD 的几何意义")[
-  #strong[题目：] 对 $C = mat(2, 1; 1, 2)$ 求 SVD，写出单位圆像在原坐标下的方程，并确定主轴方向、半轴长、焦点和内部面积；比较本例的左右奇异向量与讲义例 2.13 的区别。
+  #strong[题目：] 对 $C = mat(2, 1; 1, 2)$ 求 SVD，写出单位圆像在原坐标下的方程，并确定主轴方向、半轴长、焦点和内部面积#linebreak() 比较本例的左右奇异向量与讲义例 2.13 的区别。
   #linebreak()
   #strong[解：] $C$ 对称正定，$C^T C = C^2$ 的特征值为 $9, 1$，故奇异值 $sigma_1 = 3$，$sigma_2 = 1$。
-  单位特征向量 $v_1 = (1,1)^T/sqrt(2)$，$v_2 = (1,-1)^T/sqrt(2)$；取 $U = V = [v_1, v_2]$，则
+  单位特征向量 $v_1 = (1,1)^T/sqrt(2)$，$v_2 = (1,-1)^T/sqrt(2)$#linebreak() 取 $U = V = [v_1, v_2]$，则
   $ C = U mat(3, 0; 0, 1) V^T. $
-  本例 $C$ 对称，左、右奇异向量相同；非对称矩阵一般不同（见讲义例 2.13）。
+  本例 $C$ 对称，左、右奇异向量相同#linebreak() 非对称矩阵一般不同（见讲义例 2.13）。
   #linebreak()
   单位圆上的点 $x = V z$（$||z||_2 = 1$）经 $y = C x$ 变为 $y' = U^T y = (3 z_1, z_2)^T$，满足
   $ ((y_1')^2)/9 + ((y_2')^2)/1 = 1. $
   换回原坐标 $y_1' = (y_1 + y_2)/sqrt(2)$，$y_2' = (y_1 - y_2)/sqrt(2)$：
   $ (y_1 + y_2)^2/18 + (y_1 - y_2)^2/2 = 1 quad <==> quad 5 y_1^2 - 8 y_1 y_2 + 5 y_2^2 = 9. $
-  这是椭圆：长半轴 $3$ 沿 $(1,1)^T/sqrt(2)$，短半轴 $1$ 沿 $(1,-1)^T/sqrt(2)$；焦距参数 $c = sqrt(9-1) = 2 sqrt(2)$，
+  这是椭圆：长半轴 $3$ 沿 $(1,1)^T/sqrt(2)$，短半轴 $1$ 沿 $(1,-1)^T/sqrt(2)$#linebreak() 焦距参数 $c = sqrt(9-1) = 2 sqrt(2)$，
   焦点位于 $plus.minus (2, 2)$（在长轴方向上距中心 $2 sqrt(2)$），面积为 $pi * 3 * 1 = 3 pi$。
 ]
 
@@ -405,14 +405,14 @@
   对每个 $b$，令 $G b = x_min(b)$（最小范数最小二乘解）。由唯一性与正规方程容易验证 $G$ 线性，故是矩阵。
   $A G = P_(range(A))$，$G A = P_(range(A^T))$（把任意 $x$ 正交分解为 $range(A^T) plus ker A$ 可看出 $G A$ 是到行空间的投影），二者对称且满足四条 Penrose 条件。
   #linebreak()
-  唯一性：若 $X$ 满足四条，由 $A X A = A$ 与 $A X$ 对称得 $A^T A X = A^T (A X)^T = (A X A)^T = A^T$，故 $X b$ 满足正规方程；
+  唯一性：若 $X$ 满足四条，由 $A X A = A$ 与 $A X$ 对称得 $A^T A X = A^T (A X)^T = (A X A)^T = A^T$，故 $X b$ 满足正规方程#linebreak() 
   又对 $z in ker A$，$z^T X b = z^T X A X b = (X A z)^T X b = 0$，故 $X b perp ker A$，即 $X b in range(A^T)$。由最小范数解的唯一刻画 $X b = G b$。
 ]
 
 #thm("伪逆的投影性质与基本运算（讲义命题 4.3 / 4.4）")[
   + $A A^(dagger) = P_(range(A))$，$A^(dagger) A = P_(range(A^T))$，$I_m - A A^(dagger) = P_(ker A^T)$，$I_n - A^(dagger) A = P_(ker A)$。
   + 最优拟合与残差：$A x_min = A A^(dagger) b$，$r^* = (I_m - A A^(dagger)) b$。
-  + 全部最小二乘解：$S = {A^(dagger) b + (I_n - A^(dagger) A) w : w in RR^n}$；$A x = b$ 相容 $<==> A A^(dagger) b = b$。
+  + 全部最小二乘解：$S = {A^(dagger) b + (I_n - A^(dagger) A) w : w in RR^n}$#linebreak() $A x = b$ 相容 $<==> A A^(dagger) b = b$。
   + $op("range")(A^(dagger)) = op("range")(A^T)$，$ker A^(dagger) = ker A^T$，$op("rank")(A^(dagger)) = op("rank")(A)$。
   + $(A^(dagger))^(dagger) = A$，$(A^T)^(dagger) = (A^(dagger))^T$，$(c A)^(dagger) = c^(-1) A^(dagger)$（$c != 0$），$(U A W^T)^(dagger) = W A^(dagger) U^T$（$U, W$ 正交）。
   + 若 $A$ 为可逆方阵，则 $A^(dagger) = A^(-1)$。
@@ -431,44 +431,44 @@
 )
 
 #warn("伪逆与最小二乘易错点")[
-  + $A^(dagger)$ 不是 $A^(-1)$：非方阵 / 奇异矩阵没有普通逆，只有伪逆；可逆方阵时 $A^(dagger) = A^(-1)$。
-  + $A A^(dagger) != I_m$ 一般（只有满行秩时 $A A^(dagger) = I_m$）；$A^(dagger) A = I_n$ 只有满列秩时成立。
+  + $A^(dagger)$ 不是 $A^(-1)$：非方阵 / 奇异矩阵没有普通逆，只有伪逆#linebreak() 可逆方阵时 $A^(dagger) = A^(-1)$。
+  + $A A^(dagger) != I_m$ 一般（只有满行秩时 $A A^(dagger) = I_m$）#linebreak() $A^(dagger) A = I_n$ 只有满列秩时成立。
   + $A^(dagger) b$ 是#key[最小范数]最小二乘解，不一定是某个“把自由变量置零”的基本解。
-  + 伪逆对秩的变化极敏感：$A_epsilon = op("diag")(1, epsilon)$，$A_epsilon^(dagger) = op("diag")(1, epsilon^(-1))$，$epsilon -> 0$ 时发散；数值秩要用容差 / SVD 判定。
-  + 求 SVD 时奇异值按#key[降序]排列；$u_i = A v_i / sigma_i$ 只在 $sigma_i > 0$ 时有效；$v_i$ 来自 $A^T A$ 的单位特征向量。
-  + Householder QR 中 $R$ 对角元不一定为正；题目要求“对角元为正”时可在最后把 $Q$ 列与 $R$ 行同时变号。
+  + 伪逆对秩的变化极敏感：$A_epsilon = op("diag")(1, epsilon)$，$A_epsilon^(dagger) = op("diag")(1, epsilon^(-1))$，$epsilon -> 0$ 时发散#linebreak() 数值秩要用容差 / SVD 判定。
+  + 求 SVD 时奇异值按#key[降序]排列#linebreak() $u_i = A v_i / sigma_i$ 只在 $sigma_i > 0$ 时有效#linebreak() $v_i$ 来自 $A^T A$ 的单位特征向量。
+  + Householder QR 中 $R$ 对角元不一定为正#linebreak() 题目要求“对角元为正”时可在最后把 $Q$ 列与 $R$ 行同时变号。
 ]
 
 #method("最小二乘三类题的标准套路")[
   + #strong[超定 + 列满秩（最常见）]：写 $A, b$ → 算 $A^T A, A^T b$ → 解正规方程（或题目要求 QR 时做 QR）→ 写残差 $r = b - A x$ → 验证 $A^T r = 0$ → 算 $||r||^2$ 或 $F = 1/2||r||^2$。
-  + #strong[欠定 / 秩亏]：先求通解（$x_0 +$ 核空间方向），再对通解关于自由参数配方求 $||x||^2$ 最小，得 $x_min$；或直接套 $A^(dagger)b$ / 转置 QR。
+  + #strong[欠定 / 秩亏]：先求通解（$x_0 +$ 核空间方向），再对通解关于自由参数配方求 $||x||^2$ 最小，得 $x_min$#linebreak() 或直接套 $A^(dagger)b$ / 转置 QR。
   + #strong[伪逆 / SVD 题]：先算 $A^T A$（或 $A A^T$，选阶数小的）→ 特征值开方得奇异值（降序）→ 单位特征向量得 $v_i$（或 $u_i$）→ 另一个向量用 $u_i = A v_i / sigma_i$ → 写紧致 SVD → 用 $A^(dagger) = sum v_i u_i^T / sigma_i$ 或 $V_r Sigma_r^(-1) U_r^T$ 算 $A^(dagger)b$。
-  + #strong[检查]：$A^T r = 0$；$A x_min$ 等于 $b$ 在列空间的投影；$A^(dagger) b$ 与 $ker A$ 正交；$U_r^T U_r = V_r^T V_r = I_r$。
+  + #strong[检查]：$A^T r = 0$#linebreak() $A x_min$ 等于 $b$ 在列空间的投影#linebreak() $A^(dagger) b$ 与 $ker A$ 正交#linebreak() $U_r^T U_r = V_r^T V_r = I_r$。
 ]
 
 #method("Householder / QR 手算步骤")[
   + #strong[Householder]：取当前列活动部分 $a$ → 按 $a_1$ 符号选 $alpha = -op("sgn")_+(a_1)||a||$ → $v = a - alpha e_1$ → $H = I - 2 v v^T/(v^T v)$ → 同步作用到 $A$ 的活动列（和 $b$）→ 继续下一列（只动右下块）。
-  + #strong[Gram–Schmidt]：逐列减投影、归一化；$R_(i j) = q_i^T a_j$（$i <= j$）。
-  + #strong[验证]：$Q^T Q = I$，$Q R = A$，$R$ 上三角；解最小二乘时 $R x = Q^T b$，残差范数用 $||b - Q Q^T b||$。
+  + #strong[Gram–Schmidt]：逐列减投影、归一化#linebreak() $R_(i j) = q_i^T a_j$（$i <= j$）。
+  + #strong[验证]：$Q^T Q = I$，$Q R = A$，$R$ 上三角#linebreak() 解最小二乘时 $R x = Q^T b$，残差范数用 $||b - Q Q^T b||$。
 ]
 
 #summary("第五章")[
-  + 最小二乘：$min 1/2||A x - b||^2$；正规方程 $A^T A x = A^T b$；$r = b - A x perp op("range")(A)$；解集 $x_0 + ker A$；拟合向量 $A x = P_C b$ 与残差 $r^*$ 唯一。
-  + 满列秩：唯一解 $x = (A^T A)^(-1) A^T b$；$kappa(A^T A) = kappa(A)^2$；用 QR 避免平方条件数。
-  + Gram–Schmidt：$q_k = (a_k - sum_(j<k)(a_k^T q_j) q_j)/(||dots||)$，$R = Q^T A$；薄 QR $A = Q_1 R$。
-  + Householder：$H = I - 2 v v^T/(v^T v)$ 对称正交对合保长度；稳定构造 $alpha = -op("sgn")_+(a_1)||a||$，$v = a - alpha e_1$，$H a = alpha e_1$；QR：$H_n dots H_1 A = (R; 0)$，$Q = H_1 dots H_n$。
+  + 最小二乘：$min 1/2||A x - b||^2$#linebreak() 正规方程 $A^T A x = A^T b$#linebreak() $r = b - A x perp op("range")(A)$#linebreak() 解集 $x_0 + ker A$#linebreak() 拟合向量 $A x = P_C b$ 与残差 $r^*$ 唯一。
+  + 满列秩：唯一解 $x = (A^T A)^(-1) A^T b$#linebreak() $kappa(A^T A) = kappa(A)^2$#linebreak() 用 QR 避免平方条件数。
+  + Gram–Schmidt：$q_k = (a_k - sum_(j<k)(a_k^T q_j) q_j)/(||dots||)$，$R = Q^T A$#linebreak() 薄 QR $A = Q_1 R$。
+  + Householder：$H = I - 2 v v^T/(v^T v)$ 对称正交对合保长度#linebreak() 稳定构造 $alpha = -op("sgn")_+(a_1)||a||$，$v = a - alpha e_1$，$H a = alpha e_1$#linebreak() QR：$H_n dots H_1 A = (R; 0)$，$Q = H_1 dots H_n$。
   + QR 解最小二乘：$Q^T b = (c_1; c_2)$，解 $R x = c_1$，$min F = 1/2||c_2||^2$。
-  + 秩亏：最小范数解 $x_min$ 满足 $A^T A x_min = A^T b$ 且 $x_min in range(A^T)$；满行秩 $x_min = A^T(A A^T)^(-1)b$，转置 QR $A^T = Q_1 S$，解 $S^T y = b$，$x_min = Q_1 y$；一般秩用列主元 QR + 第二次 QR。
-  + SVD：$A = U_r Sigma_r V_r^T$，$sigma_i = sqrt(lambda_i(A^T A))$，$v_i$ 单位特征向量，$u_i = A v_i / sigma_i$；$||A||_2 = sigma_1$，$||A||_F^2 = sum sigma_i^2$，$kappa_2 = sigma_1/sigma_r$。
-  + 伪逆：四条 Penrose 条件；$A^(dagger) = V_r Sigma_r^(-1) U_r^T$；$A^(dagger) b = x_min$；$A A^(dagger) = P_(range(A))$，$A^(dagger) A = P_(range(A^T))$。
+  + 秩亏：最小范数解 $x_min$ 满足 $A^T A x_min = A^T b$ 且 $x_min in range(A^T)$#linebreak() 满行秩 $x_min = A^T(A A^T)^(-1)b$，转置 QR $A^T = Q_1 S$，解 $S^T y = b$，$x_min = Q_1 y$#linebreak() 一般秩用列主元 QR + 第二次 QR。
+  + SVD：$A = U_r Sigma_r V_r^T$，$sigma_i = sqrt(lambda_i(A^T A))$，$v_i$ 单位特征向量，$u_i = A v_i / sigma_i$#linebreak() $||A||_2 = sigma_1$，$||A||_F^2 = sum sigma_i^2$，$kappa_2 = sigma_1/sigma_r$。
+  + 伪逆：四条 Penrose 条件#linebreak() $A^(dagger) = V_r Sigma_r^(-1) U_r^T$#linebreak() $A^(dagger) b = x_min$#linebreak() $A A^(dagger) = P_(range(A))$，$A^(dagger) A = P_(range(A^T))$。
 ]
 
 #warn("本章高频易错清单（补充）")[
-  + 写 $A^T A$ 时维度别弄反：$A$ 是 $m times n$，$A^T A$ 是 $n times n$；$A A^T$ 是 $m times m$。
-  + 残差 $r$ 在 $RR^m$，梯度 $A^T(A x - b)$ 在 $RR^n$，二者不在同一空间；$A^T r = 0$ 不是 $r = 0$。
-  + 算 $||A||_2$ 时 $A^T A$ 与 $A A^T$ 非零特征值相同，取阶数小的算；$||A||_2 = sigma_max = sqrt(lambda_max)$。
-  + SVD 的 $u_i$ 来自 $A A^T$，$v_i$ 来自 $A^T A$，对应同一奇异值；构造时不要配错。
+  + 写 $A^T A$ 时维度别弄反：$A$ 是 $m times n$，$A^T A$ 是 $n times n$#linebreak() $A A^T$ 是 $m times m$。
+  + 残差 $r$ 在 $RR^m$，梯度 $A^T(A x - b)$ 在 $RR^n$，二者不在同一空间#linebreak() $A^T r = 0$ 不是 $r = 0$。
+  + 算 $||A||_2$ 时 $A^T A$ 与 $A A^T$ 非零特征值相同，取阶数小的算#linebreak() $||A||_2 = sigma_max = sqrt(lambda_max)$。
+  + SVD 的 $u_i$ 来自 $A A^T$，$v_i$ 来自 $A^T A$，对应同一奇异值#linebreak() 构造时不要配错。
   + 伪逆公式 $V_r Sigma_r^(-1) U_r^T$ 的维度：$V_r$ 是 $n times r$，$U_r^T$ 是 $r times m$，结果 $n times m$。
-  + Householder 的 $H$ 是对称的（$H^T = H$），但两个反射的乘积 $Q = H_1 H_2$ 一般不 对称；$Q^T = H_2 H_1$，作用顺序相反。
-  + 最小二乘解唯一 $<=>$ 列满秩，不是行满秩；行满秩且 $m < n$ 时解无穷多，但可谈最小范数解。
+  + Householder 的 $H$ 是对称的（$H^T = H$），但两个反射的乘积 $Q = H_1 H_2$ 一般不 对称#linebreak() $Q^T = H_2 H_1$，作用顺序相反。
+  + 最小二乘解唯一 $<=>$ 列满秩，不是行满秩#linebreak() 行满秩且 $m < n$ 时解无穷多，但可谈最小范数解。
 ]

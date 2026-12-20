@@ -109,23 +109,23 @@
   stroke: 0.5pt + rgb("#C9D3E0"),
   fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
   table.header([块], [主题], [核心对象 / 工具], [典型题型]),
-  [A], [基础], [误差、有效数字、浮点、向量 / 矩阵范数、条件数], [算子范数计算；扰动与条件数证明],
-  [B], [直接法], [Gauss 消元、列主元、Doolittle / Crout、Cholesky、追赶法], [LU 分解并解方程；Cholesky；PA=LU],
+  [A], [基础], [误差、有效数字、浮点、向量 / 矩阵范数、条件数], [算子范数计算#linebreak() 扰动与条件数证明],
+  [B], [直接法], [Gauss 消元、列主元、Doolittle / Crout、Cholesky、追赶法], [LU 分解并解方程#linebreak() Cholesky#linebreak() PA=LU],
   [C], [迭代法], [Jacobi / GS / SOR、迭代矩阵、谱半径、对角占优], [写迭代矩阵、算 $rho(B)$、判收敛],
-  [D], [梯度法], [二次泛函、最速下降、A-共轭、CG、Krylov 子空间], [手算 CG 两步；证明收敛界],
-  [E], [最小二乘 / QR / SVD], [正规方程、Householder、薄 QR、紧致 SVD、Moore–Penrose 伪逆], [求最小二乘解 / 伪逆；Householder QR],
-  [F], [非线性方程], [二分法、不动点迭代、收敛阶、牛顿法、重根、割线法], [判收敛与收敛阶；牛顿迭代；重根改进],
-  [G], [插值与数值积分], [Lagrange / Newton 插值、差商、Runge 现象、代数精度、Newton–Cotes、复化、Romberg], [差商表与插值多项式；代数精度；误差阶],
-  [H], [优化], [凸集 / 凸函数、凸优化、LP/QP/QCQP/SOCP/SDP、对偶与 KKT、梯度下降、LASSO], [凸性判定；模型转化；对偶 / KKT；梯度法收敛],
+  [D], [梯度法], [二次泛函、最速下降、A-共轭、CG、Krylov 子空间], [手算 CG 两步#linebreak() 证明收敛界],
+  [E], [最小二乘 / QR / SVD], [正规方程、Householder、薄 QR、紧致 SVD、Moore–Penrose 伪逆], [求最小二乘解 / 伪逆#linebreak() Householder QR],
+  [F], [非线性方程], [二分法、不动点迭代、收敛阶、牛顿法、重根、割线法], [判收敛与收敛阶#linebreak() 牛顿迭代#linebreak() 重根改进],
+  [G], [插值与数值积分], [Lagrange / Newton 插值、差商、Runge 现象、代数精度、Newton–Cotes、复化、Romberg], [差商表与插值多项式#linebreak() 代数精度#linebreak() 误差阶],
+  [H], [优化], [凸集 / 凸函数、凸优化、LP/QP/QCQP/SOCP/SDP、对偶与 KKT、梯度下降、LASSO], [凸性判定#linebreak() 模型转化#linebreak() 对偶 / KKT#linebreak() 梯度法收敛],
 )
 
 #method("三条主线（所有题都挂在上面）")[
   + #strong[误差与复杂度主线]：先问“误差从哪来、放大了多少”（条件数 / 稳定性），
     再问“要算多少次”（$O(n^3)$、$O(kappa log(1/epsilon))$、$O(sqrt(kappa) log(1/epsilon))$）。
-  + #strong[等价变形主线]：$A x = b <-> min 1/2 x^T A x - b^T x <-> min 1/2 ||A x - b||^2$；
-    $A = L U = Q R = U Sigma V^T$；优化中的松弛、变量替换、对偶，都是把不认识的问题化成熟知的形式。
-  + #strong[收敛性主线]：离散算法都写成 $x_(k+1) = B x_k + f$ 或 $x_(k+1) = x_k + alpha_k p_k$；
-    判收敛看 $rho(B) < 1$、$|g'(x^*)| < 1$、$0 < omega < 2$、步长与光滑性；判速度看 $rho$、收敛阶 $p$、$kappa$。
+  + #strong[等价变形主线]：$A x = b <-> min 1/2 x^T A x - b^T x <-> min 1/2 ||A x - b||^2$#linebreak() 
+    $A = L U = Q R = U Sigma V^T$#linebreak() 优化中的松弛、变量替换、对偶，都是把不认识的问题化成熟知的形式。
+  + #strong[收敛性主线]：离散算法都写成 $x_(k+1) = B x_k + f$ 或 $x_(k+1) = x_k + alpha_k p_k$#linebreak() 
+    判收敛看 $rho(B) < 1$、$|g'(x^*)| < 1$、$0 < omega < 2$、步长与光滑性#linebreak() 判速度看 $rho$、收敛阶 $p$、$kappa$。
 ]
 
 #exam("重点分级说明")[
@@ -140,14 +140,14 @@
 ]
 
 #note("标注约定")[
-  #hl[黄色高亮]：必背结论 / 关键句；#key[红色加粗]：易错点 / 成立条件；#lvl("★★★")：必考，★★：常考，★：理解即可。
+  #hl[黄色高亮]：必背结论 / 关键句#linebreak() #key[红色加粗]：易错点 / 成立条件#linebreak() #lvl("★★★")：必考，★★：常考，★：理解即可。
 ]
 
 #method("做题五步")[
   + #strong[识别题型]：这是计算题、证明题还是建模 / 转化题？属于 A–H 哪一块？
   + #strong[写清前提]：$A$ 是否对称正定？是否列满秩？初值区间？凸不凸？正则化参数范围？
   + #strong[套模板]：每章“方法”框给出“识别信号 → 步骤 → 检查”。
-  + #strong[手算检查]：$A x = b$ 回代验算；$Q^T Q = I$；$r^T A = 0$；$g(x^*) = x^*$；$f(x_k)$ 单调；权重和 $= b-a$。
+  + #strong[手算检查]：$A x = b$ 回代验算#linebreak() $Q^T Q = I$#linebreak() $r^T A = 0$#linebreak() $g(x^*) = x^*$#linebreak() $f(x_k)$ 单调#linebreak() 权重和 $= b-a$。
   + #strong[表述]：证明题先写“要证什么 / 反设什么”，计算题保留关键中间量，避免跳步。
 ]
 
@@ -157,7 +157,7 @@
   stroke: 0.5pt + rgb("#C9D3E0"),
   fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
   table.header([课程信息], [复习资料优先级]),
-  [任课：李绎楠；总评 = 期末 60% + 平时 40%；期末：12/25 3–5 节],
+  [任课：李绎楠#linebreak() 总评 = 期末 60% + 平时 40%#linebreak() 期末：12/25 3–5 节],
   [1. 复习课习题 `review_习题_1116.pptx`（题型最接近期末，含（二）补充题）],
   [教材主线：数值线性代数 → 数值逼近 → 优化理论与算法],
   [2. 作业答案 `计算方法与优化作业_1218.pdf`（11 次作业，含优化作业）],

@@ -6,8 +6,8 @@
   #set par(first-line-indent: 0em)
   #text(size: 9.8pt)[
     #strong[本章主线]：数值计算研究的是“近似解有多准、误差如何传播、问题本身有多敏感”。
-    误差来源分为模型误差、观测误差、截断误差与舍入误差；描述精度用绝对误差、相对误差与有效数字；
-    度量向量 / 矩阵大小用范数；衡量线性方程组 $A x = b$ 的病态程度用条件数 $kappa(A)$。
+    误差来源分为模型误差、观测误差、截断误差与舍入误差#linebreak() 描述精度用绝对误差、相对误差与有效数字#linebreak() 
+    度量向量 / 矩阵大小用范数#linebreak() 衡量线性方程组 $A x = b$ 的病态程度用条件数 $kappa(A)$。
     本章是后面所有算法分析的共同语言。
   ]
 ]
@@ -19,13 +19,13 @@
     stroke: 0.4pt + rgb("#C9D3E0"),
     fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
     table.header([知识点], [等级], [常见考法]),
-    [误差、相对误差、有效数字], [★★], [有效数字位数判断；误差传播估算],
-    [误差传播与算法设计], [★★★], [单 / 多变量误差公式；避免相近数相减；Horner],
+    [误差、相对误差、有效数字], [★★], [有效数字位数判断#linebreak() 误差传播估算],
+    [误差传播与算法设计], [★★★], [单 / 多变量误差公式#linebreak() 避免相近数相减#linebreak() Horner],
     [浮点数与舍入误差], [★★], [规格化浮点、机器精度、$u = 1/2 beta^(1-t)$、$op("fl")(x)$],
-    [向量范数、等价性], [★★★], [验证范数三公理；$1,2,infinity$ 范数；等价常数],
-    [矩阵范数、算子范数], [★★★], [$||A||_1, ||A||_infinity, ||A||_2, ||A||_F$；相容性；谱范数],
-    [范数性质与逆矩阵界], [★★★], [$||A^(-1)|| >= 1/(||A||)$；$||(I +- A)^(-1)||$ 界；$||A^(-1)-B^(-1)||$],
-    [条件数], [★★★], [$b$ 与 $A$ 扰动界；谱条件数；病态判断],
+    [向量范数、等价性], [★★★], [验证范数三公理#linebreak() $1,2,infinity$ 范数#linebreak() 等价常数],
+    [矩阵范数、算子范数], [★★★], [$||A||_1, ||A||_infinity, ||A||_2, ||A||_F$#linebreak() 相容性#linebreak() 谱范数],
+    [范数性质与逆矩阵界], [★★★], [$||A^(-1)|| >= 1/(||A||)$#linebreak() $||(I +- A)^(-1)||$ 界#linebreak() $||A^(-1)-B^(-1)||$],
+    [条件数], [★★★], [$b$ 与 $A$ 扰动界#linebreak() 谱条件数#linebreak() 病态判断],
   )
 ]
 
@@ -39,18 +39,18 @@
 
 #defn("误差的来源")[
   用计算机解决实际问题的过程是：实际问题 → 数学模型 → 数值方法 → 程序计算。相应地有四类误差：
-  + #strong[模型误差]：实际问题抽象成数学模型时忽略的因素；
-  + #strong[观测误差]：测量模型参数产生的误差；
-  + #strong[截断误差（方法误差）]：用有限步算法近似无限过程（如 Taylor 展开截断、数值积分）产生的误差；
+  + #strong[模型误差]：实际问题抽象成数学模型时忽略的因素#linebreak() 
+  + #strong[观测误差]：测量模型参数产生的误差#linebreak() 
+  + #strong[截断误差（方法误差）]：用有限步算法近似无限过程（如 Taylor 展开截断、数值积分）产生的误差#linebreak() 
   + #strong[舍入误差]：机器字长有限，实数用浮点数近似表示与运算产生的误差。
   数值分析通常#key[假定数学模型准确]，只研究截断误差与舍入误差对计算结果的影响。
 ]
 
 #defn("绝对误差、相对误差与误差限")[
   设 $x^*$ 为精确值，$x$ 为近似值：
-  + #strong[绝对误差]：$e = x - x^*$（也有教材写 $x^* - x$，只差符号）；其绝对值上界 $epsilon^*$ 称为#strong[绝对误差限]，工程记作 $x = x^* plus.minus epsilon^*$，即 $|x - x^*| <= epsilon^*$。
+  + #strong[绝对误差]：$e = x - x^*$（也有教材写 $x^* - x$，只差符号）#linebreak() 其绝对值上界 $epsilon^*$ 称为#strong[绝对误差限]，工程记作 $x = x^* plus.minus epsilon^*$，即 $|x - x^*| <= epsilon^*$。
   + #strong[相对误差]：$e_r = (x - x^*)/x^*$（$x^* != 0$）。真值未知时常用 $e_r approx e/x$（$x != 0$），并以相对误差限 $epsilon_r^* = (epsilon^*)/(|x|)$ 估计。
-  + 绝对误差相同的两个近似值，数值越大越精确；因此 #hl[衡量精确程度应看相对误差]。
+  + 绝对误差相同的两个近似值，数值越大越精确#linebreak() 因此 #hl[衡量精确程度应看相对误差]。
 ]
 
 #example("有效数字")[
@@ -59,13 +59,13 @@
   若 $|x - x^*| <= 0.5 times 10^(m-n)$，则称 $x$ 有 #hl[$n$ 位有效数字]（即从第一个非零数字起数到第 $n$ 位，末位按四舍五入得到）。
   #linebreak()
   例：$x^* = pi = 3.14159265 dots$，取 $x = 3.1415$。写成 $0.31415 times 10^1$，$m = 1$。
-  $|3.1415 - pi| = 0.00009265... <= 0.5 times 10^(-3) = 0.5 times 10^(1-4)$，故有 #strong[4 位]有效数字（作为 $pi$ 的近似值，前 4 位 $3,1,4,1$ 可靠；虽然写出了 5 位数字，但末位 5 已不可靠）。
+  $|3.1415 - pi| = 0.00009265... <= 0.5 times 10^(-3) = 0.5 times 10^(1-4)$，故有 #strong[4 位]有效数字（作为 $pi$ 的近似值，前 4 位 $3,1,4,1$ 可靠#linebreak() 虽然写出了 5 位数字，但末位 5 已不可靠）。
   #linebreak()
-  练习：$42.195$ 取 4 位有效数字 $approx 42.20$（末尾 0 必须保留，表示精度到百分位）；$0.0375551$ 取 4 位有效数字 $approx 0.03756$。
+  练习：$42.195$ 取 4 位有效数字 $approx 42.20$（末尾 0 必须保留，表示精度到百分位）#linebreak() $0.0375551$ 取 4 位有效数字 $approx 0.03756$。
 ]
 
 #warn("有效数字的常见坑")[
-  + 数 $n$ 是“从第一个非零数字起”的有效位，不是小数位数；$0.03756$ 有 4 位有效数字，不是 5 位。
+  + 数 $n$ 是“从第一个非零数字起”的有效位，不是小数位数#linebreak() $0.03756$ 有 4 位有效数字，不是 5 位。
   + 四舍五入后末尾的 $0$ 不能省略：$42.20$ 表示精确到 $0.01$，$42.2$ 只有 3 位有效数字。
   + 有效数字位数与相对误差限的关系：若 $x$ 有 $n$ 位有效数字，则
     $ |e_r| <= 1/(2 a_1) times 10^(1-n) <= 5 times 10^(-n) quad (a_1 >= 1). $
@@ -85,27 +85,27 @@
 ]
 #proofidea("一阶误差传播")[
   由 Taylor 公式 $f(x) = f(x^*) + f'(x^*)(x - x^*) + O((x - x^*)^2)$。
-  当误差足够小时，高阶项相对于一阶项可以忽略；多变量情形保留一阶偏导项。
+  当误差足够小时，高阶项相对于一阶项可以忽略#linebreak() 多变量情形保留一阶偏导项。
   注意这是#key[局部一阶近似]，误差大或 $f$ 剧烈变化时不适用。
 ]
 
 #example("相近数相减会丢有效数字")[
-  $a_1 = 0.12345$，$a_2 = 0.12346$，二者各有 5 位有效数字；
+  $a_1 = 0.12345$，$a_2 = 0.12346$，二者各有 5 位有效数字#linebreak() 
   但 $a_2 - a_1 = 0.00001$ 只剩 1 位有效数字。相对误差被放大约 $10^4$ 倍。
-  又如 $x$ 很小时计算 $sqrt(1+x) - 1$：直接相减会灾难性抵消；应改写为
+  又如 $x$ 很小时计算 $sqrt(1+x) - 1$：直接相减会灾难性抵消#linebreak() 应改写为
   $ sqrt(1+x) - 1 = x / (sqrt(1+x) + 1). $
-  类似地：$1 - cos x = 2 sin^2(x/2)$；$ln x - ln y = ln(x/y)$；$e^x - 1$ 在 $x approx 0$ 用泰勒或 $op("expm1")$。
+  类似地：$1 - cos x = 2 sin^2(x/2)$#linebreak() $ln x - ln y = ln(x/y)$#linebreak() $e^x - 1$ 在 $x approx 0$ 用泰勒或 $op("expm1")$。
 ]
 
 #method("设计数值算法的几条经验")[
   + #strong[避免相近数相减]：分子分母有理化、三角恒等式、对数合并、Taylor 展开。
-  + #strong[避免小分母]：除以绝对值很小的数会放大误差；必要时换公式或选主元。
+  + #strong[避免小分母]：除以绝对值很小的数会放大误差#linebreak() 必要时换公式或选主元。
   + #strong[避免大数吃小数]：求和时#hl[从小到大相加]（先加小数，后加大数）。例如
     $S = 1 + 2 + dots + 40 + 10^8$，按升序加保留小项，按降序加小项会被 $10^8$ 吞掉。
   + #strong[减少运算次数]：多项式用 #strong[秦九韶 / Horner 算法]：
     $P_n(x) = a_n x^n + dots + a_0 = (dots((a_n x + a_(n-1))x + a_(n-2))dots)x + a_0,$
     从 $b_n = a_n$，$b_i = b_(i+1) x + a_i$ 递推，乘法 $n$ 次、加法 $n$ 次（直接计算需 $n(n+1)/2$ 次乘法）。
-  + #strong[控制误差放大]：只做条件数小的运算；用稳定等价形式（如 $A=Q R$ 代替正规方程）。
+  + #strong[控制误差放大]：只做条件数小的运算#linebreak() 用稳定等价形式（如 $A=Q R$ 代替正规方程）。
 ]
 
 #note("秦九韶算法示例")[
@@ -119,17 +119,17 @@
   基为 $beta$、尾数位数为 $t$、阶码范围 $m <= j <= M$ 的规格化浮点数形如
   $ x = plus.minus 0.d_1 d_2 dots d_t times beta^j = plus.minus (sum_(r=1)^t d_r beta^(-r)) beta^j, $
   其中 $1 <= d_1 <= beta - 1$，$0 <= d_i <= beta - 1$（$i >= 2$），$m <= j <= M$。
-  它是有限个散点组成的集合，只能表示有限个实数；基为 $beta$ 时尾数末位的单位是 $beta^(j-t)$。
-  IEEE 754：单精度 32 位（1 符号位 + 8 阶码 + 23 尾数，隐含前导 1 则有效 24 位）；双精度 64 位（1 + 11 + 52，有效 53 位）。
+  它是有限个散点组成的集合，只能表示有限个实数#linebreak() 基为 $beta$ 时尾数末位的单位是 $beta^(j-t)$。
+  IEEE 754：单精度 32 位（1 符号位 + 8 阶码 + 23 尾数，隐含前导 1 则有效 24 位）#linebreak() 双精度 64 位（1 + 11 + 52，有效 53 位）。
 ]
 
 #thm("舍入误差与机器精度")[
   实数 $x_R$ 用最近的浮点数 $x_f$ 表示（四舍五入）：
   $ |x_f - x_R| <= 1/2 beta^(j-t). $
   由此可得 #hl[$x_f = x_R (1 + delta)$，其中 $|delta| <= 1/2 beta^(1-t) =: u$]。
-  $u = 1/2 beta^(1-t)$ 称为#strong[单位舍入误差]（unit roundoff）；$epsilon_"mach" = beta^(1-t) = 2u$ 常称机器精度。
+  $u = 1/2 beta^(1-t)$ 称为#strong[单位舍入误差]（unit roundoff）#linebreak() $epsilon_"mach" = beta^(1-t) = 2u$ 常称机器精度。
   双精度 $beta = 2, t = 53$（含隐含位）时 $u = 2^(-53) approx 1.11 times 10^(-16)$，$epsilon_"mach" approx 2.22 times 10^(-16)$。
-  实际计算中通常写 $op("fl")(x) = x(1 + delta)$，$|delta| <= u$；一次运算 $op("fl")(x op y) = (x op y)(1 + delta)$。
+  实际计算中通常写 $op("fl")(x) = x(1 + delta)$，$|delta| <= u$#linebreak() 一次运算 $op("fl")(x op y) = (x op y)(1 + delta)$。
 ]
 
 #warn("机器精度不是“最小正数”")[
@@ -142,7 +142,7 @@
 
 #insight("为什么浮点误差会积累")[
   每一步运算都引入相对误差 $delta$，经过 $n$ 步后误差可能线性或更高增长。若问题条件数 $kappa$ 大，
-  输入误差会被放大 $kappa$ 倍；算法若“后向稳定”，则计算解是某个附近问题的精确解，误差大小约为 $u dot kappa$。
+  输入误差会被放大 $kappa$ 倍#linebreak() 算法若“后向稳定”，则计算解是某个附近问题的精确解，误差大小约为 $u dot kappa$。
   这就是后面要区分“问题病态”和“算法不稳定”的原因。
 ]
 
@@ -150,8 +150,8 @@
 
 #defn("向量范数")[
   函数 $||dot||: RR^n -> RR$ 若满足下面三条，称为向量范数：
-  + #strong[正定性]：$||v|| >= 0$，且 $||v|| = 0 <==> v = 0$；
-  + #strong[绝对齐次性]：$||alpha v|| = |alpha| ||v||$，$forall alpha in RR$；
+  + #strong[正定性]：$||v|| >= 0$，且 $||v|| = 0 <==> v = 0$#linebreak() 
+  + #strong[绝对齐次性]：$||alpha v|| = |alpha| ||v||$，$forall alpha in RR$#linebreak() 
   + #strong[三角不等式]：$||v + w|| <= ||v|| + ||w||$。
   常用 $ell_p$ 范数（$p >= 1$）：
   $ ||v||_p = (sum_(i=1)^n |v_i|^p)^(1/p), quad ||v||_infinity = max_(1 <= j <= n) |v_j|. $
@@ -170,31 +170,31 @@
 #thm("范数等价与向量序列收敛")[
   + 有限维空间 $RR^n$ 上#hl[任意两个范数都等价]：存在 $c_1, c_2 > 0$ 使
     $ c_1 ||x||' <= ||x|| <= c_2 ||x||' quad (forall x in RR^n). $
-  + 由此，$lim_(k->infinity) ||x_k - x^*|| = 0$ 与所选范数无关；且等价于#hl[逐分量收敛] $lim_k x_k^((i)) = x_i^*$（$i=1,dots,n$）。
+  + 由此，$lim_(k->infinity) ||x_k - x^*|| = 0$ 与所选范数无关#linebreak() 且等价于#hl[逐分量收敛] $lim_k x_k^((i)) = x_i^*$（$i=1,dots,n$）。
   + 向量序列的线性运算、极限运算与收敛性相容：$lim (x_k plus.minus y_k) = x^* plus.minus y^*$。
 ]
 
 #proofidea("有限维范数等价")[
   只需证任意范数 $||dot||$ 与 $||dot||_infinity$ 等价。下界：$||x|| >= (sum_i ||e_i|| ) min_i |x_i|$ 不直接给出，但由
   $||x|| <= sum_i |x_i| ||e_i|| <= (sum_i ||e_i||) ||x||_infinity$ 得上界 $c_2$。
-  下界：设 $f(x) = ||x||$ 在单位球面 $S = {x: ||x||_infinity = 1}$ 上连续，$S$ 紧致，故 $f$ 在 $S$ 上取到最小值 $c_1 > 0$；
+  下界：设 $f(x) = ||x||$ 在单位球面 $S = {x: ||x||_infinity = 1}$ 上连续，$S$ 紧致，故 $f$ 在 $S$ 上取到最小值 $c_1 > 0$#linebreak() 
   再由齐次性得 $||x|| >= c_1 ||x||_infinity$。
 ]
 
 #defn("矩阵范数与相容性")[
-  函数 $||dot||: RR^(m times n) -> RR$ 满足正定性、齐次性、三角不等式，称为矩阵范数；若还满足
+  函数 $||dot||: RR^(m times n) -> RR$ 满足正定性、齐次性、三角不等式，称为矩阵范数#linebreak() 若还满足
   $ ||A B|| <= ||A|| ||B|| quad (A in RR^(m times l), B in RR^(l times n)), $
   则称其为#strong[相容的矩阵范数]（矩阵模）。若还与向量范数 $||dot||_v$ 相容：
   $ ||A x||_v <= ||A|| ||x||_v, $
   则称该矩阵范数与向量范数相容。
   Frobenius 范数：
   $ ||A||_F = (sum_(i=1)^m sum_(j=1)^n |a_(i j)|^2)^(1/2) = sqrt(op("tr")(A^T A)) = sqrt(sum_i sigma_i^2). $
-  更一般地，$||A||_1 = sum_(i,j) |a_(i j)|$（注意这是矩阵元素绝对值和，不是算子 1-范数）；核范数 $||A||_* = sum_i sigma_i$。
+  更一般地，$||A||_1 = sum_(i,j) |a_(i j)|$（注意这是矩阵元素绝对值和，不是算子 1-范数）#linebreak() 核范数 $||A||_* = sum_i sigma_i$。
 ]
 
 #warn("矩阵 1-范数与算子 1-范数不是一回事")[
   记法 $||A||_1$ 在不同语境下可能指“元素绝对值之和”（向量 1-范数直接推广到矩阵）或“列和最大”（算子 1-范数）。
-  本课程在“算子范数”一节用 $||A||_1 = max_j sum_i |a_(i j)|$（#hl[列和最大]）；证明相容性 / 讲核范数时可能用元素和。
+  本课程在“算子范数”一节用 $||A||_1 = max_j sum_i |a_(i j)|$（#hl[列和最大]）#linebreak() 证明相容性 / 讲核范数时可能用元素和。
   答题时按题目上下文写定义，不要混用。
 ]
 
@@ -207,20 +207,20 @@
   $ ||A||_2 = sqrt(lambda_max(A^T A)) = sigma_max(A) quad ("谱范数"). $
 ]
 #proofidea("算子范数公式")[
-  · $||A||_infinity$：$||A x||_infinity = max_i |sum_j a_(i j) x_j| <= (max_i sum_j |a_(i j)|) ||x||_infinity$；取 $x_j = op("sgn")(a_(i_0 j))$ 在最大行 $i_0$ 取等。
+  · $||A||_infinity$：$||A x||_infinity = max_i |sum_j a_(i j) x_j| <= (max_i sum_j |a_(i j)|) ||x||_infinity$#linebreak() 取 $x_j = op("sgn")(a_(i_0 j))$ 在最大行 $i_0$ 取等。
   #linebreak()
-  · $||A||_1$：$||A x||_1 = sum_i |sum_j a_(i j) x_j| <= sum_j (sum_i |a_(i j)|) |x_j| <= (max_j sum_i |a_(i j)|) ||x||_1$；取 $x = e_(j_0)$ 在最大列取等。
+  · $||A||_1$：$||A x||_1 = sum_i |sum_j a_(i j) x_j| <= sum_j (sum_i |a_(i j)|) |x_j| <= (max_j sum_i |a_(i j)|) ||x||_1$#linebreak() 取 $x = e_(j_0)$ 在最大列取等。
   #linebreak()
   · $||A||_2$：$||A x||_2^2 = x^T A^T A x$。$A^T A$ 对称半正定，设特征值 $lambda_1 >= dots >= lambda_r > 0$，正交特征向量 $v_i$。
     展开 $x = sum_i c_i v_i$ 得 $||A x||_2^2 = sum_i lambda_i c_i^2 <= lambda_max sum_i c_i^2 = lambda_max ||x||_2^2$，在 $x = v_1$ 取等。
 ]
 
 #thm("算子范数的性质")[
-  + #strong[相容性]：向量范数与其从属矩阵范数相容，$||A x|| <= ||A|| ||x||$；从而 $||A B|| <= ||A|| ||B||$。
+  + #strong[相容性]：向量范数与其从属矩阵范数相容，$||A x|| <= ||A|| ||x||$#linebreak() 从而 $||A B|| <= ||A|| ||B||$。
   + #strong[最小性]：在与给定向量范数相容的所有矩阵范数中，#hl[算子范数最小]。
   + #strong[单位矩阵]：若 $||dot||$ 是从属（算子）范数，则 $||I|| = 1$。
   + #strong[等价性]：$RR^(n times n)$ 上不同算子范数等价。
-  + #strong[Frobenius 相容性]：$||A x||_2 <= ||A||_F ||x||_2$；$||A B||_F <= ||A||_F ||B||_F$；
+  + #strong[Frobenius 相容性]：$||A x||_2 <= ||A||_F ||x||_2$#linebreak() $||A B||_F <= ||A||_F ||B||_F$#linebreak() 
     且 $||A B||_F <= ||A||_2 ||B||_F$，$||A B||_F <= ||A||_F ||B||_2$。
   + 若 $||A|| < 1$（某算子范数），则 $I plus.minus A$ 可逆，且
     $ 1/(1 + ||A||) <= ||(I plus.minus A)^(-1)|| <= 1/(1 - ||A||). $
@@ -229,14 +229,14 @@
 #note("相容矩阵范数可诱导相容向量范数（复习 PDF p9）")[
   设 $||dot||_m$ 是 $RR^(n times n)$ 上任一相容矩阵范数（满足次乘性）。固定非零向量 $a in RR^n$，定义
   $ ||x||_v = ||x a^T||_m quad (x in RR^n). $
-  验证：$x != 0 => x a^T != 0$，故 $||x||_v > 0$；齐次性与三角不等式由矩阵范数公理直接得到；且
+  验证：$x != 0 => x a^T != 0$，故 $||x||_v > 0$#linebreak() 齐次性与三角不等式由矩阵范数公理直接得到#linebreak() 且
   $ ||A x||_v = ||(A x) a^T||_m = ||A (x a^T)||_m <= ||A||_m ||x a^T||_m = ||A||_m ||x||_v, $
   故 $||dot||_m$ 与 $||dot||_v$ 相容。这说明矩阵范数与向量范数相容并不要求矩阵范数必须是算子范数（如 Frobenius 范数与 2-范数相容）。
 ]
 
 #proofidea("逆矩阵界与可逆性")[
   $||A|| < 1$ 时，Neumann 级数 $sum_(k=0)^infinity (plus.minus A)^k$ 绝对收敛（因为 $||A||^k$ 可和），
-  其和就是 $(I plus.minus A)^(-1)$；取范数得 $||(I plus.minus A)^(-1)|| <= sum ||A||^k = 1/(1 - ||A||)$。
+  其和就是 $(I plus.minus A)^(-1)$#linebreak() 取范数得 $||(I plus.minus A)^(-1)|| <= sum ||A||^k = 1/(1 - ||A||)$。
   左边不等式由 $1 = ||I|| <= ||I plus.minus A|| ||(I plus.minus A)^(-1)||$ 与 $||I plus.minus A|| <= 1 + ||A||$ 得到。
   对 $A + delta A = A(I + A^(-1) delta A)$，若 $||A^(-1) delta A|| < 1$ 则右因子可逆，故 $A + delta A$ 可逆。
 ]
@@ -244,7 +244,7 @@
 #example("算子范数计算（复习课 p9）")[
   设 $A = mat(3, -8; 4, 6)$。
   #linebreak()
-  分列绝对值和：$14, 6$，故 $||A||_1 = 14$；分行绝对值和：$11, 10$，故 $||A||_infinity = 11$。
+  分列绝对值和：$14, 6$，故 $||A||_1 = 14$#linebreak() 分行绝对值和：$11, 10$，故 $||A||_infinity = 11$。
   #linebreak()
   $A^T A = mat(3, 4; -8, 6) mat(3, -8; 4, 6) = mat(25, 0; 0, 100)$，特征值 $25, 100$，故
   $ ||A||_2 = sqrt(100) = 10. $
@@ -256,21 +256,21 @@
 #example("Frobenius 范数（复习课 p6）")[
   $A = mat(-1, 2; -2, 4)$：$||A||_F = sqrt(1 + 4 + 4 + 16) = sqrt(25) = 5$。
   #linebreak()
-  $B = mat(2, -2, 3; 1, 1, 2; -1, 3, 4)$：$||B||_F = sqrt(4 + 4 + 9 + 1 + 1 + 4 + 1 + 9 + 16) = sqrt(49) = 7$；
+  $B = mat(2, -2, 3; 1, 1, 2; -1, 3, 4)$：$||B||_F = sqrt(4 + 4 + 9 + 1 + 1 + 4 + 1 + 9 + 16) = sqrt(49) = 7$#linebreak() 
   齐次性给 $||-2 B||_F = |-2| ||B||_F = 14$。
 ]
 
 #method("求算子范数的标准流程")[
-  + #strong[$||A||_1$]：把每列取绝对值再求和，取最大；#strong[$||A||_infinity$]：每行绝对值和取最大。
+  + #strong[$||A||_1$]：把每列取绝对值再求和，取最大#linebreak() #strong[$||A||_infinity$]：每行绝对值和取最大。
   + #strong[$||A||_2$]：算 $A^T A$（或 $A A^T$，取阶数小的），求最大特征值 $lambda_max$，再开方 $sqrt(lambda_max)$。
   + #strong[达界向量]：取 $A^T A$ 最大特征值对应的单位特征向量 $v$，则 $||A v||_2 = ||A||_2$。
-  + #strong[检查]：$||A||_2 <= sqrt(||A||_1 ||A||_infinity)$，且 $||A||_2 <= ||A||_F$；若不对称矩阵，$A^T A$ 别算错。
+  + #strong[检查]：$||A||_2 <= sqrt(||A||_1 ||A||_infinity)$，且 $||A||_2 <= ||A||_F$#linebreak() 若不对称矩阵，$A^T A$ 别算错。
 ]
 
 #method("证明范数 / 范数不等式")[
-  + 验证范数三公理：正定性逐项看零条件；齐次性提公因子；三角不等式用 Cauchy–Schwarz 或 $|a+b| <= |a|+|b|$。
-  + 涉及 $A x$ 的界：先用算子范数定义转成 $||A||$，再用 Cauchy–Schwarz；涉及乘积用相容性。
-  + 涉及逆矩阵：$(I +- A)^(-1) = sum (minus.plus A)^k$（需 $||A|| < 1$）；或 $A^(-1) - B^(-1) = A^(-1)(B - A)B^(-1)$。
+  + 验证范数三公理：正定性逐项看零条件#linebreak() 齐次性提公因子#linebreak() 三角不等式用 Cauchy–Schwarz 或 $|a+b| <= |a|+|b|$。
+  + 涉及 $A x$ 的界：先用算子范数定义转成 $||A||$，再用 Cauchy–Schwarz#linebreak() 涉及乘积用相容性。
+  + 涉及逆矩阵：$(I +- A)^(-1) = sum (minus.plus A)^k$（需 $||A|| < 1$）#linebreak() 或 $A^(-1) - B^(-1) = A^(-1)(B - A)B^(-1)$。
 ]
 
 == 线性方程组的性态与条件数
@@ -278,9 +278,9 @@
 #defn("条件数")[
   对可逆矩阵 $A$ 和某种算子范数，定义#strong[条件数]
   $ op("cond")(A) = kappa(A) = ||A|| ||A^(-1)||. $
-  谱范数下 $kappa_2(A) = ||A||_2 ||A^(-1)||_2 = sigma_max / sigma_min$（$A$ 可逆时）；1- / $infinity$-范数对应 $kappa_1, kappa_infinity$。
-  性质：$kappa(A) >= 1$；$kappa(k A) = kappa(A)$（$k != 0$）；$kappa(A) = kappa(A^(-1))$；
-  若 $A$ 正交，$kappa_2(A) = 1$。$kappa$ 越大越#strong[病态]，越难求准确解；$kappa$ 接近 1 为良态。
+  谱范数下 $kappa_2(A) = ||A||_2 ||A^(-1)||_2 = sigma_max / sigma_min$（$A$ 可逆时）#linebreak() 1- / $infinity$-范数对应 $kappa_1, kappa_infinity$。
+  性质：$kappa(A) >= 1$#linebreak() $kappa(k A) = kappa(A)$（$k != 0$）#linebreak() $kappa(A) = kappa(A^(-1))$#linebreak() 
+  若 $A$ 正交，$kappa_2(A) = 1$。$kappa$ 越大越#strong[病态]，越难求准确解#linebreak() $kappa$ 接近 1 为良态。
 ]
 
 #thm("b 受扰动时的误差界")[
@@ -289,7 +289,7 @@
   绝对误差放大因子是 $||A^(-1)||$，相对误差放大因子是 $kappa(A) = ||A|| ||A^(-1)||$。
 ]
 #proofidea("b 扰动")[
-  由 $A x = b$ 得 $||b|| <= ||A|| ||x||$，即 $1/(||x||) <= (||A||)/(||b||)$；
+  由 $A x = b$ 得 $||b|| <= ||A|| ||x||$，即 $1/(||x||) <= (||A||)/(||b||)$#linebreak() 
   而 $||delta x|| <= ||A^(-1)|| ||delta b||$。两式相乘即得相对误差界。
   界是紧的：存在 $b, delta b$ 使等号近似成立。
 ]
@@ -303,29 +303,29 @@
 ]
 #proofidea("A 扰动")[
   展开：$A delta x + delta A x + delta A delta x = 0$，即
-  $delta x = -A^(-1) delta A (x + delta x)$，取范数得 $||delta x|| <= ||A^(-1)|| ||delta A|| ||x + delta x||$；
+  $delta x = -A^(-1) delta A (x + delta x)$，取范数得 $||delta x|| <= ||A^(-1)|| ||delta A|| ||x + delta x||$#linebreak() 
   又 $1/(||x + delta x||) <= (||A||)/(||b||)$（由 $b = (A + delta A)(x + delta x)$ 与 $A + delta A$ 可逆），整理即得。
   分母形式由 $x = (x + delta x) - delta x$ 与条件 $||A^(-1) delta A|| < 1$ 推出。
 ]
 
 #example("病态方程组（Hilbert 型）")[
-  考虑 $A = mat(1, 1; 1, 1.001)$。当右端 $b = (2, 2)^T$ 时，解为 $x = (2, 0)^T$；
+  考虑 $A = mat(1, 1; 1, 1.001)$。当右端 $b = (2, 2)^T$ 时，解为 $x = (2, 0)^T$#linebreak() 
   当右端扰动为 $b = (2, 2.001)^T$ 时，解为 $x = (1, 1)^T$。
-  右端 $10^(-3)$ 量级的相对扰动使解变化了 $O(1)$，相对变化完全失控；$kappa_infinity(A) approx 4000$。
+  右端 $10^(-3)$ 量级的相对扰动使解变化了 $O(1)$，相对变化完全失控#linebreak() $kappa_infinity(A) approx 4000$。
   #linebreak()
   经典 Hilbert 矩阵 $H_(i j) = 1/(i + j - 1)$ 随 $n$ 增长条件数指数增长（$n=10$ 时 $kappa_2 approx 10^13$），是典型病态矩阵。
 ]
 
 #note("判断病态的经验")[
   一般不必显式算 $A^(-1)$，可由以下迹象警惕病态：
-  + 行列式很大或很小（如某些行 / 列近似相关）；
-  + 元素数量级相差大且无规律；
-  + 消元过程中出现绝对值很小的主元；
+  + 行列式很大或很小（如某些行 / 列近似相关）#linebreak() 
+  + 元素数量级相差大且无规律#linebreak() 
+  + 消元过程中出现绝对值很小的主元#linebreak() 
   + 特征值数量级相差悬殊（$lambda_max / lambda_min$ 大）。
   #linebreak()
-  但 #key[行列式小并不一定病态]（如 $10^(-20) I_n$ 行列式极小，条件数为 1，完全良态）；条件数才抓住本质。
+  但 #key[行列式小并不一定病态]（如 $10^(-20) I_n$ 行列式极小，条件数为 1，完全良态）#linebreak() 条件数才抓住本质。
   #linebreak()
-  算法稳定性：若算法产生的计算解是某个“邻近问题”的精确解（后向稳定），且问题条件数不大，则前向误差小；问题病态时，任何算法都难以给出准确解。
+  算法稳定性：若算法产生的计算解是某个“邻近问题”的精确解（后向稳定），且问题条件数不大，则前向误差小#linebreak() 问题病态时，任何算法都难以给出准确解。
 ]
 
 #example("显式求逆 vs 解方程")[
@@ -334,22 +334,22 @@
 ]
 
 #summary("第一章")[
-  + #strong[误差]：绝对 / 相对误差；有效数字 $n$ 位 $<=> |x - x^*| <= 0.5 times 10^(m-n)$；一阶误差传播
+  + #strong[误差]：绝对 / 相对误差#linebreak() 有效数字 $n$ 位 $<=> |x - x^*| <= 0.5 times 10^(m-n)$#linebreak() 一阶误差传播
     $e(f) approx f'(x^*) e(x^*)$，函数条件数 $C_p = |x f'(x) / f(x)|$。
-  + #strong[浮点]：$x = plus.minus 0.d_1 dots d_t beta^j$，$op("fl")(x) = x(1 + delta)$，$|delta| <= u = 1/2 beta^(1-t)$；双精度 $u approx 1.1 times 10^(-16)$。
-  + #strong[范数]：向量三公理；$||x||_1, ||x||_2, ||x||_infinity$ 等价；矩阵需相容；算子范数
-    $||A||_1$ 列和最大、$||A||_infinity$ 行和最大、$||A||_2 = sqrt(lambda_max(A^T A)) = sigma_max$；$||A||_F^2 = sum a_(i j)^2 = sum sigma_i^2$。
-  + #strong[性质]：算子范数与向量范数相容且最小；$||I|| = 1$；$||A|| < 1 => I plus.minus A$ 可逆，$||(I +- A)^(-1)|| <= 1/(1-||A||)$。
-  + #strong[条件数]：$kappa(A) = ||A|| ||A^(-1)||$；$b$ 扰动 $<= kappa (||delta b||)/(||b||)$；$A$ 扰动同阶；$kappa_2 = sigma_max / sigma_min$；
+  + #strong[浮点]：$x = plus.minus 0.d_1 dots d_t beta^j$，$op("fl")(x) = x(1 + delta)$，$|delta| <= u = 1/2 beta^(1-t)$#linebreak() 双精度 $u approx 1.1 times 10^(-16)$。
+  + #strong[范数]：向量三公理#linebreak() $||x||_1, ||x||_2, ||x||_infinity$ 等价#linebreak() 矩阵需相容#linebreak() 算子范数
+    $||A||_1$ 列和最大、$||A||_infinity$ 行和最大、$||A||_2 = sqrt(lambda_max(A^T A)) = sigma_max$#linebreak() $||A||_F^2 = sum a_(i j)^2 = sum sigma_i^2$。
+  + #strong[性质]：算子范数与向量范数相容且最小#linebreak() $||I|| = 1$#linebreak() $||A|| < 1 => I plus.minus A$ 可逆，$||(I +- A)^(-1)|| <= 1/(1-||A||)$。
+  + #strong[条件数]：$kappa(A) = ||A|| ||A^(-1)||$#linebreak() $b$ 扰动 $<= kappa (||delta b||)/(||b||)$#linebreak() $A$ 扰动同阶#linebreak() $kappa_2 = sigma_max / sigma_min$#linebreak() 
     $kappa(A^T A) = kappa_2(A)^2$（这是后面用 QR 代替正规方程的原因）。
 ]
 
 #warn("本章高频易错清单")[
-  + 有效数字位数从第一个非零数字起、不是小数点后位数；末尾 0 不能丢。
+  + 有效数字位数从第一个非零数字起、不是小数点后位数#linebreak() 末尾 0 不能丢。
   + 相对误差公式分母是精确值 $x^*$，近似计算用 $e/x$。
   + 向量范数齐次性写成 $||alpha x|| = |alpha| ||x||$，漏绝对值错。
-  + $||A||_1$ 是列和最大、$||A||_infinity$ 是行和最大；记反直接丢分。
+  + $||A||_1$ 是列和最大、$||A||_infinity$ 是行和最大#linebreak() 记反直接丢分。
   + $||A||_2$ 先算 $A^T A$ 的最大特征值再开方，不是直接 $lambda_max(A)$（除非 $A$ 对称正定，此时二者相等）。
-  + 条件数依赖范数；谱条件数才有 $sigma_max / sigma_min$ 公式。
-  + 题目说“某算子范数满足 $||A|| < 1$”才能用 Neumann 级数；一般矩阵范数不保证 $||I|| = 1$。
+  + 条件数依赖范数#linebreak() 谱条件数才有 $sigma_max / sigma_min$ 公式。
+  + 题目说“某算子范数满足 $||A|| < 1$”才能用 Neumann 级数#linebreak() 一般矩阵范数不保证 $||I|| = 1$。
 ]

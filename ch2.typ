@@ -6,8 +6,8 @@
   #set par(first-line-indent: 0em)
   #text(size: 9.8pt)[
     #strong[本章主线]：解 $A x = b$ 的直接法分两步：先把 $A$ 化成三角阵（消元 / 分解），再回代求解。
-    Gauss 消元等价于 Doolittle 分解 $A = L U$；带行交换就是列主元 $P A = L U$；
-    对称正定矩阵有更省运算、无需选主元的 Cholesky 分解 $A = G G^T$ 与 $A = L D L^T$；
+    Gauss 消元等价于 Doolittle 分解 $A = L U$#linebreak() 带行交换就是列主元 $P A = L U$#linebreak() 
+    对称正定矩阵有更省运算、无需选主元的 Cholesky 分解 $A = G G^T$ 与 $A = L D L^T$#linebreak() 
     三对角矩阵有专门的追赶法。所有方法的目标都是把 $O(n^3)$ 的消元组织得既省运算又数值稳定。
   ]
 ]
@@ -19,13 +19,13 @@
     stroke: 0.4pt + rgb("#C9D3E0"),
     fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
     table.header([知识点], [等级], [常见考法]),
-    [Cramer 法则与运算量], [★], [运算量阶乘级；为什么不用],
-    [Gauss 消元与回代], [★★★], [手算消元；运算量 $2/3 n^3$；小主元失稳例子],
-    [列主元 / 全主元], [★★★], [选择主元；$P A = L U$；换行对 $b$ 的影响],
+    [Cramer 法则与运算量], [★], [运算量阶乘级#linebreak() 为什么不用],
+    [Gauss 消元与回代], [★★★], [手算消元#linebreak() 运算量 $2/3 n^3$#linebreak() 小主元失稳例子],
+    [列主元 / 全主元], [★★★], [选择主元#linebreak() $P A = L U$#linebreak() 换行对 $b$ 的影响],
     [顺序主子式与主元], [★★], [主元非零 $<=>$ 各阶顺序主子式非零],
-    [Doolittle / Crout 分解], [★★★], [求 $L, U$；$L y = b$，$U x = y$；唯一性],
-    [Cholesky 与改进平方根法], [★★★], [SPD 判断；$G G^T$；$L D L^T$；解方程],
-    [追赶法（三对角）], [★★], [Crout 形式；$L y = f$，$U x = y$ 递推],
+    [Doolittle / Crout 分解], [★★★], [求 $L, U$#linebreak() $L y = b$，$U x = y$#linebreak() 唯一性],
+    [Cholesky 与改进平方根法], [★★★], [SPD 判断#linebreak() $G G^T$#linebreak() $L D L^T$#linebreak() 解方程],
+    [追赶法（三对角）], [★★], [Crout 形式#linebreak() $L y = f$，$U x = y$ 递推],
   )
 ]
 
@@ -38,10 +38,10 @@
 == Cramer 法则与 Gauss 消元
 
 #note("Cramer 法则为什么不可用")[
-  $x_i = det(A_i) / det(A)$，其中 $A_i$ 是把 $A$ 第 $i$ 列换为 $b$。每个 $n$ 阶行列式有 $n!$ 项，每项 $n$ 个因子；
+  $x_i = det(A_i) / det(A)$，其中 $A_i$ 是把 $A$ 第 $i$ 列换为 $b$。每个 $n$ 阶行列式有 $n!$ 项，每项 $n$ 个因子#linebreak() 
   计算 $n+1$ 个行列式再加 $n$ 次除法，乘除法次数
   $ N = (n+1)(n-1) n! + n = O((n+1)!). $
-  $n = 8$ 时约 $2 times 10^6$ 次，$n = 20$ 时约 $9.7 times 10^(20)$ 次；而 Gauss 消元只需约 $2/3 n^3$ 次（$n=20$ 时约 $5 times 10^3$）。
+  $n = 8$ 时约 $2 times 10^6$ 次，$n = 20$ 时约 $9.7 times 10^(20)$ 次#linebreak() 而 Gauss 消元只需约 $2/3 n^3$ 次（$n=20$ 时约 $5 times 10^3$）。
   因此 Cramer 法则只具理论意义（证明解存在唯一），实际计算不用。
 ]
 
@@ -63,7 +63,7 @@
 
 #thm("Gauss 消元运算量")[
   消元第 $k$ 步需要 $(n-k)^2$ 次乘法、$(n-k)^2$ 次加法（更新 $a_(i j)$ 与 $b_i$ 共 $(n-k)(n-k+1)$ 次加 / 乘）与 $n-k$ 次除法。
-  累加得消元约 $n^3/3$ 次乘法 + $n^3/3$ 次加法 + $n^2/2$ 次除法；回代约 $n^2/2$ 次乘法 + $n^2/2$ 次加法 + $n$ 次除法。
+  累加得消元约 $n^3/3$ 次乘法 + $n^3/3$ 次加法 + $n^2/2$ 次除法#linebreak() 回代约 $n^2/2$ 次乘法 + $n^2/2$ 次加法 + $n$ 次除法。
   总运算量（乘除法计）约为
   $ N approx n^3/3 + n^3/3 + n^2/2 + n^2/2 = 2/3 n^3 + O(n^2) = O(n^3). $
   如果只做乘法计，LU 分解约 $n^3/3$ 次（加上回代 $n^2/2$）。Doolittle / Crout 的运算量与 Gauss 消元同阶同常数。
@@ -74,7 +74,7 @@
   其中 $Delta_k = det(A_(1:k, 1:k))$ 为左上角 $k times k$ 子式。
 ]
 #proofidea("主元与主子式")[
-  消元不改变左上角 $k$ 阶顺序主子式的行列式（行倍加不改变行列式）；而消元完成后左上角 $k$ 阶块是上三角 $U_(1:k,1:k)$，
+  消元不改变左上角 $k$ 阶顺序主子式的行列式（行倍加不改变行列式）#linebreak() 而消元完成后左上角 $k$ 阶块是上三角 $U_(1:k,1:k)$，
   其行列式为 $a_(1 1)^((1)) a_(2 2)^((2)) dots a_(k k)^((k))$。故 $Delta_k = product_(i=1)^k a_(i i)^((i))$。
   于是所有 $a_(k k)^((k)) != 0 <==> $ 所有 $Delta_k != 0$。
 ]
@@ -106,15 +106,15 @@
   第 $k$ 步在右下角 $(n-k+1) times (n-k+1)$ 子矩阵中选绝对值最大元素，
   $|a_(p q)^((k))| = max_(k <= i, j <= n) |a_(i j)^((k))| != 0. $
   交换第 $p$ 行与第 $k$ 行（$b$ 同步），再交换第 $q$ 列与第 $k$ 列，并记录未知量 $x_q$ 与 $x_k$ 的位置交换，解完后换回。
-  全主元更稳定，但每步要搜索 $O((n-k)^2)$ 个元素，计算量增加；实际中列主元已足够稳定。
+  全主元更稳定，但每步要搜索 $O((n-k)^2)$ 个元素，计算量增加#linebreak() 实际中列主元已足够稳定。
 ]
 
 == 初等矩阵与三角分解
 
 #defn("三种初等变换矩阵")[
-  + #strong[对换矩阵] $I_(i j)$：交换第 $i$ 行（或列）与第 $j$ 行（或列）；$I_(i j) = I_(i j)^T = I_(i j)^(-1)$。
-  + #strong[倍乘矩阵] $I_i(k)$：第 $i$ 行（或列）乘 $k$；$I_i(k)^T = I_i(k)$，$I_i(k)^(-1) = I_i(1/k)$。
-  + #strong[倍加矩阵] $I_(i j)(k)$：第 $j$ 行加 $k$ 倍第 $i$ 行（左乘）；$I_(i j)(k)^T = I_(j i)(k)$，$I_(i j)(k)^(-1) = I_(i j)(-k)$。
+  + #strong[对换矩阵] $I_(i j)$：交换第 $i$ 行（或列）与第 $j$ 行（或列）#linebreak() $I_(i j) = I_(i j)^T = I_(i j)^(-1)$。
+  + #strong[倍乘矩阵] $I_i(k)$：第 $i$ 行（或列）乘 $k$#linebreak() $I_i(k)^T = I_i(k)$，$I_i(k)^(-1) = I_i(1/k)$。
+  + #strong[倍加矩阵] $I_(i j)(k)$：第 $j$ 行加 $k$ 倍第 $i$ 行（左乘）#linebreak() $I_(i j)(k)^T = I_(j i)(k)$，$I_(i j)(k)^(-1) = I_(i j)(-k)$。
   #linebreak()
   左乘做行变换，右乘做列变换。Gauss 消元每一步就是左乘一个倍加矩阵。
 ]
@@ -127,13 +127,13 @@
   其中
   $ L = mat(1, 0, dots, 0; m_(2 1), 1, dots, 0; dots.v, dots.v, dots.down, dots.v; m_(n 1), m_(n 2), dots, 1) $
   是单位下三角矩阵（对角元全为 1），$U$ 是上三角矩阵（对角元为各步主元）。
-  这个分解称为 #strong[Doolittle 分解]；若要求 $U$ 是单位上三角、$L$ 是下三角，则称 #strong[Crout 分解]。
+  这个分解称为 #strong[Doolittle 分解]#linebreak() 若要求 $U$ 是单位上三角、$L$ 是下三角，则称 #strong[Crout 分解]。
 ]
 
 #thm("顺序主子式与 LU 唯一性")[
   + 若 $A$ 各阶顺序主子式 $Delta_1, dots, Delta_(n-1) != 0$，则 $A$ 存在唯一的 Doolittle 分解 $A = L U$（$L$ 单位下三角）。
-  + 若 $A$ 的各阶顺序主子阵非奇异，则存在唯一的 $L D R$ 分解（$L$ 单位下三角，$D$ 对角，$R$ 单位上三角）；当 $A$ 对称时退化为 $A = L D L^T$。
-  + 若 $A$ 非奇异，则 LU 分解存在但不唯一（例如 $L$ 对角元不要求 1 时可自由缩放）；Doolittle 与 Crout 规范化后都唯一。
+  + 若 $A$ 的各阶顺序主子阵非奇异，则存在唯一的 $L D R$ 分解（$L$ 单位下三角，$D$ 对角，$R$ 单位上三角）#linebreak() 当 $A$ 对称时退化为 $A = L D L^T$。
+  + 若 $A$ 非奇异，则 LU 分解存在但不唯一（例如 $L$ 对角元不要求 1 时可自由缩放）#linebreak() Doolittle 与 Crout 规范化后都唯一。
 ]
 
 #algo("Doolittle 分解（按行 k 递推）")[
@@ -143,17 +143,17 @@
   + 算 $L$ 的第 $k$ 列（$i > k$）：
     $ l_(i k) = (a_(i k) - sum_(s=1)^(k-1) l_(i s) u_(s k))/(u_(k k)), quad l_(k k) = 1. $
   #linebreak()
-  实际计算顺序：第 1 行 $u_(1 j) = a_(1 j)$；第 1 列 $l_(j 1) = a_(j 1)/u_(1 1)$；
-  第 2 行 $u_(2 j) = a_(2 j) - l_(2 1) u_(1 j)$；第 2 列 $l_(j 2) = (a_(j 2) - l_(j 1)u_(1 2))/u_(2 2)$；依次交替。
+  实际计算顺序：第 1 行 $u_(1 j) = a_(1 j)$#linebreak() 第 1 列 $l_(j 1) = a_(j 1)/u_(1 1)$#linebreak() 
+  第 2 行 $u_(2 j) = a_(2 j) - l_(2 1) u_(1 j)$#linebreak() 第 2 列 $l_(j 2) = (a_(j 2) - l_(j 1)u_(1 2))/u_(2 2)$#linebreak() 依次交替。
 ]
 
 #example("Doolittle 分解与求解（复习课 p21）")[
   设
   $ A = mat(2, -1, 1; 4, 1, 4; -2, 4, 5), quad b = vec(-1, 2, 1). $
   #linebreak()
-  第 1 行：$U$ 的第 1 行 $= (2, -1, 1)$；第 1 列：$l_(2 1) = 4/2 = 2$，$l_(3 1) = -2/2 = -1$。
+  第 1 行：$U$ 的第 1 行 $= (2, -1, 1)$#linebreak() 第 1 列：$l_(2 1) = 4/2 = 2$，$l_(3 1) = -2/2 = -1$。
   #linebreak()
-  第 2 行：$u_(2 2) = a_(2 2) - l_(2 1) u_(1 2) = 1 - 2(-1) = 3$；
+  第 2 行：$u_(2 2) = a_(2 2) - l_(2 1) u_(1 2) = 1 - 2(-1) = 3$#linebreak() 
   $u_(2 3) = 4 - 2(1) = 2$。
   第 2 列：$l_(3 2) = (a_(3 2) - l_(3 1) u_(1 2))/u_(2 2) = (4 - (-1)(-1))/3 = 3/3 = 1$。
   #linebreak()
@@ -177,7 +177,7 @@
 
 #example("为什么 L 的对角元取 1？")[
   $A = L U$ 中 $L$ 与 $U$ 的缩放自由度：若 $L$ 第 $i$ 行乘 $c_i$，$U$ 第 $i$ 行除以 $c_i$，乘积不变。
-  Doolittle 规定 $l_(i i) = 1$，消除了这个自由度，使分解唯一；Crout 规定 $u_(i i) = 1$，同样唯一。
+  Doolittle 规定 $l_(i i) = 1$，消除了这个自由度，使分解唯一#linebreak() Crout 规定 $u_(i i) = 1$，同样唯一。
   若不规定，$A = L U$ 不唯一，无法写成固定的算法。
 ]
 
@@ -187,10 +187,10 @@
   $ P A = L U, quad L " 单位下三角", quad U " 上三角". $
   求解 $A x = b$：$P A x = P b <==> L U x = P b$，先解 $L y = P b$，再解 $U x = y$。
   #linebreak()
-  注意：换行时 $b$ 必须同步换；$L$ 中已算出的前 $k-1$ 列元素不交换（它们记录的是消元历史，不能跟着换）。
+  注意：换行时 $b$ 必须同步换#linebreak() $L$ 中已算出的前 $k-1$ 列元素不交换（它们记录的是消元历史，不能跟着换）。
 ]
 
-#example("列主元 LU 分解（复习课 p81；含严格列主元补注）")[
+#example("列主元 LU 分解（复习课 p81，含严格列主元补注）")[
   设
   $ A = mat(0, 2, 1; 2, 1, 0; 1, 3, 2), quad b = vec(3, 3, 6). $
   #linebreak()
@@ -204,17 +204,17 @@
   #linebreak()
   #strong[严格每步列主元补注]：第 2 步未消元行中 $|5/2| > |2|$，若严格按列主元还应交换第 2、3 行，
   得到 $P' = mat(0, 1, 0; 0, 0, 1; 1, 0, 0)$，$L' = mat(1, 0, 0; 1/2, 1, 0; 0, 4/5, 1)$，
-  $U' = mat(2, 1, 0; 0, 5/2, 2; 0, 0, -3/5)$；解同样为 $(1, 1, 1)^T$。
-  考试若题目明确“每一步选主元”，建议写出第 2 步换行；若只问 $P A = L U$ 分解，两种分解都合法，验证 $P A = L U$ 即可。
+  $U' = mat(2, 1, 0; 0, 5/2, 2; 0, 0, -3/5)$#linebreak() 解同样为 $(1, 1, 1)^T$。
+  考试若题目明确“每一步选主元”，建议写出第 2 步换行#linebreak() 若只问 $P A = L U$ 分解，两种分解都合法，验证 $P A = L U$ 即可。
 ]
 
 == 对称正定矩阵：Cholesky 分解与 $L D L^T$
 
 #thm("对称正定矩阵的基本性质")[
   设 $A in RR^(n times n)$ 对称正定（记 $A = A^T > 0$，即 $forall x != 0,$ $x^T A x > 0$），则：
-  + $A^(-1)$ 对称正定；
-  + $A$ 的各阶顺序主子阵 $A_p$ 也对称正定；
-  + $A$ 的特征值全为正实数；
+  + $A^(-1)$ 对称正定#linebreak() 
+  + $A$ 的各阶顺序主子阵 $A_p$ 也对称正定#linebreak() 
+  + $A$ 的特征值全为正实数#linebreak() 
   + 各阶顺序主子式 $det(A_p) > 0$。
   #linebreak()
   等价判定：对称矩阵 $A$ 正定 $<=>$ 所有特征值 $> 0$ $<=>$ 所有顺序主子式 $> 0$ $<=>$ 存在可逆 $G$ 使 $A = G G^T$。
@@ -230,11 +230,11 @@
 ]
 #proofidea("Cholesky 存在性与公式")[
   由 SPD 知各阶顺序主子式 $> 0$，故存在唯一 Doolittle 分解 $A = L U$。由 $A = A^T$ 得 $L U = U^T L^T$，
-  比较对角元得 $u_(i i) > 0$。令 $D = diag(u_(1 1), dots, u_(n n))$，$U_0 = D^(-1) U$ 是单位上三角；
+  比较对角元得 $u_(i i) > 0$。令 $D = diag(u_(1 1), dots, u_(n n))$，$U_0 = D^(-1) U$ 是单位上三角#linebreak() 
   由唯一性 $L = U_0^T$，故 $A = L D L^T$。
   再取 $D^(1/2) = diag(sqrt(u_(i i)))$，$G = L D^(1/2)$，则 $A = G G^T$。
   比较 $a_(i j) = sum_(k=1)^(min(i,j)) g_(i k) g_(j k)$，对 $i >= j$ 得 $a_(j j) = sum_(k=1)^(j-1) g_(j k)^2 + g_(j j)^2$，
-  解出 $g_(j j)$；对 $i > j$ 得 $a_(i j) = sum_(k=1)^(j-1) g_(i k) g_(j k) + g_(i j) g_(j j)$，解出 $g_(i j)$。
+  解出 $g_(j j)$#linebreak() 对 $i > j$ 得 $a_(i j) = sum_(k=1)^(j-1) g_(i k) g_(j k) + g_(i j) g_(j j)$，解出 $g_(i j)$。
 ]
 
 #algo("用 Cholesky 解 A x = b")[
@@ -244,10 +244,10 @@
   + 解 $G y = b$（前代）：$y_i = (b_i - sum_(k=1)^(i-1) g_(i k) y_k)/g_(i i)$，$i = 1, dots, n$。
   + 解 $G^T x = y$（回代）：$x_j = (y_j - sum_(k=j+1)^n g_(k j) x_k)/g_(j j)$，$j = n, dots, 1$。
   #linebreak()
-  优点：无需选主元（SPD 保证主元 $g_(j j)^2 > 0$）；存储只需 $n(n+1)/2$ 个元素；运算量约 $n^3/3$ 次乘加（约为 LU 的一半）加 $n$ 次开方。
+  优点：无需选主元（SPD 保证主元 $g_(j j)^2 > 0$）#linebreak() 存储只需 $n(n+1)/2$ 个元素#linebreak() 运算量约 $n^3/3$ 次乘加（约为 LU 的一半）加 $n$ 次开方。
 ]
 
-#algo("改进平方根法 A = L D L^T（避免开方）")[
+#algo("改进平方根法 A = L D Lᵀ（避免开方）")[
   令 $A = L D L^T$，$L$ 单位下三角，$D = diag(d_1, dots, d_n)$。按列 $j = 1, dots, n$：
   $ d_j = a_(j j) - sum_(k=1)^(j-1) l_(j k)^2 d_k, $
   $ l_(i j) = (a_(i j) - sum_(k=1)^(j-1) l_(i k) l_(j k) d_k)/(d_j), quad i = j+1, dots, n. $
@@ -279,7 +279,7 @@
   $ G = mat(3, 0; 2, 2) quad (g_(1 1) = 3, g_(2 1) = 6/3 = 2, g_(2 2) = sqrt(8 - 4) = 2). $
   $ G y = b: quad 3 y_1 = 3 => y_1 = 1, quad 2 y_1 + 2 y_2 = -2 => y_2 = -2. $
   $ G^T x = y: quad 3 x_1 + 2 x_2 = 1, quad 2 x_2 = -2 => x_2 = -1, x_1 = 1. $
-  故 $x = (1, -1)^T$；验算 $A x = (9 - 6, 6 - 8)^T = (3, -2)^T$。
+  故 $x = (1, -1)^T$#linebreak() 验算 $A x = (9 - 6, 6 - 8)^T = (3, -2)^T$。
 ]
 
 == 追赶法（三对角方程组）
@@ -304,36 +304,36 @@
 ]
 
 #summary("第二章")[
-  + #strong[Gauss 消元]：消元 + 回代，主元非零 $<=>$ 各阶顺序主子式非零；运算量 $2/3 n^3$；小主元会引起舍入误差爆炸。
-  + #strong[选主元]：列主元（每列对角线以下选最大，行交换）、全主元（右下子阵选最大，行 + 列交换，记录变量位置）；列主元形式 $P A = L U$。
+  + #strong[Gauss 消元]：消元 + 回代，主元非零 $<=>$ 各阶顺序主子式非零#linebreak() 运算量 $2/3 n^3$#linebreak() 小主元会引起舍入误差爆炸。
+  + #strong[选主元]：列主元（每列对角线以下选最大，行交换）、全主元（右下子阵选最大，行 + 列交换，记录变量位置）#linebreak() 列主元形式 $P A = L U$。
   + #strong[Doolittle]：$L$ 单位下三角，公式 $u_(k j) = a_(k j) - sum_(s<k) l_(k s) u_(s j)$，
-    $l_(i k) = (a_(i k) - sum_(s<k) l_(i s) u_(s k))/u_(k k)$；解 $L y = b$，$U x = y$。Crout 则 $U$ 单位上三角。
-  + #strong[Cholesky]：仅对 SPD，$A = G G^T$，$G$ 下三角对角正；按列公式；$G y = b$，$G^T x = y$；无需选主元，运算量约 $n^3/3$。
-  + #strong[$L D L^T$]：$d_j = a_(j j) - sum_(k<j) l_(j k)^2 d_k$，$l_(i j) = (a_(i j) - sum_(k<j) l_(i k) l_(j k) d_k)/d_j$；避免开方。
-  + #strong[追赶法]：三对角 Crout；$beta_i = b_i - a_i gamma_(i-1)$，$gamma_i = c_i/beta_i$；前代 $y_i = (f_i - a_i y_(i-1))/beta_i$，回代 $x_i = y_i - gamma_i x_(i+1)$。
+    $l_(i k) = (a_(i k) - sum_(s<k) l_(i s) u_(s k))/u_(k k)$#linebreak() 解 $L y = b$，$U x = y$。Crout 则 $U$ 单位上三角。
+  + #strong[Cholesky]：仅对 SPD，$A = G G^T$，$G$ 下三角对角正#linebreak() 按列公式#linebreak() $G y = b$，$G^T x = y$#linebreak() 无需选主元，运算量约 $n^3/3$。
+  + #strong[$L D L^T$]：$d_j = a_(j j) - sum_(k<j) l_(j k)^2 d_k$，$l_(i j) = (a_(i j) - sum_(k<j) l_(i k) l_(j k) d_k)/d_j$#linebreak() 避免开方。
+  + #strong[追赶法]：三对角 Crout#linebreak() $beta_i = b_i - a_i gamma_(i-1)$，$gamma_i = c_i/beta_i$#linebreak() 前代 $y_i = (f_i - a_i y_(i-1))/beta_i$，回代 $x_i = y_i - gamma_i x_(i+1)$。
 ]
 
 #method("LU / Cholesky 计算题的标准步骤")[
-  + #strong[先看矩阵]：一般矩阵 → Doolittle；对称正定 → Cholesky 或 $L D L^T$；三对角 → 追赶法；
+  + #strong[先看矩阵]：一般矩阵 → Doolittle#linebreak() 对称正定 → Cholesky 或 $L D L^T$#linebreak() 三对角 → 追赶法#linebreak() 
     若某步主元为 0 或很小 → 列主元 $P A = L U$。
-  + #strong[写清每一步]：Doolittle 按“第 $k$ 行 → 第 $k$ 列”交替；Cholesky 按列 $g_(j j) → g_(i j)$；别跳步。
-  + #strong[解方程分两步]：$L y = b$ 前代，$U x = y$ 回代；$P A = L U$ 时右端先变 $P b$。
-  + #strong[验算]：$L U = A$（或 $G G^T = A$）；$A x = b$；Cholesky 对角元必须为正。
+  + #strong[写清每一步]：Doolittle 按“第 $k$ 行 → 第 $k$ 列”交替#linebreak() Cholesky 按列 $g_(j j) → g_(i j)$#linebreak() 别跳步。
+  + #strong[解方程分两步]：$L y = b$ 前代，$U x = y$ 回代#linebreak() $P A = L U$ 时右端先变 $P b$。
+  + #strong[验算]：$L U = A$（或 $G G^T = A$）#linebreak() $A x = b$#linebreak() Cholesky 对角元必须为正。
 ]
 
 #method("判断“能否直接 LU / 是否需要选主元”")[
   + 若题目给出 $A$ 的顺序主子式全非零（或 $A$ SPD），可直接 Doolittle / Cholesky，不必选主元。
-  + 若第一列主元为 0（如 $a_(1 1) = 0$ 但矩阵可逆），必须选主元；若主元很小，也应选主元。
+  + 若第一列主元为 0（如 $a_(1 1) = 0$ 但矩阵可逆），必须选主元#linebreak() 若主元很小，也应选主元。
   + $A$ 对称正定：Cholesky 稳定，绝不会出现零主元。
   + 严格对角占优：Gauss 消元稳定（主元不会太小，作业题 2.1 第 8 题：消去一步后仍严格对角占优）。
 ]
 
 #warn("本章高频易错清单")[
   + Doolittle 的 $L$ 对角元是 1，公式里 $u_(k k)$ 是 $U$ 的对角元，不要与 $a_(k k)$ 混淆。
-  + $L y = b$ 用前代（从上往下），$U x = y$ 用回代（从下往上）；上下三角搞反必错。
-  + 列主元换行后右端 $b$ 要同步换；$L$ 中已经算好的列不能跟着换。
-  + Cholesky 只适用于对称正定矩阵；计算 $g_(j j)$ 时根号内为负说明不是 SPD 或前面算错。
-  + $L D L^T$ 中 $l_(i i) = 1$，$D$ 对角元是 $d_j$（不是 $sqrt(d_j)$）；关系 $G = L D^(1/2)$。
-  + 追赶法公式下标从 2 起，$gamma_n$ 不需要算；最后 $x_n = y_n$ 不是除以 $beta_n$（因为 $U$ 单位上三角）。
-  + 运算量问题：LU 分解本身约 $n^3/3$ 次乘除，加上回代 $n^2/2$ 才是 $n^3/3 + n^2/2$；Gauss 消元整体（含 $b$）约 $2/3 n^3$ 次乘加。问“LU 分解运算量”与“解方程总运算量”不同，答题说明口径。
+  + $L y = b$ 用前代（从上往下），$U x = y$ 用回代（从下往上）#linebreak() 上下三角搞反必错。
+  + 列主元换行后右端 $b$ 要同步换#linebreak() $L$ 中已经算好的列不能跟着换。
+  + Cholesky 只适用于对称正定矩阵#linebreak() 计算 $g_(j j)$ 时根号内为负说明不是 SPD 或前面算错。
+  + $L D L^T$ 中 $l_(i i) = 1$，$D$ 对角元是 $d_j$（不是 $sqrt(d_j)$）#linebreak() 关系 $G = L D^(1/2)$。
+  + 追赶法公式下标从 2 起，$gamma_n$ 不需要算#linebreak() 最后 $x_n = y_n$ 不是除以 $beta_n$（因为 $U$ 单位上三角）。
+  + 运算量问题：LU 分解本身约 $n^3/3$ 次乘除，加上回代 $n^2/2$ 才是 $n^3/3 + n^2/2$#linebreak() Gauss 消元整体（含 $b$）约 $2/3 n^3$ 次乘加。问“LU 分解运算量”与“解方程总运算量”不同，答题说明口径。
 ]
