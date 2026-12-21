@@ -38,11 +38,11 @@
   inset: (x: 0.9em, y: 0.6em), radius: (right: 3pt),
 )[#text(fill: purple, weight: "bold", font: ("Microsoft YaHei", "SimHei"))[定理｜#title]#h(0.5em)#body]
 
-#let proofidea(title, body) = block(
+#let proofidea(title, body, core: false) = block(
   width: 100%, breakable: true, above: 0.6em, below: 0.6em,
   stroke: (left: 2pt + rgb("#8E7BB5")), fill: rgb("#F8F5FC"),
   inset: (x: 0.85em, y: 0.5em), radius: (right: 3pt),
-)[#text(fill: purple, weight: "bold", font: ("Microsoft YaHei", "SimHei"))[证明思路｜#title]#h(0.5em)#body]
+)[#text(fill: purple, weight: "bold", font: ("Microsoft YaHei", "SimHei"))[#if core [必证] else [理解]｜#title]#h(0.5em)#body]
 
 #let example(title, body) = block(
   width: 100%, breakable: true, above: 0.75em, below: 0.75em,

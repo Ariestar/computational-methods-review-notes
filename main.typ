@@ -10,7 +10,7 @@
 )
 #set page(
   paper: "a4",
-  margin: (x: 2.05cm, y: 2.35cm),
+  margin: (x: 1.85cm, y: 2.05cm),
   numbering: "1",
   header: context {
     set text(size: 8pt, fill: rgb("#7A8699"))
@@ -31,8 +31,8 @@
 #set text(font: ("Times New Roman", "SimSun"), size: 10.5pt, lang: "zh", region: "cn")
 #set par(
   justify: true,
-  leading: 0.78em,
-  spacing: 1.02em,
+  leading: 0.69em,
+  spacing: 0.87em,
   first-line-indent: (amount: 2em, all: false),
 )
 #set heading(numbering: (..n) => {
@@ -52,6 +52,8 @@
 #show outline.entry.where(level: 1): set text(weight: "bold", fill: rgb("#1F3864"))
 
 #import "template.typ": *
+#import "review.typ": jump, sheet
+#set table(inset: (x: 5pt, y: 3.4pt))
 
 // ---------- 封面 ----------
 #page(header: none, footer: none)[
@@ -93,64 +95,51 @@
 
 // ---------- 目录 ----------
 #pagebreak()
-#outline(title: [目 录], depth: 2, indent: auto)
-
-// ---------- 总览 ----------
-#pagebreak()
-#block(above: 1em, below: 1em)[
-  #text(size: 20pt, weight: "bold", fill: navy, font: ("Microsoft YaHei", "SimHei"))[总览：八个板块一张图]
-  #v(0.3em)
-  #line(length: 100%, stroke: 1.2pt + navy)
+#[
+  #set par(leading: 0.54em, spacing: 0.58em)
+  #set text(size: 10pt)
+  #outline(title: [目 录], depth: 2, indent: auto)
 ]
 
-#table(
-  columns: (0.55fr, 1.25fr, 2.1fr, 1.65fr),
-  align: (center, left, left, left),
-  stroke: 0.5pt + rgb("#C9D3E0"),
-  fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
-  table.header([块], [主题], [核心对象 / 工具], [典型题型]),
-  [A], [基础], [误差、有效数字、浮点、向量 / 矩阵范数、条件数], [算子范数计算#linebreak() 扰动与条件数证明],
-  [B], [直接法], [Gauss 消元、列主元、Doolittle / Crout、Cholesky、追赶法], [LU 分解并解方程#linebreak() Cholesky#linebreak() PA=LU],
-  [C], [迭代法], [Jacobi / GS / SOR、迭代矩阵、谱半径、对角占优], [写迭代矩阵、算 $rho(B)$、判收敛],
-  [D], [梯度法], [二次泛函、最速下降、A-共轭、CG、Krylov 子空间], [手算 CG 两步#linebreak() 证明收敛界],
-  [E], [最小二乘 / QR / SVD], [正规方程、Householder、薄 QR、紧致 SVD、Moore–Penrose 伪逆], [求最小二乘解 / 伪逆#linebreak() Householder QR],
-  [F], [非线性方程], [二分法、不动点迭代、收敛阶、牛顿法、重根、割线法], [判收敛与收敛阶#linebreak() 牛顿迭代#linebreak() 重根改进],
-  [G], [插值与数值积分], [Lagrange / Newton 插值、差商、Runge 现象、代数精度、Newton–Cotes、复化、Romberg], [差商表与插值多项式#linebreak() 代数精度#linebreak() 误差阶],
-  [H], [优化], [凸集 / 凸函数、凸优化、LP/QP/QCQP/SOCP/SDP、对偶与 KKT、梯度下降、LASSO], [凸性判定#linebreak() 模型转化#linebreak() 对偶 / KKT#linebreak() 梯度法收敛],
+#pagebreak(weak: true)
+#text(size: 19pt, weight: "bold", fill: navy)[如何使用本笔记]
+#set par(first-line-indent: 0pt, justify: false)
+#v(6pt)
+#strong[第一层 · 会选]　读章首与“先看”句，写出方法所需的条件。#linebreak()
+#strong[第二层 · 会算]　盖住答案做章末第 1–4 题，算完用独立等式核对。#linebreak()
+#strong[第三层 · 会证]　复述证明主干，再做第 5 题，解释条件改变后哪一步失效。
+#sheet([15 分钟], [3 分钟扫下表，8 分钟逐章口答第一反应，4 分钟查易错清单 #jump("errors")],
+[2 小时], [A–D 各 12 分钟，E 用 20 分钟，F、G 各 10 分钟，H 用 22 分钟，最后 10 分钟订正。每章先做自测再回看正文。],
+[半天 · 4 小时], [90 分钟按下表复述证明并做变式，120 分钟限时做一套模拟卷，30 分钟按错因重算。],
+[考前 30 分钟], [10 分钟看速记卡 #jump("short")，10 分钟默写错过的公式 #jump("formula")，10 分钟只查成立条件与符号。])
+#text(size: 13pt, fill: navy, weight: "bold")[题型索引　蓝色页码可跳转]
+#table(columns: (1.45fr, .8fr, .8fr, 3fr), stroke: 0.45pt + rgb("#D6E0ED"), inset: 5pt,
+  table.header([板块], [章首], [速记], [《习题精讲》题号]),
+  [A　误差与条件数], [#jump("beginA")], [#jump("endA")], [数值 p6、9、80，作业代表题 1],
+  [B　直接法], [#jump("beginB")], [#jump("endB")], [数值 p21、24、81、82],
+  [C　平稳迭代], [#jump("beginC")], [#jump("endC")], [数值 p51，作业代表题 2],
+  [D　最速下降与 CG], [#jump("beginD")], [#jump("endD")], [数值 p56、83，作业第 3、4 次],
+  [E　最小二乘], [#jump("beginE")], [#jump("endE")], [数值 p59、61、63、64、84–86，作业代表题 3、4],
+  [F　非线性方程], [#jump("beginF")], [#jump("endF")], [数值 p66、73、79、87，作业第 7 次],
+  [G　插值与求积], [#jump("beginG")], [#jump("endG")], [作业代表题 5，模拟卷中插值与积分题],
+  [H　优化], [#jump("beginH")], [#jump("endH")], [优化 1–8 判定、9–14 建模、15–20 最优性，作业代表题 6、7],
 )
-
-#method("三条主线（所有题都挂在上面）")[
-  + #strong[误差与复杂度主线]：先问“误差从哪来、放大了多少”（条件数 / 稳定性），
-    再问“要算多少次”（$O(n^3)$、$O(kappa log(1/epsilon))$、$O(sqrt(kappa) log(1/epsilon))$）。
-  + #strong[等价变形主线]：$A x = b <-> min 1/2 x^T A x - b^T x <-> min 1/2 ||A x - b||^2$#linebreak() 
-    $A = L U = Q R = U Sigma V^T$#linebreak() 优化中的松弛、变量替换、对偶，都是把不认识的问题化成熟知的形式。
-  + #strong[收敛性主线]：离散算法都写成 $x_(k+1) = B x_k + f$ 或 $x_(k+1) = x_k + alpha_k p_k$#linebreak() 
-    判收敛看 $rho(B) < 1$、$|g'(x^*)| < 1$、$0 < omega < 2$、步长与光滑性#linebreak() 判速度看 $rho$、收敛阶 $p$、$kappa$。
-]
-
-#exam("重点分级说明")[
-  #lvl("★★★") #strong[必考 / 高频]：范数与算子范数、条件数、LU 与列主元、Cholesky、Jacobi/GS/SOR 收敛判别、
-  CG 递推与两步手算、正规方程与最小二乘、Householder / Gram–Schmidt QR、SVD 与伪逆、二分 / 不动点 / 牛顿、
-  差商与 Lagrange / Newton 插值、代数精度与 Newton–Cotes / 复化 / Romberg、凸集与凸函数判定、LP / SOCP / SDP 转化、KKT、梯度下降收敛。
-  #linebreak()
-  #lvl("★★") #strong[常考]：误差传播与有效数字、浮点模型、追赶法、退化 / 不可约对角占优、收敛阶与误差估计、
-  最小范数解、列主元 QR、重根牛顿、分段线性误差、Runge 现象、强凸、对偶函数、Slater、LASSO 光滑化、Armijo / 回溯。
-  #linebreak()
-  #lvl("★") #strong[理解 / 证明细节]：QR 运算量、Householder 稳定构造的推导、CG 多项式刻画、对偶强对偶证明、投影公式、Wolfe / Zoutendijk、BB 步长、LLM/Lean 形式化。
-]
-
-#note("标注约定")[
-  #hl[黄色高亮]：必背结论 / 关键句#linebreak() #key[红色加粗]：易错点 / 成立条件#linebreak() #lvl("★★★")：必考，★★：常考，★：理解即可。
-]
-
-#method("做题五步")[
-  + #strong[识别题型]：这是计算题、证明题还是建模 / 转化题？属于 A–H 哪一块？
-  + #strong[写清前提]：$A$ 是否对称正定？是否列满秩？初值区间？凸不凸？正则化参数范围？
-  + #strong[套模板]：每章“方法”框给出“识别信号 → 步骤 → 检查”。
-  + #strong[手算检查]：$A x = b$ 回代验算#linebreak() $Q^T Q = I$#linebreak() $r^T A = 0$#linebreak() $g(x^*) = x^*$#linebreak() $f(x_k)$ 单调#linebreak() 权重和 $= b-a$。
-  + #strong[表述]：证明题先写“要证什么 / 反设什么”，计算题保留关键中间量，避免跳步。
-]
-
+#text(size: 9pt)[题号 p 指原数值复习 PPT 页码，不是新 PDF 页码。模拟卷第 1 题综合，第 2–5 题对应 A–D，第 6–7 题对应 E，第 8 题对应 F，第 9–10 题对应 G，第 11–12 题对应 H。]
+#pagebreak()
+#text(size: 18pt, fill: navy, weight: "bold")[考前 3 小时公式默写清单]
+#v(6pt)
+#sheet([0–45 分], [A–D：不看书写矩阵分裂、扰动界和 CG 五步。每个等号旁写出所用条件。], [45–90 分], [E–H：写 QR、伪逆、收敛阶、积分余项与 KKT。用下表第三列检查。], [90–150 分], [从最弱的三个板块各抽一道题，每题 20 分钟。只翻题干，不看索引答案。], [150–180 分], [按公式速查 #jump("formula") 订正，再闭卷重写错行。分别标出选法、符号、计算错误。])
+#table(columns: (1.35fr, 1.6fr, 3fr), inset: 6pt, stroke: 0.45pt + rgb("#D6E0ED"), table.header([板块], [闭卷写出], [写完怎么查]),
+  [A　误差与条件数], [列和、行和与谱范数], [谱范数不超过 Frobenius 范数。要证达到上界，给单位向量并乘回去],
+  [B　直接法], [列主元 LU、平方根法], [先乘回 $L U=P A$，最后用原始行序算 $A x-b$。平方根法查 $G$ 对角全正],
+  [C　平稳迭代], [Jacobi、GS、SOR], [将精确解代入不动点式。SOR 取 $omega=1$ 应退化为 GS],
+  [D　最速下降与 CG], [两步 CG、精确步长], [检查 $r=b-A x$ 和 $r_(k+1)^T r_k=0$。CG 还要查 $p_(k+1)^T A p_k=0$],
+  [E　最小二乘], [薄 QR、反射、紧致 SVD], [先查 $A^T(b-A x)=0$。要求最小范数时还要查 $x perp ker A$，单看残差不够],
+  [F　非线性方程], [二分、迭代、修正牛顿], [二分记录保留区间两端符号。最终中点误差最多为新区间长度的一半],
+  [G　插值与求积], [差商表、配权、复化], [插值逐点代回。积分权重和应为区间长。对称区间的奇次项可能自动通过],
+  [H　优化], [Hessian、LP、对偶、KKT], [代回原约束，不要只验变换后的模型。检查乘子符号和目标值，说明用了什么充分条件],
+)
+#note("符号检查")[扰动 $delta A,delta b$ 与 Kronecker 符号 $delta_(i j)$ 用小写。直接法的顺序主子式 $Delta_k$ 与优化的函数值间隙 $Delta_k=f(x_k)-f^*$ 用大写。平稳迭代按 $A=D+L+U$ 保留原符号。]
 #table(
   columns: (1fr, 1fr),
   align: (left, left),
@@ -165,6 +154,7 @@
   [3. 各章讲义：CG、最小二乘、非线性收敛性、优化五讲],
 )
 
+#set par(first-line-indent: (amount: 2em, all: false), justify: true)
 #include "ch1.typ"
 #include "ch2.typ"
 #include "ch3.typ"

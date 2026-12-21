@@ -1,16 +1,8 @@
 #import "template.typ": *
 
-= 第八章 优化：凸性、典型问题、对偶与梯度下降
-
-#block(fill: rgb("#F3F6FA"), stroke: (left: 3pt + navy), inset: 1em, radius: (right: 3pt))[
-  #set par(first-line-indent: 0em)
-  #text(size: 9.8pt)[
-    #strong[本章主线]：优化研究 $min f(x) "s.t." x in X$。核心逻辑链是：
-    #hl[凸集 / 凸函数]（问题结构）→ 凸优化（局部最优 = 全局最优）→ 最优性条件（梯度 / 对偶 / KKT）→ 迭代算法（梯度下降、线搜索）。
-    典型问题 LP、QP、QCQP、SOCP、SDP 构成难度与表达力的层级#linebreak() 许多实际问题通过松弛、辅助变量、对偶转化为凸问题求解。
-    本笔记按课程五讲整理：优化简介、凸集与凸函数、典型凸优化问题、最优性理论与对偶、梯度下降算法。
-  ]
-]
+= 第八章 优化：凸性、典型问题、对偶与梯度下降 <beginH>
+#import "review.typ": start, recap
+#start("H", [拿到约束后，怎样证明候选点真的最优？], [定义域 → 凸性 → 等价建模 → 对偶或 KKT → 验证], [二次型、梯度、半正定], [Hessian、LP、对偶、KKT], [凸问题局部即全局], [有效约束与正乘子区别])
 
 #exam("本章重点分级")[
   #table(
@@ -39,14 +31,9 @@
   )
 ]
 
-#insight("本章一句话")[
-  优化题先问三件事：#hl[可行域凸不凸]，#hl[目标函数凸不凸]，#hl[问题能不能转化 / 松弛成凸问题]。
-  若凸：任意局部最优就是全局最优#linebreak() 可微时一阶条件 $nabla f(x)^T(y-x) >= 0$（$forall y in X$）既是必要也是充分。
-  带约束时：拉格朗日对偶把约束放进目标，弱对偶永远成立，Slater 条件保证强对偶#linebreak() 强对偶 + 凸性下 KKT 是最优的充要条件。
-  算法层面：梯度下降每步沿负梯度，Armijo 保证充分下降#linebreak() $L$-光滑给 $O(1/k)$（凸）与线性收敛（强凸），$kappa = L/m$ 决定速度。
-]
 
 == 优化问题、分类与收敛速度
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　先区分下确界与能取得的最小值，再谈迭代误差]
 
 #defn("最优化问题的一般形式")[
   $ min_(x in RR^n) f(x), quad "s.t." quad x in X, quad X = {x in RR^n | c_i(x) <= 0 (i=1,dots,m), c_i(x) = 0 (i=m+1,dots,m+l)}. $
@@ -65,35 +52,35 @@
 ]
 
 #defn("最优化问题的分类")[
-  + #strong[线性规划 LP]：目标与约束均为线性#linebreak() 
-  + #strong[非线性规划 NLP]：目标或约束至少一个非线性#linebreak() 
-  + #strong[二次规划 QP]：目标为二次函数、约束为线性#linebreak() 
-  + #strong[非光滑优化 / 无导数优化]：目标含不可微项 / 无法直接求导#linebreak() 
-  + #strong[整数规划]：变量只能取整数#linebreak() 
-  + #strong[半定规划 SDP]：线性约束下极小化半正定矩阵上的线性函数（锥规划的推广）#linebreak() 
-  + #strong[稀疏优化 / 低秩优化]：最优解只有少量非零元素 / 最优解是低秩矩阵#linebreak() 
+  + #strong[线性规划 LP]：目标与约束均为线性
+  + #strong[非线性规划 NLP]：目标或约束至少一个非线性
+  + #strong[二次规划 QP]：目标为二次函数、约束为线性
+  + #strong[非光滑优化 / 无导数优化]：目标含不可微项 / 无法直接求导
+  + #strong[整数规划]：变量只能取整数
+  + #strong[半定规划 SDP]：线性约束下极小化半正定矩阵上的线性函数（锥规划的推广）
+  + #strong[稀疏优化 / 低秩优化]：最优解只有少量非零元素 / 最优解是低秩矩阵
   + 其他：几何优化、SOCP、鲁棒优化、全局优化、组合优化、随机优化、动态规划等。
 ]
 
 #defn("全局最优、局部最优与严格局部最优")[
   设 $x in X$：
-  + #strong[全局极小解]：$f(x) <= f(y)$ 对所有 $y in X$ 成立#linebreak() 
-  + #strong[局部极小解]：存在 $epsilon > 0$，使 $f(x) <= f(y)$ 对所有 $y in X inter N_epsilon(x)$ 成立#linebreak() 
-  + #strong[严格局部极小解]：对 $y in X inter N_epsilon(x), y != x$ 有 $f(x) < f(y)$#linebreak() 
+  + #strong[全局极小解]：$f(x) <= f(y)$ 对所有 $y in X$ 成立
+  + #strong[局部极小解]：存在 $epsilon > 0$，使 $f(x) <= f(y)$ 对所有 $y in X inter N_epsilon(x)$ 成立
+  + #strong[严格局部极小解]：对 $y in X inter N_epsilon(x), y != x$ 有 $f(x) < f(y)$#linebreak()
     局部极小但非严格局部极小称为非严格局部极小解。
   #linebreak()
   优化算法通常只能保证找到局部最优#linebreak() #hl[凸优化问题中局部最优 = 全局最优]，这是凸性最大的价值。
 ]
 
 #defn("算法收敛性与 Q-收敛速度")[
-  迭代算法从 $x_0$ 产生点列 ${x_k}$。若 $||x_k - x^*|| -> 0$ 且 $x^*$ 为（局部 / 全局）极小解，称算法依点列收敛#linebreak() 
+  迭代算法从 $x_0$ 产生点列 ${x_k}$。若 $||x_k - x^*|| -> 0$ 且 $x^*$ 为（局部 / 全局）极小解，称算法依点列收敛#linebreak()
   若从任意 $x_0$ 都成立，称全局依点列收敛。也可定义依函数值收敛 ${f(x_k)} -> f(x^*)$ 或最优性条件违反度收敛。
   #linebreak()
   设 ${x_k} -> x^*$，误差 $e_k = x_k - x^*$（或 $||e_k||$）：
   + #strong[Q-线性收敛]：存在 $a in (0,1)$ 使对充分大的 $k$，
-    $ (||e_(k+1)||)/(||e_k||) <= a; $
-  + #strong[Q-超线性收敛]：$lim_(k->infinity) (||e_(k+1)||)/(||e_k||) = 0$#linebreak() 
-  + #strong[Q-次线性收敛]：$lim_(k->infinity) (||e_(k+1)||)/(||e_k||) = 1$#linebreak() 
+    $ (||e_(k+1)||)/(||e_k||) <= a $
+  + #strong[Q-超线性收敛]：$lim_(k->infinity) (||e_(k+1)||)/(||e_k||) = 0$
+  + #strong[Q-次线性收敛]：$lim_(k->infinity) (||e_(k+1)||)/(||e_k||) = 1$
   + #strong[Q-二次收敛]：存在 $a > 0$ 使
     $ (||e_(k+1)||)/(||e_k||^2) <= a. $
   #linebreak()
@@ -107,8 +94,8 @@
   若某算法满足 $f(x_k) - f(x^*) <= c/sqrt(k)$（$c > 0$），要达到 $f(x_k) - f(x^*) <= epsilon$ 需要
   $ c/sqrt(k) <= epsilon => k >= c^2/epsilon^2, $ 即迭代次数复杂度 $N(epsilon) = O(1/epsilon^2)$。
   类似地（记函数值间隙 $Delta_k = f(x_k) - f^*$）：
-  + 若误差按 $(1 - mu)^k$（线性收敛，$0 < mu < 1$）衰减，则 $k >= (1/mu) ln(Delta_0/epsilon)$，即 $O((1/mu) log(1/epsilon))$#linebreak() 
-  + 若误差按 $1/k$，则 $k = O(1/epsilon)$#linebreak() 
+  + 若误差按 $(1 - mu)^k$（线性收敛，$0 < mu < 1$）衰减，则 $k >= (1/mu) ln(Delta_0/epsilon)$，即 $O((1/mu) log(1/epsilon))$
+  + 若误差按 $1/k$，则 $k = O(1/epsilon)$
   + 若按 $1/k^2$，则 $k = O(1/sqrt(epsilon))$。
   考试给出 $f(x_k) - f^* <= c/k^p$ 时，令其 $<= epsilon$ 解出 $k$ 即可。
 ]
@@ -125,7 +112,7 @@
 ]
 
 #method("判断收敛速度 / 复杂度题")[
-  + 给点列表达式：计算 $(||x_(k+1) - x^*||)/(||x_k - x^*||)$ 的极限或上界#linebreak() 若 $-> 0$ 超线性，若 $-> 1$ 次线性，若 $<= a < 1$ 线性#linebreak() 
+  + 给点列表达式：计算 $(||x_(k+1) - x^*||)/(||x_k - x^*||)$ 的极限或上界#linebreak() 若 $-> 0$ 超线性，若 $-> 1$ 次线性，若 $<= a < 1$ 线性#linebreak()
     再算 $(||x_(k+1)-x^*||)/(||x_k-x^*||^2)$ 判断二次。
   + 给速率界 $f(x_k) - f^* <= C k^(-p)$：令 $C k^(-p) <= epsilon$，得 $k >= (C/epsilon)^(1/p)$，复杂度 $O(epsilon^(-1/p))$。
   + 给函数值间隙线性收缩 $Delta_k <= q^k Delta_0$（$Delta_k = f(x_k)-f^*$）：$k >= ln(Delta_0/epsilon)/(-ln q) approx O((1/(1-q)) log(1/epsilon))$（$q$ 接近 1 时）。
@@ -133,6 +120,7 @@
 ]
 
 == 凸集与凸函数
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　先验定义域凸，再选弦、切平面或 Hessian 判据]
 
 === 范数回顾与凸集定义
 
@@ -154,8 +142,8 @@
 ]
 
 #thm("凸集的基本运算")[
-  + 若 $S$ 是凸集，则数乘 $k S = {k s: s in S}$ 是凸集#linebreak() 
-  + 若 $S, T$ 是凸集，则和集 $S + T = {s + t: s in S, t in T}$ 是凸集#linebreak() 
+  + 若 $S$ 是凸集，则数乘 $k S = {k s: s in S}$ 是凸集
+  + 若 $S, T$ 是凸集，则和集 $S + T = {s + t: s in S, t in T}$ 是凸集
   + 若 $S, T$ 是凸集，则交 $S inter T$ 是凸集#linebreak() #hl[任意多个凸集的交都是凸集]。
 ]
 #proofidea("交集保凸")[
@@ -242,9 +230,9 @@
   则称 $f$ 为#strong[凸函数]#linebreak() 若 $x != y$、$0 < theta < 1$ 时严格不等号成立，称为#strong[严格凸函数]#linebreak() 若 $-f$ 凸，则 $f$ 为凹函数。
   #linebreak()
   常见例子：
-  + 一元：仿射 $a x + b$（既凸又凹）#linebreak() 指数 $e^(a x)$ 凸#linebreak() 幂 $x^alpha$ 在 $RR_(++)$ 上 $alpha >= 1$ 或 $alpha <= 0$ 凸，$0 <= alpha <= 1$ 凹#linebreak() 
+  + 一元：仿射 $a x + b$（既凸又凹）#linebreak() 指数 $e^(a x)$ 凸#linebreak() 幂 $x^alpha$ 在 $RR_(++)$ 上 $alpha >= 1$ 或 $alpha <= 0$ 凸，$0 <= alpha <= 1$ 凹#linebreak()
     $|x|^p$（$p >= 1$）凸#linebreak() $x log x$ 凸#linebreak() $log x$ 凹。
-  + 多元：仿射函数、所有范数都是凸函数#linebreak() $f(x) = ||x||_p$（$p >= 1$）#linebreak() 
+  + 多元：仿射函数、所有范数都是凸函数#linebreak() $f(x) = ||x||_p$（$p >= 1$）#linebreak()
     矩阵函数 $f(X) = op("tr")(A^T X) + b$ 仿射，谱范数 $||X||_2 = sigma_max(X)$ 凸。
 ]
 
@@ -263,13 +251,13 @@
 
 #thm("凸函数的判定（四种等价 / 充分判据）")[
   设 $f$ 为适当函数。
-  + #strong[定义]：$f(theta x + (1-theta)y) <= theta f(x) + (1-theta) f(y)$#linebreak() 
-  + #strong[上方图]：$f$ 是凸函数当且仅当 $op("epi") f$ 是凸集#linebreak() 
-  + #strong[限制在直线上]：$f$ 是凸函数当且仅当对每个 $x in dom f$、$v in RR^n$，一元函数 $g(t) = f(x + t v)$ 是凸函数#linebreak() 
+  + #strong[定义]：$f(theta x + (1-theta)y) <= theta f(x) + (1-theta) f(y)$
+  + #strong[上方图]：$f$ 是凸函数当且仅当 $op("epi") f$ 是凸集
+  + #strong[限制在直线上]：$f$ 是凸函数当且仅当对每个 $x in dom f$、$v in RR^n$，一元函数 $g(t) = f(x + t v)$ 是凸函数
   + #strong[一阶条件]（$f$ 可微）：$f$ 凸当且仅当
-    $ f(y) >= f(x) + nabla f(x)^T(y - x) quad (forall x, y in dom f); $
-    等价地，梯度单调：$(nabla f(x) - nabla f(y))^T(x - y) >= 0$#linebreak() 
-  + #strong[二阶条件]（$f$ 二阶连续可微）：$f$ 凸当且仅当 $nabla^2 f(x) >= 0$ 对所有 $x in dom f$#linebreak() 
+    $ f(y) >= f(x) + nabla f(x)^T(y - x) quad (forall x, y in dom f) $
+    等价地，梯度单调：$(nabla f(x) - nabla f(y))^T(x - y) >= 0$
+  + #strong[二阶条件]（$f$ 二阶连续可微）：$f$ 凸当且仅当 $nabla^2 f(x) >= 0$ 对所有 $x in dom f$#linebreak()
     若 $nabla^2 f(x) > 0$ 对所有 $x$，则严格凸（反之不成立）。
   + #strong[强凸]（$m > 0$）：$f(y) >= f(x) + nabla f(x)^T(y - x) + m/2 ||y - x||_2^2$#linebreak() 二阶条件 $nabla^2 f(x) >= m I$。
 ]
@@ -298,7 +286,7 @@
     $ nabla^2 f(x, y) = 2/y^3 mat(y^2, -x y; -x y, x^2) = 2/y^3 vec(y, -x) vec(y, -x)^T >= 0, $
     在 $y > 0$ 上是凸函数。
   + #strong[log-sum-exp] $f(x) = log sum_(k=1)^n e^(x_k)$：令 $z_k = e^(x_k)$，$s = sum z_k$，
-    $partial f / partial x_i = z_i/s$，$(nabla^2 f)_(i j) = (delta_(i j) z_i)/s - (z_i z_j)/s^2$。对任意 $v$：
+    $(partial f)/(partial x_i) = z_i/s$，$(nabla^2 f)_(i j) = (delta_(i j) z_i)/s - (z_i z_j)/s^2$。对任意 $v$：
     $ v^T nabla^2 f v = (1/s^2)[(sum z_k)(sum z_k v_k^2) - (sum z_k v_k)^2] >= 0 $（Cauchy–Schwarz），故凸。
   + #strong[几何平均] $f(x) = (product_(k=1)^n x_k)^(1/n)$ 在 $RR_(++)^n$ 上是#strong[凹]函数（作业 9.2：二阶条件 $nabla^2 f <= 0$，由 Cauchy–Schwarz 配方）。
   + #strong[$p$-范数型] $f(x) = (sum_i x_i^p)^(1/p)$，$p in (0, 1)$，在 $RR_(++)^n$ 上是凹函数（作业 9.2，$nabla^2 f <= 0$）。
@@ -314,11 +302,11 @@
 
 #note("优化建模中的目标函数设计（02 讲义）")[
   + 方程组 $b_i = phi_i(x)$ 不可解时：最小二乘 $min sum (b_i - phi_i(x))^2$#linebreak() 最小绝对偏差 $min sum |b_i - phi_i(x)|$#linebreak() 最小最大偏差 $min max_i |b_i - phi_i(x)|$。
-  + 正则化：$min sum (b_i - phi_i(x))^2 + mu ||x||_2^2$（岭回归 / 抑制病态）#linebreak() 稀疏用 $||x||_0$（难解），松弛为 $||x||_1$（LASSO）#linebreak() 
+  + 正则化：$min sum (b_i - phi_i(x))^2 + mu ||x||_2^2$（岭回归 / 抑制病态）#linebreak() 稀疏用 $||x||_0$（难解），松弛为 $||x||_1$（LASSO）#linebreak()
     图像中在变换域稀疏：$||W(x)||_0$ 或 $||W(x)||_1$（全变差、小波）。
-  + 松弛：用容易处理的项替代难处理的项#linebreak() 如 $||x||_0 -> ||x||_1$，秩 $op("rank")(X) -> ||X||_*$（核范数）#linebreak() 
+  + 松弛：用容易处理的项替代难处理的项#linebreak() 如 $||x||_0 -> ||x||_1$，秩 $op("rank")(X) -> ||X||_*$（核范数）#linebreak()
     约束松弛 $X_R supset X$，如 $x in {0,1} -> x in [0,1]$，$||x||_2 = 1 -> X = x x^T, op("tr")(X) = 1, X >= 0$。
-  + 等价转换：引入辅助变量 $y = A x + b$，拆目标 $f(x) = h(x) + r(x)$ 为 $h(x) + r(y)$ s.t. $x = y$#linebreak() 
+  + 等价转换：引入辅助变量 $y = A x + b$，拆目标 $f(x) = h(x) + r(x)$ 为 $h(x) + r(y)$ s.t. $x = y$#linebreak()
     不等式约束加松弛变量 $c(x) <= 0 -> c(x) + y = 0, y >= 0$#linebreak() 用上方图把 $min f(x)$ 写成 $min t$ s.t. $f(x) <= t$。
 ]
 
@@ -337,13 +325,14 @@
   给定 $N$ 个样本 $(a_i, b_i)$（$a_i$ 输入、$b_i$ 标签），参数 $x$ 的预测为 $f(a_i, x)$，常见训练模型
   $ min_(x in W) 1/N sum_(i=1)^N ell(f(a_i, x), b_i) + mu phi(x), quad mu >= 0, $
   第一项是数据损失，$phi$ 是正则项，$W$ 是参数允许集合。
-  #linebreak()
+
   + 线性回归：$f(a_i, x) = a_i^T x$，平方损失 $ell = (a_i^T x - b_i)^2/2$。
   + 逻辑回归：标签 $b_i in {-1, 1}$，损失 $ell = log(1 + e^(-b_i a_i^T x))$（对数损失 / logistic loss）#linebreak() 它是凸函数（log-sum-exp 形式）。
   + 正则化：$phi(x) = ||x||_1$ 鼓励稀疏（LASSO / 稀疏特征选择）#linebreak() $phi(x) = ||x||_2^2$ 对较大系数惩罚更重（岭回归 / 抑制病态）。
 ]
 
 == 凸优化与典型问题（LP / QP / QCQP / SOCP / SDP）
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　绝对值拆双边界，范数上界看锥，最大特征值上界看半定约束]
 
 #defn("凸优化问题的标准形式")[
   $ min_x f_0(x) quad "s.t." quad f_i(x) <= 0 (i=1,dots,m), quad A x = b, $
@@ -364,7 +353,7 @@
   $x in X$ 是凸优化问题 $min_(x in X) f_0(x)$ 的最优解，当且仅当 $x$ 可行且
   $ nabla f_0(x)^T(y - x) >= 0 quad (forall y in X). $
 ]
-#proofidea("最优性条件证明")[
+#proofidea("最优性条件证明", core: true)[
   必要性：对可行 $y$，令 $x_t = x + t(y-x) in X$（$0 < t <= 1$）。最优性给 $f_0(x_t) >= f_0(x)$，除以 $t$ 令 $t -> 0+$ 得 $nabla f_0(x)^T(y-x) >= 0$。
   #linebreak()
   充分性：若一阶条件成立，由 $f_0$ 凸的一阶条件（$x$ 为基点），对任意可行 $y$：
@@ -391,7 +380,7 @@
 )
 
 #proofidea("非负约束情形证明")[
-  必要性：若 $x_i = 0$，沿 $e_i$ 正向 $x + t e_i$ 仍可行（$t > 0$ 小），$nabla f_0(x)_i = lim_(t->0+) (f_0(x + t e_i) - f_0(x))/t >= 0$#linebreak() 
+  必要性：若 $x_i = 0$，沿 $e_i$ 正向 $x + t e_i$ 仍可行（$t > 0$ 小），$nabla f_0(x)_i = lim_(t->0+) (f_0(x + t e_i) - f_0(x))/t >= 0$#linebreak()
   若 $x_i > 0$，则 $x +- t e_i$ 都可行（$t$ 小），得 $nabla f_0(x)_i >= 0$ 且 $<= 0$，故 $= 0$。
   #linebreak()
   充分性：对任意可行 $y >= 0$，
@@ -400,8 +389,8 @@
 
 #note("先化简约束，再判断凸优化标准形")[
   判断一个问题是否符合凸优化标准形时，先看能否等价化简：
-  （1）分母恒正的不等式可直接去分母，如 $x_1/(1+x_2^2) <= 0 <=> x_1 <= 0$（$1+x_2^2 > 0$）#linebreak() 
-  （2）实数的平方为零等价于其本身为零，$(x_1+x_2)^2 = 0 <=> x_1+x_2 = 0$，后者才是仿射等式#linebreak() 
+  （1）分母恒正的不等式可直接去分母，如 $x_1/(1+x_2^2) <= 0 <=> x_1 <= 0$（$1+x_2^2 > 0$）#linebreak()
+  （2）实数的平方为零等价于其本身为零，$(x_1+x_2)^2 = 0 <=> x_1+x_2 = 0$，后者才是仿射等式#linebreak()
   （3）化简后的等价问题若目标凸、不等式约束凸、等式约束仿射，就是凸优化问题（如 $min x_1^2+x_2^2$ s.t. $x_1 <= 0, x_1+x_2=0$ 的唯一最优解 $(0,0)$）。
 ]
 
@@ -570,18 +559,19 @@
     等价于 SDP $min_(x, t) t$ s.t. $mat(t I, A(x); A(x)^T, t I) >= 0$。
     因为 $||A||_2 <= t <==> A^T A <= t^2 I, t >= 0 <==> mat(t I, A; A^T, t I) >= 0$（Schur 补）。
   + #strong[前 $k$ 大特征值之和] $min_z sum_(i=1)^k lambda_([i])(A_0 + sum_j z_j A_j)$：
-    由第 32 页结论等价于 $min_(z, u, t) k t + sum_(i=1)^n u_i$ s.t. $u_i + t >= lambda_i(A(z))$，$u_i >= 0$#linebreak() 
+    由第 32 页结论等价于 $min_(z, u, t) k t + sum_(i=1)^n u_i$ s.t. $u_i + t >= lambda_i(A(z))$，$u_i >= 0$#linebreak()
     再设 $u_i = lambda_i(X)$ 写成 SDP：
     $ min_(z, X, t) k t + op("tr")(X) quad "s.t." quad t I + X >= A_0 + sum_j z_j A_j, quad X >= 0. $
 ]
 
 == 最优性理论、对偶与 KKT
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　凸问题的 KKT 解足以保证全局最优，必要性另查约束资格]
 
 === 无约束最优性条件
 
 #defn("方向导数与下降方向")[
-  对 $x, d in RR^n$，方向导数 $f'(x; d) = lim_(t -> 0+) (f(x + t d) - f(x))/t$。
-  若 $f$ 在 $x$ 可微，$f(x + t d) = f(x) + t nabla f(x)^T d + o(t)$，故 $f'(x; d) = nabla f(x)^T d$。
+  对 $x, d in RR^n$，方向导数 $D_d f(x) = lim_(t -> 0+) (f(x + t d) - f(x))/t$。
+  若 $f$ 在 $x$ 可微，$f(x + t d) = f(x) + t nabla f(x)^T d + o(t)$，故 $D_d f(x) = nabla f(x)^T d$。
   若 $nabla f(x)^T d < 0$，称 $d$ 为 $f$ 在 $x$ 处的#strong[下降方向]（沿 $d$ 走小步可降低 $f$）。
 ]
 
@@ -636,11 +626,11 @@
 
 #thm("弱对偶与对偶函数凹性")[
   + #strong[弱对偶]：若 $lambda >= 0$，则 $g(lambda, nu) <= p^*$。因此每个对偶可行解给出原问题最优值的一个下界#linebreak() 对偶间隙 $p^* - d^* >= 0$。
-  + #strong[对偶函数是凹函数]：固定 $x$ 时 $L(x, (lambda, nu))$ 关于 $(lambda, nu)$ 仿射#linebreak() 逐点下确界（仿射函数的 inf）是凹函数，故 $g$ 凹，$dom g$ 凸#linebreak() 
+  + #strong[对偶函数是凹函数]：固定 $x$ 时 $L(x, (lambda, nu))$ 关于 $(lambda, nu)$ 仿射#linebreak() 逐点下确界（仿射函数的 inf）是凹函数，故 $g$ 凹，$dom g$ 凸#linebreak()
     对偶问题是凸优化问题（即使原问题非凸）。
   + #strong[对偶可行域]：$dom g = {(lambda, nu) | lambda >= 0, g(lambda, nu) > -infinity}$。
 ]
-#proofidea("弱对偶证明")[
+#proofidea("弱对偶证明", core: true)[
   设 $tilde(x) in X$ 是任一原可行点。由于 $lambda >= 0$，$c_i(tilde(x)) <= 0$，$c_i(tilde(x)) = 0$（等式），
   $ L(tilde(x), lambda, nu) = f(tilde(x)) + sum lambda_i c_i(tilde(x)) + sum nu_i c_i(tilde(x)) <= f(tilde(x)). $
   于是 $g(lambda, nu) = inf_x L <= L(tilde(x), lambda, nu) <= f(tilde(x))$#linebreak() 对 $tilde(x) in X$ 取下确界得 $g <= p^*$。
@@ -680,7 +670,7 @@
   $ inf_x (mu ||x||_1 - w^T x) = cases(0 & ||w||_infinity <= mu, -infinity & "否则") $
   （$||w||_infinity <= mu$ 时 $w^T x <= ||w||_infinity ||x||_1$#linebreak() 否则取 $x_i = t op("sgn")(w_i)$ 使 $-> -infinity$）。
   #linebreak()
-  对偶函数 $g(lambda) = cases(b^T lambda - 1/2||lambda||^2 & ||A^T lambda||_infinity <= mu, -infinity & "否则")$#linebreak() 
+  对偶函数 $g(lambda) = cases(b^T lambda - 1/2||lambda||^2 & ||A^T lambda||_infinity <= mu, -infinity & "否则")$#linebreak()
   对偶问题
   $ max_lambda b^T lambda - 1/2||lambda||_2^2 quad "s.t." quad ||A^T lambda||_infinity <= mu. $
   Slater 成立（目标凸、约束仿射，$(x, r) = (0, -b)$ 可行），强对偶 $p^* = d^*$。
@@ -728,14 +718,14 @@
   拉格朗日函数 $L(x, lambda, nu) = f(x) + sum_(i=1)^m lambda_i c_i(x) + nu^T(A x - b)$。
   #linebreak()
   若凸问题满足 Slater 条件，则 $x^*$ 与 $(lambda^*, nu^*)$ 分别是原问题与对偶问题最优解，当且仅当满足 KKT 条件：
-  + #strong[驻点条件]：$0 in partial f(x^*) + sum_(i=1)^m lambda_i^* partial c_i(x^*) + A^T nu^*$（可微时 $nabla f(x^*) + sum lambda_i^* nabla c_i(x^*) + A^T nu^* = 0$）#linebreak() 
-  + #strong[原始可行]：$x^* in D$，$A x^* = b$，$c_i(x^*) <= 0$#linebreak() 
-  + #strong[对偶可行（乘子可行）]：$lambda_i^* >= 0$，$nu^* in RR^p$#linebreak() 
+  + #strong[驻点条件]：$0 in partial f(x^*) + sum_(i=1)^m lambda_i^* partial c_i(x^*) + A^T nu^*$（可微时 $nabla f(x^*) + sum lambda_i^* nabla c_i(x^*) + A^T nu^* = 0$）
+  + #strong[原始可行]：$x^* in D$，$A x^* = b$，$c_i(x^*) <= 0$
+  + #strong[对偶可行（乘子可行）]：$lambda_i^* >= 0$，$nu^* in RR^p$
   + #strong[互补松弛]：$lambda_i^* c_i(x^*) = 0$（$i = 1, dots, m$）。
   #linebreak()
   对凸问题：#hl[KKT 是最优的充要条件]#linebreak() 非凸问题中 KKT 只是必要条件。满足 Slater 时每个最优点都有相应乘子。
 ]
-#proofidea("KKT 充分性证明")[
+#proofidea("KKT 充分性证明", core: true)[
   设 $(x^*, lambda^*, nu^*)$ 满足 KKT。由驻点条件，$x^*$ 最小化凸函数 $L(dot, lambda^*, nu^*)$（因为 $0 in partial_x L$ 是凸函数全局极小条件），故
   $ g(lambda^*, nu^*) = inf_x L(x, lambda^*, nu^*) = L(x^*, lambda^*, nu^*). $
   由原始可行与互补松弛，$L(x^*, lambda^*, nu^*) = f(x^*) + sum lambda_i^* c_i(x^*) + (nu^*)^T(A x^* - b) = f(x^*)$。
@@ -770,6 +760,7 @@
 ]
 
 == 梯度下降算法、线搜索与 LASSO 光滑化
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　先确认下降方向，再用光滑上界或回溯选步长]
 
 === 线搜索与 Armijo 准则
 
@@ -789,8 +780,8 @@
   则称步长 $alpha$ 满足 #strong[Armijo 准则]。等价地，实际下降量至少达到一阶预测下降量的 $c_1$ 倍：
   $ f(x_k) - f(x_k + alpha d_k) >= c_1 (-alpha nabla f(x_k)^T d_k) > 0. $
   #linebreak()
-  #strong[回溯线搜索（Armijo backtracking）]：取 $c_1, gamma in (0, 1)$，初始试探步长 $hat(alpha) > 0$#linebreak() 
-  令 $alpha <- hat(alpha)$#linebreak() 当 $phi_k(alpha) > phi_k(0) + c_1 alpha nabla f(x_k)^T d_k$ 时，令 $alpha <- gamma alpha$#linebreak() 
+  #strong[回溯线搜索（Armijo backtracking）]：取 $c_1, gamma in (0, 1)$，初始试探步长 $hat(alpha) > 0$#linebreak()
+  令 $alpha <- hat(alpha)$#linebreak() 当 $phi_k(alpha) > phi_k(0) + c_1 alpha nabla f(x_k)^T d_k$ 时，令 $alpha <- gamma alpha$#linebreak()
   接受第一个满足 Armijo 的 $alpha$ 作为 $alpha_k$，更新 $x_(k+1) = x_k + alpha_k d_k$。
 ]
 #proofidea("回溯为什么有限次停止")[
@@ -803,7 +794,7 @@
 
 #example("Armijo 准则验证（f(x) = x²）")[
   在 $x != 0$ 取 $d = -op("sign")(x)$，$f'(x) d = 2x(-op("sign")(x)) = -2|x|$。试探步长 $alpha > 0$：
-  实际下降量 $f(x) - f(x + alpha d) = |x|^2 - (|x| - alpha)^2 = 2|x|alpha - alpha^2$#linebreak() 
+  实际下降量 $f(x) - f(x + alpha d) = |x|^2 - (|x| - alpha)^2 = 2|x|alpha - alpha^2$#linebreak()
   一阶预测下降量 $-alpha f'(x) d = 2|x|alpha$。Armijo 条件：
   $ 2|x|alpha - alpha^2 >= c_1 (2|x|alpha) <==> 0 < alpha <= 2(1 - c_1)|x|. $
   取 $c_1 = 1/2$ 时要求 $alpha <= |x|$#linebreak() 若 $hat(alpha)$ 太大则回退（例如 $hat(alpha) = 3|x|$、$gamma = 1/2$ 时两次回退接受 $3/4|x|$）。
@@ -844,8 +835,8 @@
   的步长都通过 Armijo。回溯法首次接受时要么 $alpha_k = hat(alpha)$，要么上一次 $alpha_k/gamma$ 未通过，故 $alpha_k/gamma > bar(alpha)_k$，于是
   $ alpha_k >= min{hat(alpha), gamma bar(alpha)_k}. $
   对 $d_k = -nabla f(x_k)$，$bar(alpha)_k = 2(1 - c_1)/L$，于是取固定步长 $0 < alpha <= 1/L$ 或 Armijo 回退（$c_1 in (0,1)$）都有统一下界
-  $ alpha_k >= alpha_min > 0 quad ("固定步长: " alpha_min = alpha; "回退: " alpha_min = min{hat(alpha), 2 gamma(1-c_1)/L}), $
-  且每步满足
+  $ alpha_k >= alpha_min > 0 quad ("固定步长: " alpha_min = alpha, quad "回退: " alpha_min = min{hat(alpha), 2 gamma(1-c_1)/L}), $
+  固定步长或回退参数 $c_1>=1/2$ 时每步满足下式。若 $c_1<1/2$，回退法把下式的 $1/2$ 改成 $c_1$
   $ f(x_(k+1)) <= f(x_k) - (alpha_k)/2 ||nabla f(x_k)||_2^2 <= f(x_k) - (alpha_min)/2 ||nabla f(x_k)||_2^2. $
 ]
 
@@ -858,7 +849,7 @@
     fill: (_, y) => if y == 0 { rgb("#E8EEF6") },
     table.header([附加假设], [收敛结论], [ $epsilon$-精度复杂度]),
     [非凸，下有界], [$||nabla f(x_k)||_2 -> 0$#linebreak() $min_(0 <= j < k) ||nabla f(x_j)||_2^2 = O(1/k)$], [$O(1/epsilon)$（梯度平方）],
-    [凸，极小点 $x^*$ 存在], [$f(x_k) - f^* <= (||x_0 - x^*||_2^2)/(2 k alpha_min) = O(1/k)$], [$O(L||x_0 - x^*||^2/epsilon)$],
+    [凸，极小点 $x^*$ 存在], [$f(x_k) - f^* <= (||x_0 - x^*||_2^2)/(2 k alpha_min) = O(1/k)$], [$O(L(||x_0 - x^*||^2)/epsilon)$],
     [$m$-强凸（$kappa = L/m$）], [$f(x_k) - f^* <= q^k Delta_0$，$q = 1 - m alpha_min$#linebreak() $||x_k - x^*||_2 <= sqrt(2 Delta_0/m) q^(k/2)$], [$O(kappa log(1/epsilon))$],
   )
   #linebreak()
@@ -869,12 +860,12 @@
   $ ||x_(k+1) - x^*||^2 = ||x_k - x^* - alpha_k nabla f(x_k)||^2 = ||x_k - x^*||^2 - 2 alpha_k nabla f(x_k)^T(x_k - x^*) + alpha_k^2 ||nabla f(x_k)||^2. $
   用共同下降估计 $f(x_(k+1)) <= f(x_k) - (alpha_k)/2 ||nabla f(x_k)||^2$ 与凸性，得
   $ f(x_(k+1)) - f^* <= f(x_k) - f^* - (alpha_k)/2 ||nabla f(x_k)||^2 <= (||x_k - x^*||^2 - ||x_(k+1) - x^*||^2)/(2 alpha_k). $
-  由于 $alpha_k >= alpha_min$，对 $i = 0, dots, k-1$ 求和，左边 $>= k(f(x_k) - f^*)$（函数值单调不增），右边 $<= ||x_0 - x^*||^2/(2 alpha_min)$，故 $f(x_k) - f^* <= ||x_0 - x^*||^2/(2 k alpha_min)$。
+  由于 $alpha_k >= alpha_min$，对 $i = 0, dots, k-1$ 求和，左边 $>= k(f(x_k) - f^*)$（函数值单调不增），右边 $<= (||x_0 - x^*||^2)/(2 alpha_min)$，故 $f(x_k) - f^* <= (||x_0 - x^*||^2)/(2 k alpha_min)$。
 ]
 #proofidea("强凸情形线性收敛证明")[
   若 $f$ 为 $m$-强凸，则由强凸一阶下界配方：
   $ f(y) >= f(x) + nabla f(x)^T(y - x) + m/2 ||y - x||^2 = f(x) - (||nabla f(x)||^2)/(2m) + m/2 ||y - x + (nabla f(x))/m||^2. $
-  对 $y$ 取下确界得 $f(x) - f^* <= ||nabla f(x)||^2/(2m)$（Ployak–Łojasiewicz 型不等式）。
+  对 $y$ 取下确界得 $f(x) - f^* <= (||nabla f(x)||^2)/(2m)$（Polyak–Łojasiewicz 型不等式）。
   结合 $f(x_(k+1)) <= f(x_k) - (alpha_k)/2 ||nabla f(x_k)||^2$ 与 $||nabla f(x_k)||^2 >= 2m(f(x_k) - f^*)$：
   $ Delta_(k+1) <= Delta_k - m alpha_k Delta_k <= (1 - m alpha_min) Delta_k, $ 故 $Delta_k <= (1 - m alpha_min)^k Delta_0$。
 ]
@@ -889,7 +880,7 @@
 ]
 
 #note("为什么取负梯度方向")[
-  考虑单位方向 $||d||_2 = 1$，一阶预测下降量为 $-t nabla f(x_k)^T d$。要最大化它等价于最小化 $nabla f(x_k)^T d$#linebreak() 
+  考虑单位方向 $||d||_2 = 1$，一阶预测下降量为 $-t nabla f(x_k)^T d$。要最大化它等价于最小化 $nabla f(x_k)^T d$#linebreak()
   由 Cauchy–Schwarz，$nabla f(x_k)^T d >= -||nabla f(x_k)||_2$，等号在 $d = -(nabla f(x_k))/(||nabla f(x_k)||_2)$ 取到。
   把归一化因子并入步长，得 $x_(k+1) = x_k - alpha_k nabla f(x_k)$。
 ]
@@ -898,12 +889,12 @@
   LASSO 目标 $f(x) = 1/2||A x - b||_2^2 + mu ||x||_1$，$||x||_1 = sum_i |x_i|$ 在 $x_i = 0$ 不可微。用 Huber 函数逼近绝对值：
   $ l_delta(t) = cases(t^2/(2 delta) & |t| <= delta, |t| - delta/2 & |t| > delta), quad L_delta(x) = sum_(i=1)^n l_delta(x_i), quad f_delta(x) = 1/2||A x - b||^2 + mu L_delta(x). $
   性质：
-  + $l_delta in C^1$ 凸，$l_delta'(t) = cases(t/delta & |t| <= delta, op("sign")(t) & |t| > delta)$#linebreak() $|l_delta'(s) - l_delta'(t)| <= |s - t|/delta$#linebreak() 
-  + 一致误差界：$0 <= f(x) - f_delta(x) <= epsilon_delta = mu n delta / 2$#linebreak() 当 $delta -> 0$ 时 $f_delta -> f$#linebreak() 
-  + 梯度 $nabla f_delta(x) = A^T(A x - b) + mu nabla L_delta(x)$#linebreak() $L = ||A^T A||_2 + mu/delta$（梯度 $L$-光滑）#linebreak() 
+  + $l_delta in C^1$ 凸，$l_delta'(t) = cases(t/delta & |t| <= delta, op("sign")(t) & |t| > delta)$#linebreak() $|l_delta'(s) - l_delta'(t)| <= (|s - t|)/delta$
+  + 一致误差界：$0 <= f(x) - f_delta(x) <= epsilon_delta = mu n delta / 2$#linebreak() 当 $delta -> 0$ 时 $f_delta -> f$
+  + 梯度 $nabla f_delta(x) = A^T(A x - b) + mu nabla L_delta(x)$#linebreak() $L = ||A^T A||_2 + mu/delta$（梯度 $L$-光滑）
   + 若 $A$ 满列秩，则 $m = lambda_min(A^T A) > 0$，$f_delta$ 是 $m$-强凸的#linebreak() $A$ 不满列秩时 $f_delta$ 不是强凸（沿核方向 $f_delta(t d) = O(|t|)$）。
   #linebreak()
-  求解：对 $f_delta$ 做梯度下降（固定步长 $<= 1/L$ 或 Armijo 回退）。这里 $delta$ 是 Huber 阈值，$Delta_k = f_delta(x_k) - f_delta^*$ 是函数值间隙#linebreak() 
+  求解：对 $f_delta$ 做梯度下降（固定步长 $<= 1/L$ 或 Armijo 回退）。这里 $delta$ 是 Huber 阈值，$Delta_k = f_delta(x_k) - f_delta^*$ 是函数值间隙
   $ Delta_k <= (||x_0 - x_delta^*||^2)/(2 k alpha_min) quad ("凸"), quad Delta_k <= (1 - m alpha_min)^k Delta_0 quad ("满列秩 / 强凸"). $
   由 $f_delta^* <= f^* <= f_delta^* + epsilon_delta$ 与 $f(x_k) <= f_delta(x_k) + epsilon_delta$ 得原目标误差：
   $ 0 <= f(x_k) - f^* <= Delta_k + epsilon_delta. $
@@ -926,19 +917,11 @@
 #method("梯度下降 / 线搜索计算题步骤")[
   + #strong[Armijo 验证]：算 $phi(0) = f(x_k)$、$nabla f(x_k)^T d_k$、$phi(alpha)$#linebreak() 比较 $phi(alpha) <= phi(0) + c_1 alpha nabla f^T d$#linebreak() 不满足则 $alpha <- gamma alpha$ 继续。
   + #strong[求 Lipschitz / 强凸常数]：二次函数 $f = 1/2 x^T Q x + q^T x + r$：$L = lambda_max(Q)$，$m = lambda_min(Q)$（若 $Q > 0$）#linebreak() 一般函数求 Hessian 最大 / 最小特征值上界。
-  + #strong[收敛速度 / 复杂度]：凸 $f(x_k)-f^* <= ||x_0 - x^*||^2/(2k alpha_min)$#linebreak() 强凸 $<= (1 - m alpha_min)^k Delta_0$#linebreak() 给定 $epsilon$ 解 $k$。
+  + #strong[收敛速度 / 复杂度]：凸 $f(x_k)-f^* <= (||x_0 - x^*||^2)/(2k alpha_min)$#linebreak() 强凸 $<= (1 - m alpha_min)^k Delta_0$#linebreak() 给定 $epsilon$ 解 $k$。
   + #strong[检查]：步长是否满足 $alpha <= 1/L$（固定）或回退后是否满足 Armijo#linebreak() 梯度范数是否下降#linebreak() 函数值单调不增（回溯法保证）。
 ]
 
-#summary("第八章")[
-  + 优化问题 $min f$ s.t. $x in X$#linebreak() 全局 / 局部最优#linebreak() Q-线性 / 超线性 / 次线性 / 二次收敛#linebreak() 复杂度按速率反推。
-  + 凸集：对凸组合封闭#linebreak() 凸包 / 仿射包 / 凸锥#linebreak() 超平面、半空间、多面体、球、椭球、范数锥、$S_+^n$#linebreak() 保凸运算（交、和、仿射像 / 原像、透视、分式线性）#linebreak() 分离 / 严格分离 / 支撑超平面。
-  + 凸函数：定义、上方图、直线限制、一阶条件 $f(y) >= f(x) + nabla f(x)^T(y-x)$、梯度单调、二阶条件 $nabla^2 f >= 0$#linebreak() 强凸 $m>0$#linebreak() Jensen#linebreak() 常见凸函数（二次、范数、$x^2/y$、log-sum-exp、$-log det$）。
-  + 凸优化：标准形#linebreak() 局部 = 全局#linebreak() 最优性条件 $nabla f(x)^T(y-x) >= 0$（$forall y in X$）#linebreak() 无约束 $nabla f = 0$、等式 $nabla f + A^T nu = 0$、非负互补条件。
-  + 典型问题：LP 标准形与转化（松弛、自由变量拆分、基追踪、$ell_1$/$ell_infinity$ 拟合、Chebyshev 中心、分式线性）#linebreak() QP / QCQP#linebreak() SOCP（二次锥、旋转二次锥#linebreak() QP / QCQP / 块范数 / 最大 $k$ 个 / 几何平均 / 对数 Chebyshev）#linebreak() SDP（一般 / 标准 / 对偶#linebreak() QCQP 松弛、最大割、$lambda_max$、谱范数、前 $k$ 大特征值和）#linebreak() 层级 $"LP" subset "QP / QCQP" subset "SOCP" subset "SDP"$。
-  + 对偶：$L = f + sum lambda_i c_i + sum nu_i c_i$#linebreak() $g = inf_x L$#linebreak() 弱对偶 $g <= p^*$#linebreak() $g$ 凹#linebreak() LP 对偶 $max -b^T nu$ s.t. $A^T nu + c >= 0$（或 $max b^T y$ s.t. $A^T y <= c$）#linebreak() 强对偶 LP / Slater#linebreak() $ell_1$ 正则化对偶#linebreak() 次梯度与 $0 in partial h$#linebreak() KKT 四条件（驻点、原始可行、乘子可行、互补松弛），凸 + Slater 下充要。
-  + 梯度下降：Armijo 条件#linebreak() 回溯#linebreak() $L$-光滑二次上界#linebreak() 步长下界#linebreak() $O(1/k)$（凸）、$O((1-m alpha_min)^k)$（强凸，$O(kappa log(1/epsilon))$）#linebreak() LASSO Huber 光滑化与误差界。
-]
+
 
 #warn("第八章高频易错清单")[
   + 凸集定义中 $theta in [0,1]$（仿射集 $theta in RR$#linebreak() 锥组合不要求和为 1，只要求 $theta_i >= 0$）。
@@ -949,7 +932,7 @@
   + 凸问题最优性条件 $nabla f(x)^T(y-x) >= 0$ 中 $y$ 遍历整个可行域#linebreak() 无约束时才简化为 $nabla f = 0$#linebreak() 等式约束引入 $nu$ 使 $nabla f + A^T nu = 0$（符号别丢）。
   + LP 对偶的符号：原 $min c^T x$ s.t. $A x = b, x >= 0$，对偶 $max b^T y$ s.t. $A^T y <= c$（这是把 $-b^T nu$ 写成 $b^T y$，$y = -nu$）#linebreak() 若用 $nu$ 形式则是 $max -b^T nu$ s.t. $A^T nu + c >= 0$。两种写法都对，别混。
   + 弱对偶对#key[任何]约束问题都成立（$lambda >= 0$）#linebreak() 强对偶需要条件（LP 可行 / 凸问题 Slater）。Slater 要求非仿射凸不等式严格 $< 0$，仿射约束只需可行。
-  + KKT 对非凸问题只是必要条件，不能反过来用“满足 KKT ⇒ 全局最优”#linebreak() 对凸问题 + Slater 才是充要。
+  + 非凸局部最优点在适当约束资格下满足 KKT，不能反过来用“满足 KKT ⇒ 全局最优”#linebreak() 凸问题满足 KKT 即充分，Slater 是保证必要性的一种条件。
   + KKT 的互补松弛是 $lambda_i c_i(x) = 0$（每个 $i$），且 $lambda_i >= 0, c_i(x) <= 0$#linebreak() 不是 $sum lambda_i c_i = 0$ 单独。
   + 对偶函数 $g$ 是凹函数（不是凸），对偶问题是凸优化#linebreak() $g = inf_x L$，不是 $min$（可能取不到）。
   + LP 标准形中自由变量拆成 $x = x^+ - x^-$ 会引入相关性（$x^+, x^-$ 不能同时非零，但 LP 允许），目标系数相反#linebreak() 松弛变量只对不等式约束 $G x <= e$ 加 $s = e - G x >= 0$。
@@ -958,3 +941,13 @@
   + 强凸 + $L$-光滑：$m <= L$，$kappa = L/m$#linebreak() $m = L$ 时一步到最优#linebreak() 复杂度 $O(kappa log(1/epsilon))$，不要写成 $O(sqrt(kappa))$（后者是 CG 解线性方程组）。
   + LASSO 目标包含不可微的 $||x||_1$#linebreak() Huber 光滑化后 $l_delta$ 是 $C^1$ 凸但二阶导在 $|t|=delta$ 处跳变#linebreak() 光滑误差 $epsilon_delta = mu n delta / 2$，目标误差 $<= Delta_k + epsilon_delta$。
 ]
+
+#recap("H", [优化], [优化 1–8 判定、9–14 建模、15–20 最优性，作业代表题 6、7],
+  [先化简约束。无约束看驻点与曲率，凸约束用 KKT。只要证明最优时，原对偶等值也可直接结束],
+  [写 $c_i<=0$，乘子非负。列驻点、原可行、对偶可行、互补松弛，再按活跃集分支],
+  [代回原约束，不要只验变换后的模型。检查乘子符号和目标值，说明用了什么充分条件],
+  [若另有更优点，连接两点。凸性使线段上靠近局部极小点的点也更优，产生矛盾],
+  [$x^4$ 和 $-x^4$ 在原点的一、二阶导数相同，极值类型相反。半正定不足以判一般驻点],
+  ([$min_(0<=x<=1) (x-3)^2/2$ 的解？], [该点梯度？], [上界乘子？], [下界乘子？], [把 3 改成 1，上界仍有效吗，乘子多少？]),
+  [① 1　② $-2$　③ 2　④ 0　⑤ 仍有效，乘子为 0],
+) <endH>

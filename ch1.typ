@@ -1,16 +1,8 @@
 #import "template.typ": *
 
-= 第一章 基础知识：误差、浮点、范数与条件数
-
-#block(fill: rgb("#F3F6FA"), stroke: (left: 3pt + navy), inset: 1em, radius: (right: 3pt))[
-  #set par(first-line-indent: 0em)
-  #text(size: 9.8pt)[
-    #strong[本章主线]：数值计算研究的是“近似解有多准、误差如何传播、问题本身有多敏感”。
-    误差来源分为模型误差、观测误差、截断误差与舍入误差#linebreak() 描述精度用绝对误差、相对误差与有效数字#linebreak() 
-    度量向量 / 矩阵大小用范数#linebreak() 衡量线性方程组 $A x = b$ 的病态程度用条件数 $kappa(A)$。
-    本章是后面所有算法分析的共同语言。
-  ]
-]
+= 第一章 基础知识：误差、浮点、范数与条件数 <beginA>
+#import "review.typ": start, recap
+#start("A", [输入偏一点，结果最多偏多少？], [误差来源 → 选范数 → 估计放大倍数], [绝对值、特征值], [列和、行和与谱范数], [右端扰动相对界], [问题病态与算法稳定性])
 
 #exam("本章重点分级")[
   #table(
@@ -29,19 +21,15 @@
   )
 ]
 
-#insight("本章一句话")[
-  数值分析里“误差”有两种：一种是#hl[算得不准]（舍入误差、截断误差），
-  一种是#hl[问题本身敏感]（条件数）。前者靠稳定的算法控制，后者靠更高的精度 / 正则化 / 改模型控制。
-  范数把“大小”和“距离”变成数，条件数把“输入的相对扰动放大成输出的相对扰动”的倍数量化。
-]
 
 == 误差来源与误差度量
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　精度要求先改写成绝对误差限，再比较有效位数]
 
 #defn("误差的来源")[
   用计算机解决实际问题的过程是：实际问题 → 数学模型 → 数值方法 → 程序计算。相应地有四类误差：
-  + #strong[模型误差]：实际问题抽象成数学模型时忽略的因素#linebreak() 
-  + #strong[观测误差]：测量模型参数产生的误差#linebreak() 
-  + #strong[截断误差（方法误差）]：用有限步算法近似无限过程（如 Taylor 展开截断、数值积分）产生的误差#linebreak() 
+  + #strong[模型误差]：实际问题抽象成数学模型时忽略的因素
+  + #strong[观测误差]：测量模型参数产生的误差
+  + #strong[截断误差（方法误差）]：用有限步算法近似无限过程（如 Taylor 展开截断、数值积分）产生的误差
   + #strong[舍入误差]：机器字长有限，实数用浮点数近似表示与运算产生的误差。
   数值分析通常#key[假定数学模型准确]，只研究截断误差与舍入误差对计算结果的影响。
 ]
@@ -73,6 +61,7 @@
 ]
 
 == 误差传播与算法设计
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　传播看导数，算法改写优先避免两个近似相等的数相减]
 
 #thm("单变量与多变量误差传播（一阶）")[
   设 $x^*$ 是 $x$ 的近似值，$f$ 可微。
@@ -90,7 +79,7 @@
 ]
 
 #example("相近数相减会丢有效数字")[
-  $a_1 = 0.12345$，$a_2 = 0.12346$，二者各有 5 位有效数字#linebreak() 
+  $a_1 = 0.12345$，$a_2 = 0.12346$，二者各有 5 位有效数字#linebreak()
   但 $a_2 - a_1 = 0.00001$ 只剩 1 位有效数字。相对误差被放大约 $10^4$ 倍。
   又如 $x$ 很小时计算 $sqrt(1+x) - 1$：直接相减会灾难性抵消#linebreak() 应改写为
   $ sqrt(1+x) - 1 = x / (sqrt(1+x) + 1). $
@@ -114,6 +103,7 @@
 ]
 
 == 浮点数与舍入误差
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　单位舍入误差约束单次舍入，不是全过程误差]
 
 #defn("浮点数系统 F(β, t, m, M)")[
   基为 $beta$、尾数位数为 $t$、阶码范围 $m <= j <= M$ 的规格化浮点数形如
@@ -147,11 +137,12 @@
 ]
 
 == 向量范数、矩阵范数与算子范数
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　最大列和、最大行和、最大奇异值依次对应一、无穷、二范数]
 
 #defn("向量范数")[
   函数 $||dot||: RR^n -> RR$ 若满足下面三条，称为向量范数：
-  + #strong[正定性]：$||v|| >= 0$，且 $||v|| = 0 <==> v = 0$#linebreak() 
-  + #strong[绝对齐次性]：$||alpha v|| = |alpha| ||v||$，$forall alpha in RR$#linebreak() 
+  + #strong[正定性]：$||v|| >= 0$，且 $||v|| = 0 <==> v = 0$
+  + #strong[绝对齐次性]：$||alpha v|| = |alpha| ||v||$，$forall alpha in RR$
   + #strong[三角不等式]：$||v + w|| <= ||v|| + ||w||$。
   常用 $ell_p$ 范数（$p >= 1$）：
   $ ||v||_p = (sum_(i=1)^n |v_i|^p)^(1/p), quad ||v||_infinity = max_(1 <= j <= n) |v_j|. $
@@ -177,7 +168,7 @@
 #proofidea("有限维范数等价")[
   只需证任意范数 $||dot||$ 与 $||dot||_infinity$ 等价。下界：$||x|| >= (sum_i ||e_i|| ) min_i |x_i|$ 不直接给出，但由
   $||x|| <= sum_i |x_i| ||e_i|| <= (sum_i ||e_i||) ||x||_infinity$ 得上界 $c_2$。
-  下界：设 $f(x) = ||x||$ 在单位球面 $S = {x: ||x||_infinity = 1}$ 上连续，$S$ 紧致，故 $f$ 在 $S$ 上取到最小值 $c_1 > 0$#linebreak() 
+  下界：设 $f(x) = ||x||$ 在单位球面 $S = {x: ||x||_infinity = 1}$ 上连续，$S$ 紧致，故 $f$ 在 $S$ 上取到最小值 $c_1 > 0$#linebreak()
   再由齐次性得 $||x|| >= c_1 ||x||_infinity$。
 ]
 
@@ -220,7 +211,7 @@
   + #strong[最小性]：在与给定向量范数相容的所有矩阵范数中，#hl[算子范数最小]。
   + #strong[单位矩阵]：若 $||dot||$ 是从属（算子）范数，则 $||I|| = 1$。
   + #strong[等价性]：$RR^(n times n)$ 上不同算子范数等价。
-  + #strong[Frobenius 相容性]：$||A x||_2 <= ||A||_F ||x||_2$#linebreak() $||A B||_F <= ||A||_F ||B||_F$#linebreak() 
+  + #strong[Frobenius 相容性]：$||A x||_2 <= ||A||_F ||x||_2$#linebreak() $||A B||_F <= ||A||_F ||B||_F$#linebreak()
     且 $||A B||_F <= ||A||_2 ||B||_F$，$||A B||_F <= ||A||_F ||B||_2$。
   + 若 $||A|| < 1$（某算子范数），则 $I plus.minus A$ 可逆，且
     $ 1/(1 + ||A||) <= ||(I plus.minus A)^(-1)|| <= 1/(1 - ||A||). $
@@ -244,19 +235,19 @@
 #example("算子范数计算（复习课 p9）")[
   设 $A = mat(3, -8; 4, 6)$。
   #linebreak()
-  分列绝对值和：$14, 6$，故 $||A||_1 = 14$#linebreak() 分行绝对值和：$11, 10$，故 $||A||_infinity = 11$。
+  分列绝对值和：$7, 14$，故 $||A||_1 = 14$#linebreak() 分行绝对值和：$11, 10$，故 $||A||_infinity = 11$。
   #linebreak()
   $A^T A = mat(3, 4; -8, 6) mat(3, -8; 4, 6) = mat(25, 0; 0, 100)$，特征值 $25, 100$，故
   $ ||A||_2 = sqrt(100) = 10. $
   取 $x = e_2 = (0, 1)^T$，$A x = (-8, 6)^T$，$||A x||_2 = 10 = ||A||_2 ||x||_2$，确实达到上界。
   #linebreak()
-  另一例（p80）：$A = mat(0, 0; -3, 4)$，$||A||_1 = 3$，$||A||_infinity = 7$，$A^T A = mat(9, -12; -12, 16)$ 特征值 $25, 0$，$||A||_2 = 5$，达界单位向量 $x = (-3/5, 4/5)^T$。
+  另一例（p80）：$A = mat(0, 0; -3, 4)$，$||A||_1 = max(3,4) = 4$，$||A||_infinity = 7$，$A^T A = mat(9, -12; -12, 16)$ 特征值 $25, 0$，$||A||_2 = 5$，达界单位向量 $x = (-3/5, 4/5)^T$。
 ]
 
 #example("Frobenius 范数（复习课 p6）")[
   $A = mat(-1, 2; -2, 4)$：$||A||_F = sqrt(1 + 4 + 4 + 16) = sqrt(25) = 5$。
   #linebreak()
-  $B = mat(2, -2, 3; 1, 1, 2; -1, 3, 4)$：$||B||_F = sqrt(4 + 4 + 9 + 1 + 1 + 4 + 1 + 9 + 16) = sqrt(49) = 7$#linebreak() 
+  $B = mat(2, -2, 3; 1, 1, 2; -1, 3, 4)$：$||B||_F = sqrt(4 + 4 + 9 + 1 + 1 + 4 + 1 + 9 + 16) = sqrt(49) = 7$#linebreak()
   齐次性给 $||-2 B||_F = |-2| ||B||_F = 14$。
 ]
 
@@ -274,12 +265,13 @@
 ]
 
 == 线性方程组的性态与条件数
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　残差小不等于解准确，先看条件数]
 
 #defn("条件数")[
   对可逆矩阵 $A$ 和某种算子范数，定义#strong[条件数]
   $ op("cond")(A) = kappa(A) = ||A|| ||A^(-1)||. $
   谱范数下 $kappa_2(A) = ||A||_2 ||A^(-1)||_2 = sigma_max / sigma_min$（$A$ 可逆时）#linebreak() 1- / $infinity$-范数对应 $kappa_1, kappa_infinity$。
-  性质：$kappa(A) >= 1$#linebreak() $kappa(k A) = kappa(A)$（$k != 0$）#linebreak() $kappa(A) = kappa(A^(-1))$#linebreak() 
+  性质：$kappa(A) >= 1$#linebreak() $kappa(k A) = kappa(A)$（$k != 0$）#linebreak() $kappa(A) = kappa(A^(-1))$#linebreak()
   若 $A$ 正交，$kappa_2(A) = 1$。$kappa$ 越大越#strong[病态]，越难求准确解#linebreak() $kappa$ 接近 1 为良态。
 ]
 
@@ -288,28 +280,29 @@
   $ delta x = A^(-1) delta b, quad (||delta x||)/(||x||) <= kappa(A) (||delta b||)/(||b||). $
   绝对误差放大因子是 $||A^(-1)||$，相对误差放大因子是 $kappa(A) = ||A|| ||A^(-1)||$。
 ]
-#proofidea("b 扰动")[
-  由 $A x = b$ 得 $||b|| <= ||A|| ||x||$，即 $1/(||x||) <= (||A||)/(||b||)$#linebreak() 
+#proofidea("b 扰动", core: true)[
+  由 $A x = b$ 得 $||b|| <= ||A|| ||x||$，即 $1/(||x||) <= (||A||)/(||b||)$#linebreak()
   而 $||delta x|| <= ||A^(-1)|| ||delta b||$。两式相乘即得相对误差界。
   界是紧的：存在 $b, delta b$ 使等号近似成立。
 ]
 
 #thm("A 受扰动时的误差界")[
-  设 $(A + delta A)(x + delta x) = b$（$b$ 精确）。若 $||A^(-1) delta A|| < 1$，则
+  设 $A$ 可逆，$b != 0$，$(A + delta A)(x + delta x) = b$（$b$ 精确）。若 $||A^(-1) delta A|| < 1$，则
   $ (||delta x||)/(||x + delta x||) <= kappa(A) (||delta A||)/(||A||), $
-  或无分母形式
+  若进一步有 $eta = kappa(A) (||delta A||)/(||A||) < 1$，则由原解归一化可得
   $ (||delta x||)/(||x||) <= (kappa(A) (||delta A||)/(||A||)) / (1 - kappa(A) (||delta A||)/(||A||)). $
   当 $||delta A||$ 足够小时，右端一阶近似为 $kappa(A) (||delta A||)/(||A||)$。
 ]
-#proofidea("A 扰动")[
+#proofidea("A 扰动", core: true)[
   展开：$A delta x + delta A x + delta A delta x = 0$，即
-  $delta x = -A^(-1) delta A (x + delta x)$，取范数得 $||delta x|| <= ||A^(-1)|| ||delta A|| ||x + delta x||$#linebreak() 
-  又 $1/(||x + delta x||) <= (||A||)/(||b||)$（由 $b = (A + delta A)(x + delta x)$ 与 $A + delta A$ 可逆），整理即得。
-  分母形式由 $x = (x + delta x) - delta x$ 与条件 $||A^(-1) delta A|| < 1$ 推出。
+  $delta x = -A^(-1) delta A (x + delta x)$，取范数得 $||delta x|| <= ||A^(-1)|| ||delta A|| ||x + delta x||$#linebreak()
+  直接除以 $||x+delta x||$，再用 $||A^(-1) delta A|| <= eta$ 得第一界。
+  #linebreak() 由三角不等式 $||delta x|| <= eta (||x||+||delta x||)$，只有 $eta<1$ 才能移项除以 $1-eta$ 得第二界。
+
 ]
 
 #example("病态方程组（Hilbert 型）")[
-  考虑 $A = mat(1, 1; 1, 1.001)$。当右端 $b = (2, 2)^T$ 时，解为 $x = (2, 0)^T$#linebreak() 
+  考虑 $A = mat(1, 1; 1, 1.001)$。当右端 $b = (2, 2)^T$ 时，解为 $x = (2, 0)^T$#linebreak()
   当右端扰动为 $b = (2, 2.001)^T$ 时，解为 $x = (1, 1)^T$。
   右端 $10^(-3)$ 量级的相对扰动使解变化了 $O(1)$，相对变化完全失控#linebreak() $kappa_infinity(A) approx 4000$。
   #linebreak()
@@ -318,9 +311,9 @@
 
 #note("判断病态的经验")[
   一般不必显式算 $A^(-1)$，可由以下迹象警惕病态：
-  + 行列式很大或很小（如某些行 / 列近似相关）#linebreak() 
-  + 元素数量级相差大且无规律#linebreak() 
-  + 消元过程中出现绝对值很小的主元#linebreak() 
+  + 行列式很大或很小（如某些行 / 列近似相关）
+  + 元素数量级相差大且无规律
+  + 消元过程中出现绝对值很小的主元
   + 特征值数量级相差悬殊（$lambda_max / lambda_min$ 大）。
   #linebreak()
   但 #key[行列式小并不一定病态]（如 $10^(-20) I_n$ 行列式极小，条件数为 1，完全良态）#linebreak() 条件数才抓住本质。
@@ -330,19 +323,10 @@
 
 #example("显式求逆 vs 解方程")[
   解 $A x = b$ 时不应先算 $A^(-1)$ 再乘 $b$：显式求逆运算量大（$O(n^3)$ 常数更大）且数值上往往比 LU 求解更不稳定。
-  标准做法是 LU / Cholesky / QR 分解后做三角求解。对 $D$ 受扰动问题，$b$ 扰动界说明右端误差放大倍数就是 $kappa(A)$。
+  标准做法是 LU / Cholesky / QR 分解后做三角求解。仅 $b$ 受扰动时，$kappa(A)$ 给出相对误差放大倍数的上界。
 ]
 
-#summary("第一章")[
-  + #strong[误差]：绝对 / 相对误差#linebreak() 有效数字 $n$ 位 $<=> |x - x^*| <= 0.5 times 10^(m-n)$#linebreak() 一阶误差传播
-    $e(f) approx f'(x^*) e(x^*)$，函数条件数 $C_p = |x f'(x) / f(x)|$。
-  + #strong[浮点]：$x = plus.minus 0.d_1 dots d_t beta^j$，$op("fl")(x) = x(1 + delta)$，$|delta| <= u = 1/2 beta^(1-t)$#linebreak() 双精度 $u approx 1.1 times 10^(-16)$。
-  + #strong[范数]：向量三公理#linebreak() $||x||_1, ||x||_2, ||x||_infinity$ 等价#linebreak() 矩阵需相容#linebreak() 算子范数
-    $||A||_1$ 列和最大、$||A||_infinity$ 行和最大、$||A||_2 = sqrt(lambda_max(A^T A)) = sigma_max$#linebreak() $||A||_F^2 = sum a_(i j)^2 = sum sigma_i^2$。
-  + #strong[性质]：算子范数与向量范数相容且最小#linebreak() $||I|| = 1$#linebreak() $||A|| < 1 => I plus.minus A$ 可逆，$||(I +- A)^(-1)|| <= 1/(1-||A||)$。
-  + #strong[条件数]：$kappa(A) = ||A|| ||A^(-1)||$#linebreak() $b$ 扰动 $<= kappa (||delta b||)/(||b||)$#linebreak() $A$ 扰动同阶#linebreak() $kappa_2 = sigma_max / sigma_min$#linebreak() 
-    $kappa(A^T A) = kappa_2(A)^2$（这是后面用 QR 代替正规方程的原因）。
-]
+
 
 #warn("本章高频易错清单")[
   + 有效数字位数从第一个非零数字起、不是小数点后位数#linebreak() 末尾 0 不能丢。
@@ -353,3 +337,13 @@
   + 条件数依赖范数#linebreak() 谱条件数才有 $sigma_max / sigma_min$ 公式。
   + 题目说“某算子范数满足 $||A|| < 1$”才能用 Neumann 级数#linebreak() 一般矩阵范数不保证 $||I|| = 1$。
 ]
+
+#recap("A", [误差与条件数], [数值 p6、9、80，作业代表题 1],
+  [问最大伸长先看指定范数。问解的变化先圈出扰动在 $A$ 还是 $b$，再看分母是哪一个解],
+  [一范数取最大列绝对和，无穷范数取最大行绝对和。二范数先算 $A^T A$ 再对最大特征值开方],
+  [谱范数不超过 Frobenius 范数。要证达到上界，给单位向量并乘回去],
+  [从 $A delta x=delta b$ 控制分子，再用 $||b||<=||A|| ||x||$ 控制分母，两界相乘],
+  [$A=t I$ 即使行列式很小，非零 $t$ 时条件数仍为 1],
+  ([$A=mat(1,-2;0,1)$ 的一范数与无穷范数？], [同一矩阵的 Frobenius 范数？], [其谱范数平方是哪一个矩阵的最大特征值？], [若仅右端相对扰动为 0.01，条件数为 8，相对误差上界？], [把可逆矩阵换成 $10^6 A$，条件数变几倍？]),
+  [① 3、3　② $sqrt(6)$　③ $mat(1,-2;-2,5)$　④ 0.08　⑤ 不变，逆矩阵反向缩放],
+) <endA>

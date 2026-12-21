@@ -1,17 +1,8 @@
 #import "template.typ": *
 
-= 第五章 最小二乘、QR 分解、SVD 与 Moore–Penrose 伪逆
-
-#block(fill: rgb("#F3F6FA"), stroke: (left: 3pt + navy), inset: 1em, radius: (right: 3pt))[
-  #set par(first-line-indent: 0em)
-  #text(size: 9.8pt)[
-    #strong[本章主线]：给定 $A in RR^(m times n)$、$b in RR^m$，最小二乘问题
-    $min_x F(x) = 1/2||A x - b||_2^2$ 的目标是让残差向量长度最小。所有最小二乘解的拟合向量 $A x$ 与残差 $r = b - A x$ 唯一，
-    且残差正交于列空间 $op("range")(A)$#linebreak() 这给出正规方程 $A^T A x = A^T b$。
-    满列秩时解唯一，用 Householder QR 稳定求解#linebreak() 秩亏时解不唯一，用伪逆 / 最小范数解统一描述。
-    SVD 把任意矩阵对角化，是理解秩、条件数、最小二乘与伪逆的终极工具。
-  ]
-]
+= 第五章 最小二乘、QR 分解、SVD 与 Moore–Penrose 伪逆 <beginE>
+#import "review.typ": start, recap
+#start("E", [先让残差最小，还是先让解最短？], [判秩 → 求拟合向量 → 描述解族 → 消去核方向], [正交投影、三角求解], [薄 QR、反射、紧致 SVD], [残差正交与最小范数唯一], [正规方程为何放大病态])
 
 #exam("本章重点分级")[
   #table(
@@ -32,15 +23,9 @@
   )
 ]
 
-#insight("本章一句话")[
-  最小二乘的核心是#hl[正交投影]：$b$ 在列空间 $C = op("range")(A)$ 上的投影 $hat(b) = A x_(L S)$ 是 $b$ 在 $C$ 中最近的点，
-  残差 $r = b - hat(b) perp C$。正规方程只是“$r perp C$”的坐标写法。
-  #linebreak()
-  满列秩：一个解，公式 $x = (A^T A)^(-1) A^T b$（但不要直接算 $A^T A$，用 QR 更稳）。
-  秩亏：无穷多解 $x_0 + ker A$，拟合向量仍唯一#linebreak() 再加“最小范数”准则得到唯一 $x_min = A^(dagger) b$，它正是 $b$ 在行空间 $op("range")(A^T)$ 上的那一个解。
-]
 
 == 最小二乘问题与正规方程
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　最优残差与每一列正交，残差本身不必为零]
 
 #defn("线性最小二乘问题")[
   给定 $A in RR^(m times n)$（$m >= n$ 或 $m < n$ 均可）、$b in RR^m$，
@@ -58,14 +43,14 @@
 
 #thm("正规方程与残差正交（讲义定理 1.4）")[
   对任意 $x in RR^n$，以下等价：
-  + $x$ 是最小二乘解#linebreak() 
-  + $A^T(A x - b) = 0$，即 #hl[$A^T A x = A^T b$]（正规方程）#linebreak() 
+  + $x$ 是最小二乘解
+  + $A^T(A x - b) = 0$，即 #hl[$A^T A x = A^T b$]（正规方程）
   + 残差 $r(x) = b - A x$ 与 $op("range")(A)$ 正交，即 $A^T r(x) = 0$（$r(x) perp a_j$ 对 $A$ 的每一列成立）。
 ]
-#proofidea("等价性证明（关键恒等式）")[
+#proofidea("等价性证明（关键恒等式）", core: true)[
   对任意增量 $z in RR^n$，直接展开平方：
   $ F(x + z) - F(x) = z^T A^T(A x - b) + 1/2 ||A z||_2^2. $
-  若 $x$ 是极小点，对任意 $v$ 取 $z = t v$，则 $t v^T A^T(A x - b) + (t^2)/2 ||A v||^2 >= 0$ 对所有 $t in RR$ 成立#linebreak() 
+  若 $x$ 是极小点，对任意 $v$ 取 $z = t v$，则 $t v^T A^T(A x - b) + (t^2)/2 ||A v||^2 >= 0$ 对所有 $t in RR$ 成立#linebreak()
   若一次项系数非零，取 $t$ 充分小且与系数异号会使右边为负，矛盾。故 $v^T A^T(A x - b) = 0$ 对所有 $v$，即 $A^T(A x - b) = 0$。
   #linebreak()
   反之若 $A^T(A x - b) = 0$，则 $F(x + z) - F(x) = 1/2||A z||^2 >= 0$ 对所有 $z$，故 $x$ 是全局极小点。
@@ -104,6 +89,7 @@
 ]
 
 == 满列秩情形：正规方程、Gram–Schmidt 与 Householder QR
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　薄 QR 把问题化为 $R x=Q^T b$，避免显式形成 $A^T A$]
 
 #thm("满列秩唯一解与条件数平方")[
   设 $op("rank")(A) = n$（因此 $m >= n$），则 $A^T A$ 对称正定，唯一最小二乘解为
@@ -189,8 +175,8 @@
   结果 $H_n dots H_1 A = mat(R; 0)$，$R in RR^(n times n)$ 上三角#linebreak() $Q = H_1 H_2 dots H_n$ 正交，故完整 QR：$A = Q mat(R; 0)$。
   薄 QR：$A = Q_1 R$，$Q_1 = Q[:, 1:n] in RR^(m times n)$，$Q_1^T Q_1 = I_n$。
   #linebreak()
-  解最小二乘：对 $A, b$ 同步作用 $H_1, dots, H_n$（即 $Q^T b = (c_1; c_2)$，$c_1 in RR^n$，$c_2 in RR^(m-n)$），解 $R x = c_1$#linebreak() 
-  最小残差范数 $||c_2||_2$，残差 $r = Q (0; c_2)$（若需要原坐标）。
+  解最小二乘：对 $A, b$ 同步作用 $H_1, dots, H_n$（即 $Q^T b = vec(c_1,c_2)$，$c_1 in RR^n$，$c_2 in RR^(m-n)$），解 $R x = c_1$#linebreak()
+  最小残差范数 $||c_2||_2$，残差 $r = Q vec(0,c_2)$（若需要原坐标）。
   #linebreak()
   运算量：约 $2 m n^2 - 2/3 n^3$ 次 flop（$m >> n$ 时约 $2 m n^2$）#linebreak() 后向稳定。
   #linebreak()
@@ -220,7 +206,7 @@
   $ A = mat(1, 0; 1, 1; 1, 2), quad b = vec(1, 2, 2), quad x = vec(c, a). $
   两次 Householder 后：
   $ R = mat(-sqrt(3), -sqrt(3); 0, -sqrt(2)), quad Q^T b = vec(-5/sqrt(3), -1/sqrt(2), -1/sqrt(6)). $
-  解 $R x = (-5/sqrt(3), -1/sqrt(2))^T$：回代 $-sqrt(2) a = -1/sqrt(2) => a = 1/2$#linebreak() 
+  解 $R x = (-5/sqrt(3), -1/sqrt(2))^T$：回代 $-sqrt(2) a = -1/sqrt(2) => a = 1/2$#linebreak()
   $-sqrt(3)(c + a) = -5/sqrt(3) => c + 1/2 = 5/3 => c = 7/6$。
   故 $x = (7/6, 1/2)^T$，最小残差平方和 $||c_2||^2 = 1/6$，$min F = 1/12$，残差 $r = (-1/6, 1/3, -1/6)^T$。
 ]
@@ -232,6 +218,7 @@
 ]
 
 == 秩亏情形：无穷多解与最小范数解
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　解族相差核向量，唯一最短解在行空间内]
 
 #defn("最小范数最小二乘解")[
   当 $op("rank")(A) < n$ 时，全部最小二乘解 $S = x_0 + ker A$ 是仿射集。增加准则：
@@ -244,7 +231,7 @@
   $ A^T A x_min = A^T b, quad x_min in op("range")(A^T) = (ker A)^perp. $
   且对任意 $z in ker A$，$x_min perp z$，$||x_min + z||_2^2 = ||x_min||_2^2 + ||z||_2^2$。
 ]
-#proofidea("最小范数解证明")[
+#proofidea("最小范数解证明", core: true)[
   任取 $x_0 in S$，$S = x_0 + ker A = {x_0 - z: z in ker A}$。在 $S$ 中找范数最小等价于在 $ker A$ 中找离 $x_0$ 最近的点，即 $x_0$ 在 $ker A$ 上的正交投影 $P_(ker A) x_0$。
   令 $x_min = x_0 - P_(ker A) x_0$，则 $x_min in S$ 且 $x_min perp ker A$#linebreak() 任意 $x = x_min + z$（$z in ker A$）满足勾股定理，故 $x_min$ 唯一。
   又 $range(A^T) = (ker A)^perp$，所以 $x_min in range(A^T)$#linebreak() 它作为最小二乘解满足正规方程。反之满足这两条的向量必是最小范数解。
@@ -273,7 +260,7 @@
   最小化 $||x(t)||^2 = 2(1 - t)^2 + t^2 = 3(t - 2/3)^2 + 2/3$，得 $t = 2/3$，
   $x_min = (1/3, 1/3, 2/3)^T$。它与零空间方向 $(-1, -1, 1)^T$ 正交：$-1/3 - 1/3 + 2/3 = 0$。
   #linebreak()
-  转置 QR：$A^T = mat(1, 0; 0, 1; 1, 1) = Q_1 S$，其中 $Q_1$ 三列两两正交单位（取 $Q_1 = mat(1/sqrt(2), -1/sqrt(6); 0, 2/sqrt(6); 1/sqrt(2), 1/sqrt(6))$），$S = mat(sqrt(2), 1/sqrt(2); 0, sqrt(3/2))$#linebreak() 
+  转置 QR：$A^T = mat(1, 0; 0, 1; 1, 1) = Q_1 S$，其中 $Q_1$ 两列两两正交单位（取 $Q_1 = mat(1/sqrt(2), -1/sqrt(6); 0, 2/sqrt(6); 1/sqrt(2), 1/sqrt(6))$），$S = mat(sqrt(2), 1/sqrt(2); 0, sqrt(3/2))$#linebreak()
   解 $S^T y = b$ 得 $y = (1/sqrt(2), 1/sqrt(6))^T$，$x_min = Q_1 y = (1/3, 1/3, 2/3)^T$。
 ]
 
@@ -294,11 +281,11 @@
   设 $r = op("rank")(A) < min(m, n)$。
   + #strong[第一次：列主元 QR] 对 $A$ 做带列主元的 QR（每步在当前活动块的各列中选范数最大者换到当前列），
     得到 $A P = Q mat(R_(1 1), R_(1 2); 0, 0)$，其中 $R_(1 1) in RR^(r times r)$ 可逆上三角。
-    记 $B = [R_(1 1), R_(1 2)] in RR^(r times n)$（满行秩），$Q^T b = (c_1; c_2)$，$c_1 in RR^r$。
+    记 $B = [R_(1 1), R_(1 2)] in RR^(r times n)$（满行秩），$Q^T b = vec(c_1,c_2)$，$c_1 in RR^r$。
   + #strong[第二步：最小范数] 对 $B^T$ 作薄 QR：$B^T = Z_1 T$（$Z_1 in RR^(n times r)$，$T in RR^(r times r)$ 可逆上三角）。
     解 $T^T y = c_1$，原问题的最小范数最小二乘解为
     $ x_min = P Z_1 y. $
-  + 最小残差 $r^* = Q (0; c_2)$，$min F = 1/2 ||c_2||^2$。
+  + 最小残差 $r^* = Q vec(0,c_2)$，$min F = 1/2 ||c_2||^2$。
   #linebreak()
   直观：第一次 QR 把“残差最小”化成 $B z = c_1$（其中 $x = P z$）#linebreak() 第二次 QR 在 $B$ 的解族中选最小范数。
   只把自由变量置零得到的是#strong[基本解]，一般不最小范数。
@@ -320,6 +307,7 @@
 ]
 
 == 奇异值分解（SVD）
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　对正特征值开平方，再用 $A v_i=sigma_i u_i$ 配对]
 
 #defn("紧致 SVD 与完整 SVD")[
   任意 $A in RR^(m times n)$（设 $r = op("rank")(A)$）都可分解为
@@ -334,7 +322,7 @@
   + $sigma_i^2$ 是 $A^T A$ 的特征值#linebreak() $v_i$ 是 $A^T A$ 对应特征值的单位特征向量#linebreak() $u_i = (A v_i)/(sigma_i)$（$i = 1, dots, r$）。
     也可先对 $A A^T$ 求特征值 / 特征向量得 $u_i$，再由 $v_i = (A^T u_i)/(sigma_i)$。
   + $A^T A = V Sigma^T Sigma V^T$，$A A^T = U Sigma Sigma^T U^T$#linebreak() $A^T A$ 与 $A A^T$ 的非零特征值相同（都是 $sigma_i^2$）。
-  + $op("rank")(A) = r$（非零奇异值个数）#linebreak() $op("range")(A) = op("span"){u_1, dots, u_r}$#linebreak() $op("range")(A^T) = op("span"){v_1, dots, v_r}$#linebreak() 
+  + $op("rank")(A) = r$（非零奇异值个数）#linebreak() $op("range")(A) = op("span"){u_1, dots, u_r}$#linebreak() $op("range")(A^T) = op("span"){v_1, dots, v_r}$#linebreak()
     $ker A = op("span"){v_(r+1), dots, v_n}$#linebreak() $ker A^T = op("span"){u_(r+1), dots, u_m}$。
   + 范数与条件数：
     $ ||A||_2 = sigma_1, quad ||A||_F = sqrt(sum_(i=1)^r sigma_i^2), quad ||A||_* = sum_(i=1)^r sigma_i, quad kappa_2(A) = sigma_1 / sigma_r quad (r = n). $
@@ -385,6 +373,7 @@
 ]
 
 == Moore–Penrose 伪逆
+#block(sticky: true, below: 4pt)[#text(fill: teal, weight: "bold")[先看]　交换左右奇异向量，只对非零奇异值取倒数]
 
 #defn("Moore–Penrose 伪逆（四个 Penrose 条件）")[
   给定 $A in RR^(m times n)$，若 $X in RR^(n times m)$ 满足
@@ -405,7 +394,7 @@
   对每个 $b$，令 $G b = x_min(b)$（最小范数最小二乘解）。由唯一性与正规方程容易验证 $G$ 线性，故是矩阵。
   $A G = P_(range(A))$，$G A = P_(range(A^T))$（把任意 $x$ 正交分解为 $range(A^T) plus ker A$ 可看出 $G A$ 是到行空间的投影），二者对称且满足四条 Penrose 条件。
   #linebreak()
-  唯一性：若 $X$ 满足四条，由 $A X A = A$ 与 $A X$ 对称得 $A^T A X = A^T (A X)^T = (A X A)^T = A^T$，故 $X b$ 满足正规方程#linebreak() 
+  唯一性：若 $X$ 满足四条，由 $A X A = A$ 与 $A X$ 对称得 $A^T A X = A^T (A X)^T = (A X A)^T = A^T$，故 $X b$ 满足正规方程#linebreak()
   又对 $z in ker A$，$z^T X b = z^T X A X b = (X A z)^T X b = 0$，故 $X b perp ker A$，即 $X b in range(A^T)$。由最小范数解的唯一刻画 $X b = G b$。
 ]
 
@@ -452,16 +441,7 @@
   + #strong[验证]：$Q^T Q = I$，$Q R = A$，$R$ 上三角#linebreak() 解最小二乘时 $R x = Q^T b$，残差范数用 $||b - Q Q^T b||$。
 ]
 
-#summary("第五章")[
-  + 最小二乘：$min 1/2||A x - b||^2$#linebreak() 正规方程 $A^T A x = A^T b$#linebreak() $r = b - A x perp op("range")(A)$#linebreak() 解集 $x_0 + ker A$#linebreak() 拟合向量 $A x = P_C b$ 与残差 $r^*$ 唯一。
-  + 满列秩：唯一解 $x = (A^T A)^(-1) A^T b$#linebreak() $kappa(A^T A) = kappa(A)^2$#linebreak() 用 QR 避免平方条件数。
-  + Gram–Schmidt：$q_k = (a_k - sum_(j<k)(a_k^T q_j) q_j)/(||dots||)$，$R = Q^T A$#linebreak() 薄 QR $A = Q_1 R$。
-  + Householder：$H = I - 2 v v^T/(v^T v)$ 对称正交对合保长度#linebreak() 稳定构造 $alpha = -op("sgn")_+(a_1)||a||$，$v = a - alpha e_1$，$H a = alpha e_1$#linebreak() QR：$H_n dots H_1 A = (R; 0)$，$Q = H_1 dots H_n$。
-  + QR 解最小二乘：$Q^T b = (c_1; c_2)$，解 $R x = c_1$，$min F = 1/2||c_2||^2$。
-  + 秩亏：最小范数解 $x_min$ 满足 $A^T A x_min = A^T b$ 且 $x_min in range(A^T)$#linebreak() 满行秩 $x_min = A^T(A A^T)^(-1)b$，转置 QR $A^T = Q_1 S$，解 $S^T y = b$，$x_min = Q_1 y$#linebreak() 一般秩用列主元 QR + 第二次 QR。
-  + SVD：$A = U_r Sigma_r V_r^T$，$sigma_i = sqrt(lambda_i(A^T A))$，$v_i$ 单位特征向量，$u_i = A v_i / sigma_i$#linebreak() $||A||_2 = sigma_1$，$||A||_F^2 = sum sigma_i^2$，$kappa_2 = sigma_1/sigma_r$。
-  + 伪逆：四条 Penrose 条件#linebreak() $A^(dagger) = V_r Sigma_r^(-1) U_r^T$#linebreak() $A^(dagger) b = x_min$#linebreak() $A A^(dagger) = P_(range(A))$，$A^(dagger) A = P_(range(A^T))$。
-]
+
 
 #warn("本章高频易错清单（补充）")[
   + 写 $A^T A$ 时维度别弄反：$A$ 是 $m times n$，$A^T A$ 是 $n times n$#linebreak() $A A^T$ 是 $m times m$。
@@ -472,3 +452,13 @@
   + Householder 的 $H$ 是对称的（$H^T = H$），但两个反射的乘积 $Q = H_1 H_2$ 一般不 对称#linebreak() $Q^T = H_2 H_1$，作用顺序相反。
   + 最小二乘解唯一 $<=>$ 列满秩，不是行满秩#linebreak() 行满秩且 $m < n$ 时解无穷多，但可谈最小范数解。
 ]
+
+#recap("E", [最小二乘], [数值 p59、61、63、64、84–86，作业代表题 3、4],
+  [列满秩优先薄 QR。行满秩且欠定用转置 QR。一般秩亏用紧致 SVD，先区分求全部解还是最短解],
+  [取 $A^T A$ 或 $A A^T$ 中较小者，正特征值开方，单位化后用 $A v_i=sigma_i u_i$ 配对],
+  [先查 $A^T(b-A x)=0$。要求最小范数时还要查 $x perp ker A$，单看残差不够],
+  [沿任意方向求导得残差正交。解族相差核向量，行空间解加任意非零核向量都由勾股定理增大范数],
+  [$x_1+x_2=1$ 取自由变量为零得到精确解，却不是最短解],
+  ([$A=(1,1)$ 的秩？], [$b=1$ 时全部解？], [最小范数解？], [最小残差？], [若改成 $b=2$，最小范数解如何变？]),
+  [① 1　② $(t,1-t)^T$　③ $(1/2,1/2)^T$　④ 0　⑤ 加倍为 $(1,1)^T$],
+) <endE>
