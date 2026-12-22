@@ -159,6 +159,8 @@
 ]
 
 #example("凸包与最小凸集（作业 9.1）")[
+  #strong[题目]：凸包与最小凸集（作业 9.1）。请完成下列计算或判断，并写出关键步骤。
+
   证明 (1) $op("conv") S subset.eq S <=> S$ 凸#linebreak()  (2) $op("conv") S$ 是包含 $S$ 的最小凸集#linebreak()  (3) $op("conv") S = inter.big {C supset S, C " 凸"}$。
   #proofidea("证明要点")[
     (1) 若 $op("conv") S subset.eq S$，对 $x, y in S$，$theta x + (1-theta)y in op("conv") S subset.eq S$，故 $S$ 凸#linebreak() 反之若 $S$ 凸，归纳可得任意有限凸组合仍在 $S$，故 $op("conv") S subset.eq S$。
@@ -280,6 +282,8 @@
 ]
 
 #example("凸性判定典型例子")[
+  #strong[题目]：凸性判定典型例子。请完成下列计算或判断，并写出关键步骤。
+
   + #strong[二次函数] $f(x) = 1/2 x^T P x + q^T x + r$（$P$ 对称）：$nabla f = P x + q$，$nabla^2 f = P$#linebreak() $f$ 凸 $<=> P >= 0$#linebreak() 严格凸 $<=> P > 0$。
   + #strong[最小二乘] $f(x) = ||A x - b||_2^2$：$nabla f = 2 A^T(A x - b)$，$nabla^2 f = 2 A^T A >= 0$，对任意 $A$ 凸。
   + #strong[$x^2 / y$（$y > 0$）]：$f_x = 2x/y$，$f_(x x) = 2/y$，$f_(x y) = -2x/y^2$，$f_(y y) = 2x^2/y^3$，故
@@ -416,6 +420,8 @@
 ]
 
 #example("常见 LP 建模（作业 10.3 / 10.4）")[
+  #strong[题目]：常见 LP 建模（作业 10.3 / 10.4）。请完成下列计算或判断，并写出关键步骤。
+
   + #strong[基追踪] $min ||x||_1$ s.t. $A x = b$：引入 $z_i >= |x_i|$（即 $-z_i <= x_i <= z_i$），
     $min sum z_i$ s.t. $A x = b, -z <= x <= z$。或 $x = x^+ - x^-$，$|x_i| = x_i^+ + x_i^-$：
     $min sum (x_i^+ + x_i^-)$ s.t. $A x^+ - A x^- = b, x^+, x^- >= 0$。均为 LP。
@@ -538,7 +544,7 @@
 ]
 
 #example("最大割的 SDP 松弛（06 讲义第 43–44 页）")[
-  无向图 $G = (V, E)$，边权 $w_(i j) >= 0$。最大割：找 $S subset V$ 使 $S$ 与 $S^c$ 之间边权和最大。
+  #strong[题目]：无向图 $G = (V, E)$，边权 $w_(i j) >= 0$。最大割：找 $S subset V$ 使 $S$ 与 $S^c$ 之间边权和最大。
   令 $x_j = 1$（$j in S$），$x_j = -1$（$j in S^c$），则
   $ max 1/2 sum_(i < j) (1 - x_i x_j) w_(i j) quad "s.t." quad x_j in {-1, 1}. $
   #linebreak()
@@ -551,6 +557,8 @@
 ]
 
 #example("特征值优化与范数极小化（06 讲义第 45–47 页）")[
+  #strong[题目]：特征值优化与范数极小化（06 讲义第 45–47 页）。请完成下列计算或判断，并写出关键步骤。
+
   + #strong[极小化最大特征值] $min_x lambda_max(A_0 + sum_i x_i A_i)$：
     因 $lambda_max(A) <= t <==> A <= t I$，等价于 SDP
     $ min_(x, t) t quad "s.t." quad t I - sum_i x_i A_i >= A_0. $
@@ -602,7 +610,7 @@
 ]
 
 #example("相位恢复的非凸性与二阶条件（07 讲义第 11 页）")[
-  实数相位恢复：$b_i approx |a_i^T x_"true"|$，目标
+  #strong[题目]：实数相位恢复：$b_i approx |a_i^T x_"true"|$，目标
   $ f(x) = sum_(i=1)^m ((a_i^T x)^2 - b_i^2)^2. $
   令 $u_i = a_i^T x$，可算
   $ nabla f(x) = 4 sum_i (u_i^2 - b_i^2) u_i a_i, quad nabla^2 f(x) = 4 sum_i (3u_i^2 - b_i^2) a_i a_i^T. $
@@ -637,7 +645,7 @@
 ]
 
 #example("标准形线性规划的对偶推导（07 讲义第 18–22 页）")[
-  原问题 $min c^T x$ s.t. $A x = b$，$x >= 0$。引入 $lambda >= 0$（非负约束）与 $nu$（等式约束）：
+  #strong[题目]：原问题 $min c^T x$ s.t. $A x = b$，$x >= 0$。引入 $lambda >= 0$（非负约束）与 $nu$（等式约束）：
   $ L(x, lambda, nu) = c^T x + nu^T(A x - b) - lambda^T x = -b^T nu + (c + A^T nu - lambda)^T x. $
   关于 $x$ 线性，$g(lambda, nu) = cases(-b^T nu & A^T nu - lambda + c = 0, -infinity & "否则")$。
   对偶问题 $max_(lambda >= 0, nu) -b^T nu$ s.t. $A^T nu - lambda + c = 0$，消去 $lambda = A^T nu + c >= 0$：
@@ -663,7 +671,7 @@
 ]
 
 #example("ℓ1 正则化（LASSO）的对偶（07 讲义第 28–29 页）")[
-  原问题 $min_(x in RR^n) 1/2||A x - b||_2^2 + mu ||x||_1$，$mu >= 0$。引入 $r = A x - b$（约束 $r - A x + b = 0$），乘子 $lambda in RR^m$：
+  #strong[题目]：原问题 $min_(x in RR^n) 1/2||A x - b||_2^2 + mu ||x||_1$，$mu >= 0$。引入 $r = A x - b$（约束 $r - A x + b = 0$），乘子 $lambda in RR^m$：
   $ L(x, r, lambda) = b^T lambda + (1/2||r||^2 + lambda^T r) + (mu ||x||_1 - (A^T lambda)^T x). $
   对 $r$ 配方：$1/2||r||^2 + lambda^T r = 1/2||r + lambda||^2 - 1/2||lambda||^2$，$r$ 最小在 $r = -lambda$。
   令 $w = A^T lambda$，对 $x$ 项：
@@ -685,7 +693,7 @@
 ]
 
 #example("四个基本对偶问题（作业 11.1）")[
-  (a) $min ||x||_1$ s.t. $A x = b$。$L = ||x||_1 + lambda^T(b - A x)$，对偶
+  #strong[题目]：(a) $min ||x||_1$ s.t. $A x = b$。$L = ||x||_1 + lambda^T(b - A x)$，对偶
   $ max b^T lambda $ s.t. $||A^T lambda||_infinity <= 1$。
   #linebreak()
   (b) $min ||A x - b||_1$。引入 $z = b - A x$，$L = ||z||_1 + lambda^T(b - A x - z)$，对偶
@@ -745,6 +753,8 @@
 ]
 
 #example("投影到仿射空间（07 讲义第 38 页）")[
+  #strong[题目]：投影到仿射空间（07 讲义第 38 页）。请完成下列计算或判断，并写出关键步骤。
+
   $min_(x in RR^n) 1/2||x - y||_2^2$ s.t. $A x = b$，$A in RR^(m times n)$ 满行秩。
   $L(x, nu) = 1/2||x - y||_2^2 + nu^T(A x - b)$，$nabla_x L = x - y + A^T nu = 0$。
   KKT：$x^* = y - A^T nu^*$，$A x^* = b$ ⇒ $A y - A A^T nu^* = b$ ⇒ $nu^* = (A A^T)^(-1)(A y - b)$，
@@ -753,6 +763,8 @@
 ]
 
 #example("等式约束与无约束凸问题的最优性（作业 10.5 / 10.6）")[
+  #strong[题目]：等式约束与无约束凸问题的最优性（作业 10.5 / 10.6）。请完成下列计算或判断，并写出关键步骤。
+
   + 等式约束 $min f_0(x)$ s.t. $A x = b$：$x^*$ 最优 $<=>$ 存在 $nu$ 使 $A x^* = b$ 且 $nabla f_0(x^*) + A^T nu = 0$。
     必要性：对任意 $d in ker A$，$x^* + t d$ 可行，$t = 0$ 是极小点，故 $nabla f_0(x^*)^T d = 0$，即 $nabla f_0(x^*) in (ker A)^perp = op("range")(A^T)$，存在 $nu$ 使 $nabla f_0(x^*) = -A^T nu$。
     充分性：对任意可行 $y$，$f_0(y) >= f_0(x^*) + nabla f_0(x^*)^T(y - x^*) = f_0(x^*) - nu^T A(y - x^*) = f_0(x^*)$。
@@ -793,7 +805,7 @@
 ]
 
 #example("Armijo 准则验证（f(x) = x²）")[
-  在 $x != 0$ 取 $d = -op("sign")(x)$，$f'(x) d = 2x(-op("sign")(x)) = -2|x|$。试探步长 $alpha > 0$：
+  #strong[题目]：在 $x != 0$ 取 $d = -op("sign")(x)$，$f'(x) d = 2x(-op("sign")(x)) = -2|x|$。试探步长 $alpha > 0$：
   实际下降量 $f(x) - f(x + alpha d) = |x|^2 - (|x| - alpha)^2 = 2|x|alpha - alpha^2$#linebreak()
   一阶预测下降量 $-alpha f'(x) d = 2|x|alpha$。Armijo 条件：
   $ 2|x|alpha - alpha^2 >= c_1 (2|x|alpha) <==> 0 < alpha <= 2(1 - c_1)|x|. $
@@ -871,7 +883,7 @@
 ]
 
 #example("f(x, y) = x² + 10 y² 的固定步长（08 讲义第 23–24 页）")[
-  梯度 $nabla f = (2x, 20y)^T$，$L = 20$（最大特征值 20），$m = 2$，$kappa = 10$。
+  #strong[题目]：梯度 $nabla f = (2x, 20y)^T$，$L = 20$（最大特征值 20），$m = 2$，$kappa = 10$。
   更新 $x_(k+1) = (1 - 2 alpha) x_k$，$y_(k+1) = (1 - 20 alpha) y_k$。
   要从任意初值收敛到 $(0, 0)$，需 $|1 - 2 alpha| < 1$ 且 $|1 - 20 alpha| < 1$，即 $0 < alpha < 0.1$。
   取 $alpha = 0.085$（满足 $0 < alpha < 2/L = 0.1$，但大于保守理论步长 $1/L = 0.05$），两个乘子分别为
