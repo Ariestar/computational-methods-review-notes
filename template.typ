@@ -44,11 +44,14 @@
   inset: (x: 0.85em, y: 0.5em), radius: (right: 3pt),
 )[#text(fill: purple, weight: "bold", font: ("Microsoft YaHei", "SimHei"))[#if core [必证] else [理解]｜#title]#h(0.5em)#body]
 
-#let example(title, body) = block(
+#let example(title, body, question: none) = {
+  let heading = [#text(fill: green, weight: "bold", font: ("Microsoft YaHei", "SimHei"))[例｜#title]#h(0.5em)]
+  block(
   width: 100%, breakable: true, above: 0.75em, below: 0.75em,
   stroke: (left: 3pt + green), fill: rgb("#F0F7F2"),
   inset: (x: 0.9em, y: 0.6em), radius: (right: 3pt),
-)[#text(fill: green, weight: "bold", font: ("Microsoft YaHei", "SimHei"))[例｜#title]#h(0.5em)#body]
+)[#if question == none { heading } else { block(breakable: false, below: 3pt)[#heading#question] }#body]
+}
 
 #let note(title, body) = block(
   width: 100%, breakable: true, above: 0.7em, below: 0.7em,

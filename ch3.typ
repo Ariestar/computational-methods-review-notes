@@ -86,10 +86,10 @@
   例：$A = mat(4, 2; 2, 4)$，$D = 4I$，$L = mat(0,0;2,0)$，$U = mat(0,2;0,0)$，$B_J = -1/4 mat(0,2;2,0) = mat(0,-1/2;-1/2,0)$。
 ]
 
-#example("写迭代矩阵与小例子（复习 PDF 第 48 页）")[
+#example("写迭代矩阵与小例子（复习 PDF 第 48 页）", question: [
   #strong[题目：] 设 $A = mat(10, -2, -1; -2, 10, -1; -1, -2, 5)$，$b = vec(3, 15, 10)$。
   求 Jacobi 与 Gauss–Seidel 迭代矩阵，判断两种迭代是否收敛，并求方程组的解。
-  #linebreak()
+])[
   #strong[解：] $B_J = mat(0, 0.2, 0.1; 0.2, 0, 0.1; 0.2, 0.4, 0)$，
   每行绝对值和分别为 $0.3, 0.3, 0.6$，故 $||B_J||_infinity = 0.6 < 1$，Jacobi 收敛。
   #linebreak()
@@ -208,9 +208,12 @@
   因而 $rho(B_omega) < 1$。注意 #key[$A$ 对称正定且 $0<omega<2$ 缺一不可]。
 ]
 
-#example("收敛性判别（复习课 p51）")[
-  #strong[题目]：(1) $A = mat(4, 2; 2, 4)$，$b = (6, 6)^T$。
-  $ D = mat(4,0;0,4)$，$L + U = mat(0,2;2,0)$，
+#example("收敛性判别（复习课 p51）", question: [
+  #strong[题目：] 设 $A = mat(4,2; 2,4)$，$b = (6,6)^T$。
+  (1) 计算 Jacobi 和 Gauss–Seidel 迭代矩阵，分别计算谱半径，判断两种迭代是否对任意初值收敛#linebreak()
+  (2) 将系数矩阵换成 $B = mat(1,2; 2,1)$，右端项仍为 $b$，重新计算两种迭代矩阵及谱半径，判断是否对任意初值收敛。
+])[
+  #strong[解：] $ D = mat(4,0;0,4)$，$L + U = mat(0,2;2,0)$，
   $ B_J = -1/4 mat(0,2;2,0) = mat(0, -1/2; -1/2, 0)$，特征值 $plus.minus 1/2$，$rho(B_J) = 1/2 < 1$，收敛。
 
   $ D + L = mat(4,0;2,4)$，$B_(G S) = -(D+L)^(-1) U$：
@@ -225,10 +228,10 @@
   结论：非对角占优时不能想当然，必须算谱半径。
 ]
 
-#example("Jacobi 收敛而 GS 不收敛（作业 2.2-1）")[
-  #strong[题目]：作业给出
-  $ A_1 = mat(2, -1, 1; 1, 1, 1; 1, 1, -2), quad A_2 = mat(1, 2, -2; 1, 1, 1; 2, 2, 1). $
-  对 $A_1$：$B_J$ 的特征值为 $0, plus.minus (sqrt(5))/2 i$，模 $sqrt(5)/2 > 1$，Jacobi 不收敛#linebreak()
+#example("Jacobi 与 GS 收敛性互不蕴含（作业 2.2-1）", question: [
+  #strong[题目：] 给定 $A_1=mat(2,-1,1;1,1,1;1,1,-2)$ 和 $A_2=mat(1,2,-2;1,1,1;2,2,1)$。证明：对 $A_1$，Jacobi 迭代法不收敛而 Gauss–Seidel 迭代法收敛。对 $A_2$，Jacobi 迭代法收敛而 Gauss–Seidel 迭代法不收敛。
+])[
+  #strong[解：] 对 $A_1$：$B_J$ 的特征值为 $0, plus.minus (sqrt(5))/2 i$，模 $sqrt(5)/2 > 1$，Jacobi 不收敛#linebreak()
   而 $B_(G S)$ 的特征值为 $0, -1/2, -1/2$，$rho = 1/2 < 1$，GS 收敛。
   #linebreak()
   对 $A_2$：$B_J$ 的特征值全为 $0$（$rho = 0$），Jacobi 收敛#linebreak() 而 $B_(G S)$ 的特征值为 $0, 2, 2$，$rho = 2 > 1$，GS 发散。
@@ -236,20 +239,20 @@
   这说明：#key[Jacobi 与 Gauss–Seidel 的收敛性互不蕴含]，不能因为一个收敛就断言另一个收敛（即使两者都收敛，GS 也不一定更快）。
 ]
 
-#example("ρ(B) = 0 时最多 n 步精确终止（作业 2.2-2）")[
-  #strong[题目]：若 $rho(B) = 0$，则 $B$ 的所有特征值为 0，Jordan 标准形中每块是对角为 0 的严格上三角块，块阶数 $<= n$，故 $B^n = 0$（幂零矩阵）。
+#example("ρ(B) = 0 时最多 n 步精确终止（作业 2.2-2）", question: [
+  #strong[题目：] 设 $B in RR^(n times n)$ 满足 $rho(B)=0$。证明对任意 $g,x_0 in RR^n$，迭代 $x_(k+1)=B x_k+g$（$k=0,1,dots$）至多迭代 $n$ 次就能得到 $x=B x+g$ 的精确解。
+])[
+  #strong[解：] 若 $rho(B) = 0$，则 $B$ 的所有特征值为 0，Jordan 标准形中每块是对角为 0 的严格上三角块，块阶数 $<= n$，故 $B^n = 0$（幂零矩阵）。
   迭代展开：
   $ x_k = B^k x_0 + sum_(j=0)^(k-1) B^j g. $
   当 $k = n$ 时，$B^n = 0$，$x_n = sum_(j=0)^(n-1) B^j g$，且 $B x_n + g = sum_(j=1)^n B^j g + g = sum_(j=0)^(n-1) B^j g = x_n$（用 $B^n = 0$）。
-  所以 $x_n$ 已是精确解，与 $x_0, g$ 无关。这正是有限步终止的线性迭代例子。
+  所以 $x_n$ 已是精确解，与 $x_0$ 无关，但随 $g$ 而定。这正是有限步终止的线性迭代例子。
 ]
 
-#example("Gauss–Seidel 作为逐坐标极小化（作业 3.2-6）")[
-  #strong[题目]：Gauss–Seidel 作为逐坐标极小化（作业 3.2-6）。请完成下列计算或判断，并写出关键步骤。
-
-  设 $A$ 对称正定，$phi(x) = 1/2 x^T A x - b^T x$。从 $y_0 = x_k$ 开始，对 $i = 1, dots, n$ 依次令
-  $ y_i = y_(i-1) + t_i e_i, quad t_i = op("argmin")_t phi(y_(i-1) + t e_i), quad x_(k+1) = y_n. $
-  求导 $d/(d t) phi(y_(i-1) + t e_i) = e_i^T(A y_(i-1) - b) + t a_(i i) = 0$，得
+#example("Gauss–Seidel 作为逐坐标极小化（作业 3.2-6）", question: [
+  #strong[题目：] 设 $phi(x)=1/2 x^T A x-b^T x$，其中 $A$ 对称正定。令 $y_0=x_k$，依次对 $i=1,dots,n$ 取 $t_i=argmin_t phi(y_(i-1)+t e_i)$、$y_i=y_(i-1)+t_i e_i$，其中 $e_i$ 是第 $i$ 个标准基向量。最后令 $x_(k+1)=y_n$。证明该迭代就是求解 $A x=b$ 的 Gauss–Seidel 迭代。
+])[
+  #strong[解：] 求导 $d/(d t) phi(y_(i-1) + t e_i) = e_i^T(A y_(i-1) - b) + t a_(i i) = 0$，得
   $ t_i = (b_i - (A y_(i-1))_i)/(a_(i i)), quad (y_i)_i = (y_(i-1))_i + t_i = (b_i - sum_(j < i) a_(i j) (x_(k+1))_j - sum_(j > i) a_(i j) (x_k)_j)/(a_(i i)). $
   这正是 Gauss–Seidel 迭代。也就是说：#hl[GS 是按坐标顺序做精确线搜索的坐标下降法]#linebreak()
   Jacobi 则相当于用旧坐标值同时更新所有坐标（并行坐标下降）。

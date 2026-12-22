@@ -43,9 +43,9 @@
   若求最大值，改写为 $min (-f)$。当最小值不存在时，改为求下确界 $inf_(x in X) f(x)$（$sup$ 同理）。
 ]
 
-#example("下确界不一定能达到（复习 PDF 第 3 页）")[
+#example("下确界不一定能达到（复习 PDF 第 3 页）", question: [
   #strong[题目：] 求 $f(x) = x$ 在可行域 $X = (0, 1]$ 上的下确界和最优解。
-  #linebreak()
+])[
   #strong[解：] 对任意 $k >= 1$，$x_k = 1/k in X$ 且 $f(x_k) = 1/k -> 0$#linebreak() 又所有可行点满足 $f(x) > 0$。
   因此 $p^* = inf_(x in X) f(x) = 0$，但没有任何可行点 $x$ 使 $f(x) = 0$，故#key[下确界存在而最小值不取到、最优解不存在]。
   这说明“最优值” $p^*$ 一般应理解为下确界#linebreak() 写最优解前必须确认取到。
@@ -158,11 +158,10 @@
   + #strong[锥组合]：$x = sum_(i=1)^k theta_i x_i$，$theta_i >= 0$（不要求和为 1）#linebreak() 若集合对任意点的锥组合封闭，称为#strong[凸锥]。
 ]
 
-#example("凸包与最小凸集（作业 9.1）")[
-  #strong[题目]：凸包与最小凸集（作业 9.1）。请完成下列计算或判断，并写出关键步骤。
-
-  证明 (1) $op("conv") S subset.eq S <=> S$ 凸#linebreak()  (2) $op("conv") S$ 是包含 $S$ 的最小凸集#linebreak()  (3) $op("conv") S = inter.big {C supset S, C " 凸"}$。
-  #proofidea("证明要点")[
+#example("凸包与最小凸集（作业 9.1）", question: [
+  #strong[题目：] 设 $S subset.eq RR^n$。证明：(1) $conv S subset.eq S$ 当且仅当 $S$ 凸。(2) $conv S$ 是包含 $S$ 的最小凸集。(3) $conv S$ 是包含 $S$ 的一切凸集的交集。
+])[
+  #strong[解：] #proofidea("证明要点")[
     (1) 若 $op("conv") S subset.eq S$，对 $x, y in S$，$theta x + (1-theta)y in op("conv") S subset.eq S$，故 $S$ 凸#linebreak() 反之若 $S$ 凸，归纳可得任意有限凸组合仍在 $S$，故 $op("conv") S subset.eq S$。
     #linebreak()
     (2) 先证 $op("conv") S$ 对凸组合封闭（两个凸组合的凸组合仍是 $S$ 中元素的凸组合，系数非负且和为 1），故是凸集#linebreak() 任何包含 $S$ 的凸集 $C$ 必包含 $S$ 的一切有限凸组合，故 $op("conv") S subset.eq C$。
@@ -281,9 +280,10 @@
   取 $x = -2, y = 0$，中点 $-1$，$g(-1) = -1 > -4 = (g(-2)+g(0))/2$。判断凸性要用定义、一阶或二阶条件，不能用下水平集。
 ]
 
-#example("凸性判定典型例子")[
-  #strong[题目]：凸性判定典型例子。请完成下列计算或判断，并写出关键步骤。
-
+#example("凸性判定典型例子", question: [
+  #strong[题目：] 用二阶条件或直线限制判断下列函数的凸凹性。给出对称矩阵 $P$ 使二次函数 $1/2 x^T P x+q^T x+r$ 凸、严格凸的充要条件。再考察 $||A x-b||_2^2$、$x^2/y$（$y>0$）、$ln(sum_i e^(x_i))$，以及各分量 $x_i>0$ 时的几何平均 $(product_i x_i)^(1/n)$ 和 $(sum_i x_i^p)^(1/p)$（$0<p<1$）。最后判断正定矩阵上的 $-ln det X$。
+])[
+  #strong[解：]
   + #strong[二次函数] $f(x) = 1/2 x^T P x + q^T x + r$（$P$ 对称）：$nabla f = P x + q$，$nabla^2 f = P$#linebreak() $f$ 凸 $<=> P >= 0$#linebreak() 严格凸 $<=> P > 0$。
   + #strong[最小二乘] $f(x) = ||A x - b||_2^2$：$nabla f = 2 A^T(A x - b)$，$nabla^2 f = 2 A^T A >= 0$，对任意 $A$ 凸。
   + #strong[$x^2 / y$（$y > 0$）]：$f_x = 2x/y$，$f_(x x) = 2/y$，$f_(x y) = -2x/y^2$，$f_(y y) = 2x^2/y^3$，故
@@ -294,7 +294,7 @@
     $ v^T nabla^2 f v = (1/s^2)[(sum z_k)(sum z_k v_k^2) - (sum z_k v_k)^2] >= 0 $（Cauchy–Schwarz），故凸。
   + #strong[几何平均] $f(x) = (product_(k=1)^n x_k)^(1/n)$ 在 $RR_(++)^n$ 上是#strong[凹]函数（作业 9.2：二阶条件 $nabla^2 f <= 0$，由 Cauchy–Schwarz 配方）。
   + #strong[$p$-范数型] $f(x) = (sum_i x_i^p)^(1/p)$，$p in (0, 1)$，在 $RR_(++)^n$ 上是凹函数（作业 9.2，$nabla^2 f <= 0$）。
-  + #strong[$-log det X$] 在 $S_(++^n)$ 上凸：限制在直线 $X + t V$ 上，$g(t) = -log det X - sum_i log(1 + t lambda_i)$，$lambda_i$ 为 $X^(-1/2) V X^(-1/2)$ 特征值，$-log(1 + t lambda_i)$ 凸，故 $g$ 凸。
+  + #strong[$-log det X$] 在实对称正定矩阵集合上凸：限制在直线 $X + t V$ 上，$g(t) = -log det X - sum_i log(1 + t lambda_i)$，$lambda_i$ 为 $X^(-1/2) V X^(-1/2)$ 特征值，$-log(1 + t lambda_i)$ 凸，故 $g$ 凸。
 ]
 
 #thm("Jensen 不等式")[
@@ -314,9 +314,9 @@
     不等式约束加松弛变量 $c(x) <= 0 -> c(x) + y = 0, y >= 0$#linebreak() 用上方图把 $min f(x)$ 写成 $min t$ s.t. $f(x) <= t$。
 ]
 
-#example("低秩矩阵补全与核范数（复习 PDF 第 8 页）")[
+#example("低秩矩阵补全与核范数（复习 PDF 第 8 页）", question: [
   #strong[题目：] 已知部分位置 $(i,j) in Omega$ 的评分 $M_(i j)$，用低秩矩阵补全其余位置#linebreak() 并求矩阵 $X = mat(4, 2; 2, t)$ 的最小秩及对应的 $t$。
-  #linebreak()
+])[
   #strong[解：] 低秩补全模型：记补全矩阵为 $X$，希望尽量低秩：
   $ min_X op("rank")(X) quad "s.t." quad X_(i j) = M_(i j) quad ((i,j) in Omega). $
   秩是离散函数、非凸难解#linebreak() 用#strong[核范数] $||X||_* = sum_i sigma_i(X)$（奇异值之和）松弛，得到凸模型
@@ -419,26 +419,37 @@
   注意：松弛变量只要求 $s >= 0$#linebreak() 若原变量本身有非负约束则无需拆分。
 ]
 
-#example("常见 LP 建模（作业 10.3 / 10.4）")[
-  #strong[题目]：常见 LP 建模（作业 10.3 / 10.4）。请完成下列计算或判断，并写出关键步骤。
+#example("常见 LP 建模（作业 10.3 / 10.4）", question: [
+  #strong[题目：] 给定 $A in RR^(m times n)$、$b in RR^m$，记第 $i$ 行为 $a_i^T$。作业 10.3：将以下四个问题分别转为线性规划。
+  #linebreak() (a) $min ||A x-b||_1$，约束 $||x||_infinity<=1$。 (b) $min ||x||_1$，约束 $||A x-b||_infinity<=1$。
+  #linebreak() (c) $min (||A x-b||_1+||x||_infinity)$。 (d) $min sum_(i=1)^m max{0,a_i^T x+b_i}$。
+  #linebreak() 作业 10.4：给定 $c in RR^n$，分别在 (a) $0<=x<=1$，(b) $-1<=x<=1$，(c) $-1<=bold(1)^T x<=1$，(d) $bold(1)^T x=1,x>=0$ 下求 $min c^T x$，说明何时无下界。
+])[
+  #strong[解：] #strong[10.3] 令 $bold(1)$ 表示相应维度的全一向量。每个绝对值用一对线性不等式控制，目标函数使辅助变量取到最小可行值。
+  #linebreak() (a) $min bold(1)^T u$，约束 $-u<=A x-b<=u$，$-bold(1)<=x<=bold(1)$。
+  #linebreak() (b) $min bold(1)^T u$，约束 $-u<=x<=u$，$-bold(1)<=A x-b<=bold(1)$。
+  #linebreak() (c) $min (bold(1)^T u+t)$，约束 $-u<=A x-b<=u$，$-t bold(1)<=x<=t bold(1)$。
+  #linebreak() (d) $min bold(1)^T u$，约束 $u>=0$，$u>=A x+b$。固定 $x$ 后最小的 $u_i$ 正是第 $i$ 个正部。
+  + #strong[简单 LP 求解]（作业 10.4）：
+    (a) $min c^T x$ s.t. $0 <= x <= 1$：各分量独立，$c_i > 0$ 取 $x_i = 0$，$c_i < 0$ 取 $x_i = 1$，$c_i = 0$ 任取，$f^* = sum min{0, c_i}$。
+    (b) $-1 <= x <= 1$：$c_i > 0$ 取 $-1$，$c_i < 0$ 取 $1$，$f^* = -||c||_1$。
+    (c) $-1 <= bold(1)^T x <= 1$：若 $c = alpha bold(1)$，则 $f^* = -|alpha|$，可取 $x=-sgn(alpha)e_1$#linebreak() 若 $c$ 不与 $bold(1)$ 平行，取 $d = -c + (bold(1)^T c)/n bold(1)$（$bold(1)^T d = 0$，$c^T d = -||c||^2 + (bold(1)^T c)^2/n < 0$），沿 $x = t d$ 目标 $-> -infinity$，无下界。
+    (d) $bold(1)^T x = 1, x >= 0$：$c^T x >= c_min bold(1)^T x = c_min$，取 $x = e_j$（$j in argmin c_i$）达到，$f^* = min_i c_i$。
+]
 
+#note("建模对照：绝对值、内切球与分式目标")[
   + #strong[基追踪] $min ||x||_1$ s.t. $A x = b$：引入 $z_i >= |x_i|$（即 $-z_i <= x_i <= z_i$），
     $min sum z_i$ s.t. $A x = b, -z <= x <= z$。或 $x = x^+ - x^-$，$|x_i| = x_i^+ + x_i^-$：
     $min sum (x_i^+ + x_i^-)$ s.t. $A x^+ - A x^- = b, x^+, x^- >= 0$。均为 LP。
   + #strong[$ell_1$ 数据拟合] $min ||A x - b||_1$：引入 $u_i >= |(A x - b)_i|$，$min sum u_i$ s.t. $-u <= A x - b <= u, u >= 0$。
   + #strong[$ell_infinity$ 数据拟合] $min ||A x - b||_infinity$：引入变量 $t >= 0$，$min t$ s.t. $-t bold(1) <= A x - b <= t bold(1)$。
   + #strong[多面体的 Chebyshev 中心]：$P = {x | a_i^T x <= b_i, i=1,dots,m}$，最大内接球 $B(x_c, r)$ 满足 $a_i^T x_c + r ||a_i||_2 <= b_i$，故
-    $ max_(x_c, r) r $ s.t. $a_i^T x_c + r||a_i||_2 <= b_i$（LP）。
+    $ max_(x_c, r) r $ s.t. $r>=0, a_i^T x_c + r||a_i||_2 <= b_i$（LP）。
     （推导：$a_i^T(x_c + u) <= b_i$ 对所有 $||u||_2 <= r$ 成立 $<=> a_i^T x_c + r||a_i||_2 <= b_i$。）
   + #strong[分式线性规划] $min (c^T x + d)/(e^T x + f)$ s.t. $G x <= h, A x = b, e^T x + f > 0$。
     Charnes–Cooper 变换：令 $z = 1/(e^T x + f) > 0$，$y = z x$，化为 LP
     $ min c^T y + d z $ s.t. $G y <= h z, A y = b z, e^T y + f z = 1, z >= 0$。
     若原问题可行，两问题下确界相同#linebreak() 若 LP 有 $z > 0$ 的最优解，则 $x = y/z$ 恢复原最优解#linebreak() 边界 $z=0$ 的处理用可行点凸组合取极限。
-  + #strong[简单 LP 求解]（作业 10.4）：
-    (a) $min c^T x$ s.t. $0 <= x <= 1$：各分量独立，$c_i > 0$ 取 $x_i = 0$，$c_i < 0$ 取 $x_i = 1$，$c_i = 0$ 任取，$f^* = sum min{0, c_i}$。
-    (b) $-1 <= x <= 1$：$c_i > 0$ 取 $-1$，$c_i < 0$ 取 $1$，$f^* = -||c||_1$。
-    (c) $-1 <= bold(1)^T x <= 1$：若 $c = alpha bold(1)$，则 $f^* = -|alpha|$#linebreak() 若 $c$ 不与 $bold(1)$ 平行，取 $d = -c + (bold(1)^T c)/n bold(1)$（$bold(1)^T d = 0$，$c^T d = -||c||^2 + (bold(1)^T c)^2/n < 0$），沿 $x = t d$ 目标 $-> -infinity$，无下界。
-    (d) $bold(1)^T x = 1, x >= 0$：$c^T x >= c_min bold(1)^T x = c_min$，取 $x = e_j$（$j in argmin c_i$）达到，$f^* = min_i c_i$。
 ]
 
 === 二次规划（QP）、QCQP、广义不等式与二次锥规划（SOCP）
@@ -454,10 +465,10 @@
   若 $P_1, dots, P_m > 0$，可行域是 $m$ 个椭球与一个仿射集的交#linebreak() 目标与约束均凸时为凸 QCQP。
 ]
 
-#example("投资组合问题（复习 PDF 第 2 页）")[
+#example("投资组合问题（复习 PDF 第 2 页）", question: [
   #strong[题目：] 两种资产预期收益率 $4%, 8%$，资金全部投入、不允许卖空#linebreak() 两项收益不相关，方差分别为 $0.01, 0.04$。
   怎样分配资金，能使预期收益率至少为 $6%$，同时使收益的方差最小？
-  #linebreak()
+])[
   #strong[解：] 设投资比例为 $x_1, x_2$。取方差的一半为目标：
   $ min_(x_1, x_2) 1/2 (0.01 x_1^2 + 0.04 x_2^2) quad "s.t." quad 0.04 x_1 + 0.08 x_2 >= 0.06, quad x_1 + x_2 = 1, quad x_1, x_2 >= 0. $
   令 $t = x_2$，则 $x_1 = 1 - t$，收益约束给 $0.04(1-t) + 0.08 t >= 0.06 => t >= 0.5$，且 $t <= 1$。目标
@@ -543,9 +554,10 @@
   松弛问题的可行域更大（包含所有原可行点的秩 1 矩阵），最优值是原问题的下界。
 ]
 
-#example("最大割的 SDP 松弛（06 讲义第 43–44 页）")[
-  #strong[题目]：无向图 $G = (V, E)$，边权 $w_(i j) >= 0$。最大割：找 $S subset V$ 使 $S$ 与 $S^c$ 之间边权和最大。
-  令 $x_j = 1$（$j in S$），$x_j = -1$（$j in S^c$），则
+#example("最大割的 SDP 松弛（06 讲义第 43–44 页）", question: [
+  #strong[题目：] 设无向图 $G=(V,E)$，$V={1,dots,n}$，边权 $w_(i j)=w_(j i)>=0$，非边权为零。求使 $S$ 与其补集之间边权和最大的 $S subset.eq V$：先用正负一变量写出二次模型，再引入矩阵变量给出半定规划松弛。
+])[
+  #strong[解：] 令 $x_j = 1$（$j in S$），$x_j = -1$（$j in S^c$），则
   $ max 1/2 sum_(i < j) (1 - x_i x_j) w_(i j) quad "s.t." quad x_j in {-1, 1}. $
   #linebreak()
   定义 $W = (w_(i j))$，$C = -1/4(op("Diag")(W bold(1)) - W)$（图 Laplacian 的 $-1/4$ 倍），等价于 $min x^T C x$ s.t. $x_i^2 = 1$。
@@ -556,9 +568,10 @@
   注意 $X = x x^T$ 与 $X >= 0, op("rank")(X) = 1$ 等价#linebreak() 松弛后去掉秩约束。最大割是 NP-hard，SDP 松弛给出可计算的上界（近似算法基础）。
 ]
 
-#example("特征值优化与范数极小化（06 讲义第 45–47 页）")[
-  #strong[题目]：特征值优化与范数极小化（06 讲义第 45–47 页）。请完成下列计算或判断，并写出关键步骤。
-
+#example("特征值优化与范数极小化（06 讲义第 45–47 页）", question: [
+  #strong[题目：] 设 $A(x)=A_0+sum_i x_i A_i$。当 $A_i$ 为同阶实对称矩阵时，将极小化最大特征值写成 SDP 并给出对偶，再写出极小化前 $k$ 大特征值之和的 SDP（$1<=k<=n$，$n$ 为矩阵阶数）。若 $A_i in RR^(m times n)$，怎样将极小化谱范数写成 SDP？
+])[
+  #strong[解：]
   + #strong[极小化最大特征值] $min_x lambda_max(A_0 + sum_i x_i A_i)$：
     因 $lambda_max(A) <= t <==> A <= t I$，等价于 SDP
     $ min_(x, t) t quad "s.t." quad t I - sum_i x_i A_i >= A_0. $
@@ -609,12 +622,12 @@
   故 $x^*$ 是全局极小点。线性最小二乘 $f(x) = 1/2||A x - b||^2$ 的驻点满足正规方程，因此其任意驻点都是全局最小二乘解。
 ]
 
-#example("相位恢复的非凸性与二阶条件（07 讲义第 11 页）")[
-  #strong[题目]：实数相位恢复：$b_i approx |a_i^T x_"true"|$，目标
-  $ f(x) = sum_(i=1)^m ((a_i^T x)^2 - b_i^2)^2. $
-  令 $u_i = a_i^T x$，可算
+#example("相位恢复的非凸性与二阶条件（07 讲义第 11 页）", question: [
+  #strong[题目：] 给定测量向量 $a_i in RR^n$ 和幅值 $b_i approx |a_i^T x_"true"|$。对实数相位恢复目标 $f(x)=sum_(i=1)^m ((a_i^T x)^2-b_i^2)^2$，求梯度和 Hessian。若某个 $b_i a_i!=0$，判断原点是否为驻点、局部极小点，并说明函数是否凸。
+])[
+  #strong[解：] 令 $u_i = a_i^T x$，可算
   $ nabla f(x) = 4 sum_i (u_i^2 - b_i^2) u_i a_i, quad nabla^2 f(x) = 4 sum_i (3u_i^2 - b_i^2) a_i a_i^T. $
-  $x = 0$ 是驻点（$u_i = 0$）#linebreak() 若某个 $b_i a_i != 0$，则 $nabla^2 f(0) = -4 sum_i b_i^2 a_i a_i^T$ 有负特征值，故 $x = 0$ 不是局部极小（二阶必要条件排除）。这展示“驻点不等于极小点”。
+  $x = 0$ 是驻点（$u_i = 0$）#linebreak() 若某个 $b_i a_i != 0$，则 $nabla^2 f(0) = -4 sum_i b_i^2 a_i a_i^T$ 有负特征值，故 $x = 0$ 不是局部极小（二阶必要条件排除）。这展示“驻点不等于极小点”。 该点存在负曲率，故目标非凸。
 ]
 
 === 拉格朗日对偶
@@ -644,8 +657,10 @@
   于是 $g(lambda, nu) = inf_x L <= L(tilde(x), lambda, nu) <= f(tilde(x))$#linebreak() 对 $tilde(x) in X$ 取下确界得 $g <= p^*$。
 ]
 
-#example("标准形线性规划的对偶推导（07 讲义第 18–22 页）")[
-  #strong[题目]：原问题 $min c^T x$ s.t. $A x = b$，$x >= 0$。引入 $lambda >= 0$（非负约束）与 $nu$（等式约束）：
+#example("标准形线性规划的对偶推导（07 讲义第 18–22 页）", question: [
+  #strong[题目：] 给定 $A in RR^(m times n), b in RR^m,c in RR^n$，对标准形线性规划 $min c^T x$，约束 $A x=b,x>=0$，写出拉格朗日函数，推导对偶并说明等式乘子换号后的形式。
+])[
+  #strong[解：] 引入 $lambda >= 0$（非负约束）与 $nu$（等式约束）：
   $ L(x, lambda, nu) = c^T x + nu^T(A x - b) - lambda^T x = -b^T nu + (c + A^T nu - lambda)^T x. $
   关于 $x$ 线性，$g(lambda, nu) = cases(-b^T nu & A^T nu - lambda + c = 0, -infinity & "否则")$。
   对偶问题 $max_(lambda >= 0, nu) -b^T nu$ s.t. $A^T nu - lambda + c = 0$，消去 $lambda = A^T nu + c >= 0$：
@@ -670,8 +685,10 @@
   线性规划约束全为仿射且 $D = RR^n$，任一可行点都满足（弱化的 Slater 条件）#linebreak() 对不等式形式 LP $min c^T x$ s.t. $A x <= b$，若有严格可行点 $A tilde(x) < b$ 则强对偶，否则至少一方可行时最优值在扩展实数意义下相等。
 ]
 
-#example("ℓ1 正则化（LASSO）的对偶（07 讲义第 28–29 页）")[
-  #strong[题目]：原问题 $min_(x in RR^n) 1/2||A x - b||_2^2 + mu ||x||_1$，$mu >= 0$。引入 $r = A x - b$（约束 $r - A x + b = 0$），乘子 $lambda in RR^m$：
+#example("ℓ1 正则化（LASSO）的对偶（07 讲义第 28–29 页）", question: [
+  #strong[题目：] 设 $A in RR^(m times n),b in RR^m,mu>=0$。对 $min_(x in RR^n) 1/2||A x-b||_2^2+mu ||x||_1$ 引入残差 $r=A x-b$，推导对偶函数、有效定义域和对偶问题，判断强对偶是否成立。
+])[
+  #strong[解：] 引入 $r = A x - b$（约束 $r - A x + b = 0$），乘子 $lambda in RR^m$：
   $ L(x, r, lambda) = b^T lambda + (1/2||r||^2 + lambda^T r) + (mu ||x||_1 - (A^T lambda)^T x). $
   对 $r$ 配方：$1/2||r||^2 + lambda^T r = 1/2||r + lambda||^2 - 1/2||lambda||^2$，$r$ 最小在 $r = -lambda$。
   令 $w = A^T lambda$，对 $x$ 项：
@@ -692,8 +709,12 @@
   + #strong[常见对偶范数]：$||dot||_1$ 的对偶是 $||dot||_infinity$，$||dot||_infinity$ 的对偶是 $||dot||_1$，$||dot||_2$ 自对偶#linebreak() $inf_x (||x|| - y^T x) = 0$ 若 $||y||_* <= 1$，否则 $-infinity$。
 ]
 
-#example("四个基本对偶问题（作业 11.1）")[
-  #strong[题目]：(a) $min ||x||_1$ s.t. $A x = b$。$L = ||x||_1 + lambda^T(b - A x)$，对偶
+#example("四个基本对偶问题（作业 11.1）", question: [
+  #strong[题目：] 计算下列优化问题的对偶问题，变量均为 $x in RR^n$，前三问 $A in RR^(m times n), b in RR^m$。
+  #linebreak() (a) $min ||x||_1$，约束 $A x=b$。 (b) $min ||A x-b||_1$。 (c) $min ||A x-b||_infinity$。
+  #linebreak() (d) $min (x^T A x+2 b^T x)$，约束 $||x||_2^2<=1$，其中 $A$ 为 $n$ 阶实对称正定矩阵，$b in RR^n$。
+])[
+  #strong[解：] (a) $min ||x||_1$ s.t. $A x = b$。$L = ||x||_1 + lambda^T(b - A x)$，对偶
   $ max b^T lambda $ s.t. $||A^T lambda||_infinity <= 1$。
   #linebreak()
   (b) $min ||A x - b||_1$。引入 $z = b - A x$，$L = ||z||_1 + lambda^T(b - A x - z)$，对偶
@@ -752,23 +773,24 @@
   $x^* = 1$ 处 $x-1 <= 0$ 取等，但对应乘子 $lambda_2 = 0$（两个乘子均为 0）。只有严格互补或满足一定条件时，有效约束才对应正乘子。
 ]
 
-#example("投影到仿射空间（07 讲义第 38 页）")[
-  #strong[题目]：投影到仿射空间（07 讲义第 38 页）。请完成下列计算或判断，并写出关键步骤。
-
-  $min_(x in RR^n) 1/2||x - y||_2^2$ s.t. $A x = b$，$A in RR^(m times n)$ 满行秩。
-  $L(x, nu) = 1/2||x - y||_2^2 + nu^T(A x - b)$，$nabla_x L = x - y + A^T nu = 0$。
+#example("投影到仿射空间（07 讲义第 38 页）", question: [
+  #strong[题目：] 给定满行秩矩阵 $A in RR^(m times n)$、$b in RR^m$、$y in RR^n$，求 $y$ 在仿射空间 $A x=b$ 上的欧氏投影。以距离平方的一半为目标，列出 KKT 条件并求乘子及投影点。
+])[
+  #strong[解：] $L(x, nu) = 1/2||x - y||_2^2 + nu^T(A x - b)$，$nabla_x L = x - y + A^T nu = 0$。
   KKT：$x^* = y - A^T nu^*$，$A x^* = b$ ⇒ $A y - A A^T nu^* = b$ ⇒ $nu^* = (A A^T)^(-1)(A y - b)$，
   $ x^* = y - A^T(A A^T)^(-1)(A y - b). $
   这是 $y$ 到仿射集 ${x | A x = b}$ 的正交投影#linebreak() Slater 成立（约束仿射），KKT 充要。
 ]
 
-#example("等式约束与无约束凸问题的最优性（作业 10.5 / 10.6）")[
-  #strong[题目]：等式约束与无约束凸问题的最优性（作业 10.5 / 10.6）。请完成下列计算或判断，并写出关键步骤。
-
+#example("等式约束与非负约束凸问题的最优性（作业 10.5 / 10.6）", question: [
+  #strong[题目：] 设 $f_0$ 是开凸集上的可微凸函数，$x^* in dom f_0$。证明：(1) 在 $A x=b$ 下，$x^*$ 最优当且仅当 $A x^*=b$ 且存在 $nu$ 使 $nabla f_0(x^*)+A^T nu=0$。(2) 在 $x>=0$ 下，$x^*$ 最优当且仅当 $x^*>=0$，梯度在零分量处非负，在正分量处为零。
+])[
+  #strong[解：]
   + 等式约束 $min f_0(x)$ s.t. $A x = b$：$x^*$ 最优 $<=>$ 存在 $nu$ 使 $A x^* = b$ 且 $nabla f_0(x^*) + A^T nu = 0$。
-    必要性：对任意 $d in ker A$，$x^* + t d$ 可行，$t = 0$ 是极小点，故 $nabla f_0(x^*)^T d = 0$，即 $nabla f_0(x^*) in (ker A)^perp = op("range")(A^T)$，存在 $nu$ 使 $nabla f_0(x^*) = -A^T nu$。
+    必要性：对任意 $d in ker A$，当 $|t|$ 充分小时 $x^* + t d$ 可行，$t = 0$ 是极小点，故 $nabla f_0(x^*)^T d = 0$，即 $nabla f_0(x^*) in (ker A)^perp = op("range")(A^T)$，存在 $nu$ 使 $nabla f_0(x^*) = -A^T nu$。
     充分性：对任意可行 $y$，$f_0(y) >= f_0(x^*) + nabla f_0(x^*)^T(y - x^*) = f_0(x^*) - nu^T A(y - x^*) = f_0(x^*)$。
   + 非负约束 $min f_0(x)$ s.t. $x >= 0$：$x^*$ 最优 $<=>$ $x^* >= 0$ 且 $(nabla f_0(x^*))_i >= 0$（$x_i^* = 0$），$(nabla f_0(x^*))_i = 0$（$x_i^* > 0$）。
+  必要性：零分量只能向正方向微移，故对应偏导非负。正分量可向两侧微移，故偏导为零。充分性：对每个可行 $y$ 均有 $nabla f_0(x^*)^T(y-x^*)>=0$，由凸函数切平面下界得证。
 ]
 
 == 梯度下降算法、线搜索与 LASSO 光滑化
@@ -804,8 +826,10 @@
   注意：Armijo 只限制步长不能#key[过大]（$alpha$ 太大导致下降不足会被拒绝），并不排除#key[过小]的步长#linebreak() 回溯法因为从固定 $hat(alpha)$ 开始、只在失败时缩小，保证接受步长不会无故太小。
 ]
 
-#example("Armijo 准则验证（f(x) = x²）")[
-  #strong[题目]：在 $x != 0$ 取 $d = -op("sign")(x)$，$f'(x) d = 2x(-op("sign")(x)) = -2|x|$。试探步长 $alpha > 0$：
+#example("Armijo 准则验证（f(x) = x²）", question: [
+  #strong[题目：] 设 $f(x)=x^2$，在 $x!=0$ 取方向 $d=-sgn(x)$。对 $0<c_1<1$，求满足 Armijo 条件的正步长范围。若 $c_1=1/2$、初始步长为 $3|x|$、回退因子为 $1/2$，求回退次数和接受步长。
+])[
+  #strong[解：] $f'(x) d = 2x(-op("sign")(x)) = -2|x|$。试探步长 $alpha > 0$：
   实际下降量 $f(x) - f(x + alpha d) = |x|^2 - (|x| - alpha)^2 = 2|x|alpha - alpha^2$#linebreak()
   一阶预测下降量 $-alpha f'(x) d = 2|x|alpha$。Armijo 条件：
   $ 2|x|alpha - alpha^2 >= c_1 (2|x|alpha) <==> 0 < alpha <= 2(1 - c_1)|x|. $
@@ -882,8 +906,10 @@
   $ Delta_(k+1) <= Delta_k - m alpha_k Delta_k <= (1 - m alpha_min) Delta_k, $ 故 $Delta_k <= (1 - m alpha_min)^k Delta_0$。
 ]
 
-#example("f(x, y) = x² + 10 y² 的固定步长（08 讲义第 23–24 页）")[
-  #strong[题目]：梯度 $nabla f = (2x, 20y)^T$，$L = 20$（最大特征值 20），$m = 2$，$kappa = 10$。
+#example("f(x, y) = x² + 10 y² 的固定步长（08 讲义第 23–24 页）", question: [
+  #strong[题目：] 对 $f(x,y)=x^2+10y^2$ 用固定步长 $alpha$ 做梯度下降。求从任意初始点收敛到原点的步长范围。若 $(x_0,y_0)=(10,1)$、$alpha=0.085$，写出两个分量的递推式并说明轨迹为何交替跨过横轴。
+])[
+  #strong[解：] 梯度 $nabla f = (2x, 20y)^T$，$L = 20$（最大特征值 20），$m = 2$，$kappa = 10$。
   更新 $x_(k+1) = (1 - 2 alpha) x_k$，$y_(k+1) = (1 - 20 alpha) y_k$。
   要从任意初值收敛到 $(0, 0)$，需 $|1 - 2 alpha| < 1$ 且 $|1 - 20 alpha| < 1$，即 $0 < alpha < 0.1$。
   取 $alpha = 0.085$（满足 $0 < alpha < 2/L = 0.1$，但大于保守理论步长 $1/L = 0.05$），两个乘子分别为
